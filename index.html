@@ -189,6 +189,9 @@ a { color: inherit; text-decoration: none; }
 .visual canvas, .visual svg, .visual video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .visual video { object-fit: cover; opacity: 0; transition: opacity .8s ease; }
 .visual.has-video video { opacity: 1; }
+/* Section 4 darkens its video with a layer between video and canvas: the same wash as the hero video. */
+.visual .visual-shade { position: absolute; inset: 0; background: rgba(5,5,5,.58); opacity: 0; transition: opacity .8s ease; }
+.visual.has-video .visual-shade { opacity: 1; }
 #visual-2 { container-type: inline-size; }
 
 @media (min-width: 900px) {
@@ -441,7 +444,7 @@ a { color: inherit; text-decoration: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .scroll-cue i::after, .marker.active .ring { animation: none; }
   .marker.active .ring { opacity: .7; }
-  .dropdown, .dropdown-inner, .tip, .place-card, .hero video, .visual video { transition: none; }
+  .dropdown, .dropdown-inner, .tip, .place-card, .hero video, .visual video, .visual .visual-shade { transition: none; }
 }
 </style>
 </head>
@@ -544,8 +547,9 @@ a { color: inherit; text-decoration: none; }
           <a class="btn" href="technology.html">How it works</a>
         </span>
       </div>
-      <!-- PLACEHOLDER VISUAL 4: many points flowing in and merging into one steady point.
-           Built in code by initVisual4(); replace the contents of #visual-4 to swap it. -->
+      <!-- VISUAL 4: contributions appear evenly across the square as schema fields, lift off and
+           fold into points of light, drawn over a darkened video. Built in code by initVisual4().
+           PLACEHOLDER MEDIA: the video. Its source is CONTRIB_VIDEO_URL at the top of the script. -->
       <div class="visual" id="visual-4" aria-hidden="true"></div>
     </div>
   </div>
@@ -666,6 +670,15 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
    Set it to '' to show the tags on the black block with no footage.
    ========================================================================== */
 const VISUAL3_VIDEO_URL = HERO_VIDEO_URL;
+
+/* ==========================================================================
+   PLACEHOLDER — video behind the section 4 visual. Replace with the final clip
+   of people using their phones (short, muted loop; the visual is a square, so
+   the subject must sit in the central square of the frame).
+   Until that file exists it reuses the hero video. Set to '' for no video:
+   the animation then runs on black, as it also does if the video cannot play.
+   ========================================================================== */
+const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 
 (function () {
   'use strict';
@@ -1070,60 +1083,149 @@ const VISUAL3_VIDEO_URL = HERO_VIDEO_URL;
   })();
 
   /* ==========================================================================
-     PLACEHOLDER VISUAL 4 — many small points flow in from the edges and merge
-     into a single steady, bright point.
+     VISUAL 4 — open contribution. Contributions appear evenly across the square,
+     each as one field of a place's schema. A ring marks where it was made; the
+     chip lifts off that point, holds long enough to be read, folds into a point
+     of light, and the point rises and fades.
+     Layers, back to front: video (CONTRIB_VIDEO_URL), a dark shade as on the
+     hero video, then this canvas. Without a playing video the canvas is on black.
      ========================================================================== */
   (function initVisual4() {
     const host = $('#visual-4');
+    const video = document.createElement('video');
+    video.muted = true; video.loop = true; video.playsInline = true;
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    video.preload = 'none'; video.tabIndex = -1;
+    const shade = document.createElement('div');
+    shade.className = 'visual-shade';
     const canvas = document.createElement('canvas');
-    host.appendChild(canvas);
-    let pts = [], debt = 0;
-    function spawn() {
-      const side = Math.floor(Math.random() * 4);
-      const x = side === 0 ? 0 : side === 1 ? S.w : Math.random() * S.w;
-      const y = side === 2 ? 0 : side === 3 ? S.h : Math.random() * S.h;
-      pts.push({ x: x, y: y, v: rand(28, 62), a: 0, curl: rand(-0.7, 0.7), s: rand(0.8, 2) });
+    host.appendChild(video); host.appendChild(shade); host.appendChild(canvas);
+
+    const TAU = 6.2832, GLOW = '255,217,160';
+    const FIELDS = ['time limit', 'noise', 'price', 'how to book'];
+    const MONO = '"Geist Mono", ui-monospace, Menlo, Consolas, monospace';
+    const clamp = (v, a, b) => Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, v));
+    const lerp = (a, b, m) => a + (b - a) * m;
+    const easeOut = x => 1 - Math.pow(1 - x, 3);
+    function box(c, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      c.beginPath(); c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
     }
-    function advance(dt) {
-      const cx = S.w / 2, cy = S.h / 2, R = Math.min(S.w, S.h) / 2, sec = dt / 1000;
-      debt += sec * 26;
-      while (debt >= 1) { spawn(); debt -= 1; }
-      for (let i = pts.length - 1; i >= 0; i--) {
-        const p = pts[i];
-        const dx = cx - p.x, dy = cy - p.y, d = Math.hypot(dx, dy) || 1;
-        if (d < 7) { pts.splice(i, 1); continue; }
-        const far = Math.min(1, d / R);
-        const ux = dx / d, uy = dy / d;
-        const sp = p.v * (0.7 + 0.9 * (1 - far));
-        p.x += (ux - uy * p.curl * far) * sp * sec;
-        p.y += (uy + ux * p.curl * far) * sp * sec;
-        p.a = Math.min(1, p.a + sec * 1.4);
+    function disc(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, TAU); }
+
+    let chips = [], debt = 0;
+    // Chip size follows the canvas, within limits that keep the label legible.
+    const dims = () => { const W = clamp(S.w * 0.24, 78, 100); return { W: W, H: W * 0.4, pad: W * 0.09, fs: W * 0.1 }; };
+    // Chips per second. It falls with the room a chip has, so a small canvas (about 250px on a
+    // phone) shows about two readable chips at once where the desktop canvas shows about five.
+    const rate = () => { const W = dims().W; return 2.2 * clamp((S.w * S.w) / (552 * 552) * (100 * 100) / (W * W), 0.3, 1); };
+    // How far a chip has risen above its origin at k (0 to 1) of its life.
+    const liftOf = (k, H) => H * 0.95 * easeOut(clamp(k / 0.12)) + S.h * 0.05 * clamp(k / 0.55) + S.h * 0.24 * Math.pow(clamp((k - 0.6) / 0.4), 1.6);
+    function spawn() {
+      const d = dims();
+      // Even placement: of 16 random candidates, take the one farthest from every chip on the canvas.
+      let best = null, bestScore = -1;
+      for (let n = 0; n < 16; n++) {
+        const x = rand(d.W / 2 + 10, S.w - d.W / 2 - 10), y = rand(d.H * 1.5 + 14, S.h - 14);
+        let score = Infinity;
+        for (const ch of chips) {
+          const k = ch.age / ch.life, weight = k < 0.7 ? 1 : 0.45;   // folded points matter less
+          const dist = Math.hypot((x - ch.x) / d.W, (y - (ch.y - liftOf(k, d.H) + d.H)) / (d.H * 1.6)) / weight;
+          if (dist < score) score = dist;
+        }
+        if (score > bestScore) { bestScore = score; best = { x: x, y: y }; }
       }
+      chips.push({ x: best.x, y: best.y, age: 0, life: rand(4.6, 5.6), f: Math.floor(Math.random() * FIELDS.length), v: rand(0.25, 0.95), ph: rand(0, TAU) });
+    }
+    function advance(sec) {
+      debt += sec * rate();
+      while (debt >= 1) { debt -= 1; spawn(); }
+      chips = chips.filter(ch => (ch.age += sec) < ch.life);
     }
     function draw(dt) {
-      const c = S.ctx, cx = S.w / 2, cy = S.h / 2;
-      if (dt > 0) {
-        advance(dt);
-        c.fillStyle = 'rgba(5,5,5,0.2)'; c.fillRect(0, 0, S.w, S.h);   // soft trails
-      } else {
-        c.fillStyle = '#050505'; c.fillRect(0, 0, S.w, S.h);
+      const c = S.ctx, d = dims(), W = d.W, H = d.H, pad = d.pad, fs = d.fs;
+      if (dt > 0) advance(dt / 1000);
+      c.clearRect(0, 0, S.w, S.h);                               // transparent: the video shows through
+      for (const ch of chips) {
+        const k = ch.age / ch.life;
+        const m = clamp((k - 0.55) / 0.15);                      // fold: 0 is a chip, 1 is a point
+        const grow = 0.3 + 0.7 * easeOut(clamp(k / 0.1));
+        const w = lerp(W * grow, 4, m), h = lerp(H * grow, 4, m);
+        const x = ch.x + Math.sin(ch.age * 0.8 + ch.ph) * S.w * 0.006 * clamp(k / 0.3);
+        const y = ch.y - liftOf(k, H);
+        const a = clamp(k / 0.06) * clamp((1 - k) / 0.14);
+        // Origin: a ring at the moment of contribution, then a dot and a tether while the chip holds.
+        if (ch.age < 0.9) {
+          const r = ch.age / 0.9;
+          c.strokeStyle = 'rgba(' + GLOW + ',' + (0.75 * (1 - r)) + ')'; c.lineWidth = 1.2;
+          disc(c, ch.x, ch.y, 4 + 15 * r); c.stroke();
+        }
+        const oa = clamp((0.62 - k) / 0.12);
+        if (oa > 0) {
+          c.strokeStyle = 'rgba(' + GLOW + ',' + (0.4 * oa) + ')'; c.lineWidth = 1;
+          c.beginPath(); c.moveTo(ch.x, ch.y); c.lineTo(x, y + h / 2); c.stroke();
+          c.fillStyle = 'rgba(' + GLOW + ',' + (0.9 * oa) + ')'; disc(c, ch.x, ch.y, 2); c.fill();
+        }
+        if (m >= 1) {                                            // the point of light
+          const halo = c.createRadialGradient(x, y, 0, x, y, 11);
+          halo.addColorStop(0, 'rgba(' + GLOW + ',' + (0.42 * a) + ')'); halo.addColorStop(1, 'rgba(' + GLOW + ',0)');
+          c.fillStyle = halo; disc(c, x, y, 11); c.fill();
+          c.fillStyle = 'rgba(255,255,255,' + (0.95 * a) + ')'; disc(c, x, y, 2); c.fill();
+          continue;
+        }
+        box(c, x - w / 2, y - h / 2, w, h, 7);
+        c.fillStyle = 'rgba(' + Math.round(lerp(5, 255, m)) + ',' + Math.round(lerp(5, 217, m)) + ',' + Math.round(lerp(5, 160, m)) + ',' + (0.8 * a) + ')';
+        c.fill();
+        c.strokeStyle = 'rgba(255,255,255,' + (0.36 * a) + ')'; c.lineWidth = 1; c.stroke();
+        const la = (1 - clamp(m * 2)) * clamp((k - 0.03) / 0.07) * a;   // label and value
+        if (la > 0.01) {
+          c.save(); box(c, x - w / 2, y - h / 2, w, h, 7); c.clip();
+          const lx = x - w / 2 + pad, iw = w - pad * 2, by = y + h / 2 - pad - 3;
+          c.font = '500 ' + fs + 'px ' + MONO; c.textBaseline = 'top'; c.textAlign = 'left';
+          c.fillStyle = 'rgba(255,255,255,' + (0.9 * la) + ')';
+          c.fillText(FIELDS[ch.f].toUpperCase(), lx, y - h / 2 + pad);
+          if (ch.f === 1) {                                      // noise: the five-step level meter of the place card
+            const on = Math.max(1, Math.round(ch.v * 5)), sw = (iw - 8) / 5;
+            for (let s = 0; s < 5; s++) {
+              c.fillStyle = s < on ? 'rgba(' + GLOW + ',' + la + ')' : 'rgba(255,255,255,' + (0.2 * la) + ')';
+              c.fillRect(lx + s * (sw + 2), by, sw, 3);
+            }
+          } else {
+            c.fillStyle = 'rgba(255,255,255,' + (0.2 * la) + ')'; c.fillRect(lx, by, iw, 3);
+            c.fillStyle = 'rgba(' + GLOW + ',' + la + ')'; c.fillRect(lx, by, iw * ch.v, 3);
+          }
+          c.restore();
+        }
       }
-      for (const p of pts) {
-        c.fillStyle = 'rgba(255,238,212,' + (0.85 * p.a) + ')';
-        c.beginPath(); c.arc(p.x, p.y, p.s, 0, 6.2832); c.fill();
-      }
-      const R = Math.min(S.w, S.h) * 0.2;
-      const g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
-      g.addColorStop(0, 'rgba(255,217,160,0.5)'); g.addColorStop(0.35, 'rgba(255,217,160,0.14)'); g.addColorStop(1, 'rgba(255,217,160,0)');
-      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 6.2832); c.fill();
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, 6.5, 0, 6.2832); c.fill();
     }
     const S = fit(canvas, () => {
-      pts = []; for (let i = 0; i < 260; i++) advance(33);   // pre-fill so a still frame is populated
+      chips = []; debt = 0;
+      for (let i = 0; i < 260; i++) advance(0.033);              // pre-fill so a still frame is populated
       draw(0);
     });
     S.resize();
     makeLoop(host, draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw(0));
+
+    // Video: loaded the first time the visual comes near the screen, played only while it is on
+    // screen, paused for reduced motion. The shade appears with it (.has-video).
+    let near = !('IntersectionObserver' in window), sourceSet = false;
+    video.addEventListener('playing', () => host.classList.add('has-video'));
+    video.addEventListener('error', () => host.classList.remove('has-video'));
+    function syncVideo() {
+      if (!CONTRIB_VIDEO_URL) return;
+      if (reduced || !near) { video.pause(); if (reduced) host.classList.remove('has-video'); return; }
+      if (!sourceSet) { video.src = CONTRIB_VIDEO_URL; sourceSet = true; }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: the canvas stays on black */ });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; syncVideo(); }, { rootMargin: '50% 0px' }).observe(host);
+    }
+    motionListeners.push(syncVideo);
+    syncVideo();
   })();
 
   /* ---------- 7. Closing block background ---------- */
