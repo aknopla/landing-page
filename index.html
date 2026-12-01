@@ -197,7 +197,7 @@ a { color: inherit; text-decoration: none; }
 /* Section 4 darkens its video with a layer between video and canvas: the same wash as the hero video. */
 .visual .visual-shade { position: absolute; inset: 0; background: rgba(5,5,5,.58); opacity: 0; transition: opacity .8s ease; }
 .visual.has-video .visual-shade { opacity: 1; }
-#visual-2 { container-type: inline-size; }
+.visual { container-type: inline-size; }       /* what is drawn on a visual is sized from its width (cqw) */
 
 @media (min-width: 900px) {
   .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -232,11 +232,27 @@ a { color: inherit; text-decoration: none; }
 /* White backdrop behind the hero box; fades to the black band during the transition (--white from initStage). */
 .dark-band.pinned .stage::before { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: var(--white, 1); z-index: 0; }
 .dark-band.pinned .hero-box { right: auto; bottom: auto; }       /* left, top, width, height come from initStage() */
-/* One shared frame: the hero box stays on screen through sections 2 to 4 and slides between
-   right and left. Each section's visual is only content inside it: no background or border of
-   its own, moved and cross-faded by initStage(). */
-.dark-band.pinned .hero-box { border: 1px solid rgba(255,255,255,.12); }
-.dark-band.pinned .visual { background: transparent; border-color: transparent; opacity: 0; will-change: transform, opacity; }
+/* One shared frame, opened into three sheets seen at a slight angle (all placed by initStage()):
+     1. the hero box: the video, on screen through sections 2 to 4, sliding between right and left;
+     2. .frame-shade: the dark wash, lifted off the video;
+     3. each section's visual: a clear sheet above both, with no video or wash of its own.
+   On a change of section the top sheet falls through the shade and the video, the frame crosses
+   to the other side, and the next section's sheet drops into place. --hit (0 to 1) lights the
+   edge of a sheet as the falling one passes through it. */
+.dark-band.pinned .hero-box {
+  border: 1px solid rgba(255,255,255,.12); will-change: transform;
+  box-shadow: 0 0 calc(var(--hit, 0) * 44px) rgba(255,217,160, calc(var(--hit, 0) * .6));
+}
+.frame-shade { display: none; }
+.dark-band.pinned .frame-shade {
+  display: block; position: absolute; z-index: 3; pointer-events: none;
+  border-radius: var(--radius-block); background: rgba(5,5,5,.5);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 0 0 1px rgba(255,255,255, calc(var(--hit, 0) * .5));
+  opacity: 0; will-change: transform, opacity;
+}
+.dark-band.pinned .visual { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.2); opacity: 0; will-change: transform, opacity; }
+.dark-band.pinned .visual video, .dark-band.pinned .visual .visual-shade { display: none; }
 
 /* Text in and out (pinned mode). initStage() splits each text block into lines (.ln > .li) and
    words (.w) and sets data-state on the section: "before", "in" or "after".
@@ -289,32 +305,67 @@ a { color: inherit; text-decoration: none; }
 }
 .tip-host:hover .tip, .tip-host:focus-within .tip { opacity: 1; transform: translate(-50%, 0); }
 
-/* Section 2 visual: detail card */
+/* Sections 2 to 4: what is drawn on each visual, in a sheet of its own (.ov) above the video
+   and shade. Built by initVisual2(), initVisual3() and initVisual4(). All values are examples. */
+.ov { position: absolute; inset: 0; }
+.dark-band.pinned .visual { overflow: visible; }      /* pinned: a tag or chip may reach past the sheet's edge */
+
+/* Section 2: place markers and a card of written answers */
+.ov-mk { position: absolute; width: 2.6cqw; height: 2.6cqw; min-width: 6px; min-height: 6px; margin: -1.3cqw 0 0 -1.3cqw; border-radius: 50%; background: rgba(255,255,255,.8); transition: background .3s; }
+.ov-mk::after { content: ""; position: absolute; inset: -110%; border-radius: 50%; border: 1px solid var(--glow); opacity: 0; }
+.ov-mk.on { background: var(--glow); }
+.ov-mk.on::after { animation: ring 1.8s ease-out infinite; }
+@keyframes ring { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.3); } }
 .place-card {
-  position: absolute; z-index: 2;
-  width: clamp(104px, 46%, 200px);                /* sizes below follow the box width (cqw), so the card stays in proportion */
-  padding: clamp(9px, 3.2cqw, 14px); border-radius: clamp(8px, 2.8cqw, 12px);
+  position: absolute; width: max(100px, 52cqw);
+  padding: max(8px, 3.4cqw); border-radius: max(7px, 2.8cqw);
   background: #fff; color: var(--ink);
-  box-shadow: 0 16px 40px rgba(0,0,0,.45);
-  display: flex; flex-direction: column; gap: clamp(7px, 2.8cqw, 12px);
-  transition: opacity .35s;
-  pointer-events: none;
+  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  display: flex; flex-direction: column; gap: max(5px, 2.2cqw);
+  transition: opacity .3s;
 }
 .place-card.swap { opacity: 0; }
-.place-card .label { font-size: clamp(0.5625rem, 2.7cqw, 0.72rem); }
-.pc-type { color: var(--ink); line-height: 1.3; }
-.pc-row { display: flex; flex-direction: column; gap: clamp(4px, 1.4cqw, 6px); }
-.pc-row span { color: var(--muted); }
-.pc-row i { display: block; height: clamp(5px, 1.9cqw, 8px); border-radius: 4px; background: var(--ink); }
-.pc-row .seg { display: flex; gap: 4px; }
-.pc-row .seg i { flex: 1; }
-.pc-row .seg i.off { background: var(--line); }
-.marker { cursor: pointer; }
-.marker .dot { fill: rgba(255,255,255,.75); transition: fill .3s; }
-.marker.active .dot { fill: var(--glow); }
-.marker .ring { fill: none; stroke: var(--glow); stroke-width: .35; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.marker.active .ring { animation: ring 1.8s ease-out infinite; }
-@keyframes ring { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.6); } }
+.place-card .pc-type { font-weight: 500; font-size: max(.5625rem, 3.2cqw); line-height: 1.25; }
+.place-card dl { margin: 0; display: flex; flex-direction: column; gap: max(4px, 1.8cqw); }
+.place-card dt { font-family: var(--mono); font-size: max(.4375rem, 2.1cqw); letter-spacing: .08em; text-transform: uppercase; color: #6b6b68; }
+.place-card dd { margin: 0; font-size: max(.5625rem, 2.9cqw); line-height: 1.25; }
+
+/* Section 3: tags pinned to places; a value flips when it changes and the tag glows warm, then cools */
+.ov-tag { position: absolute; }
+.ov-tag i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.ov-tag i::after { content: ""; position: absolute; left: 2.5px; bottom: 5px; width: 1px; height: max(8px, 4cqw); background: rgba(255,255,255,.6); }
+.ov-pill {
+  position: absolute; left: 0; bottom: max(11px, 5cqw); white-space: nowrap;
+  padding: max(3px, 1.4cqw) max(5px, 2.2cqw); border-radius: max(4px, 1.5cqw);
+  background: rgba(10,10,10,.8); border: 1px solid rgba(255,255,255,.22); color: #fff;
+  display: flex; flex-direction: column; gap: 1px; perspective: 300px;
+}
+.ov-pill small { font-family: var(--mono); font-size: max(.4375rem, 2cqw); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.ov-pill b { font-weight: 500; font-size: max(.5625rem, 3cqw); display: block; transform-origin: 50% 60%; }
+.ov-tag.chg .ov-pill { animation: tag-warm 2.6s ease-out; }
+.ov-tag.chg .ov-pill b { animation: tag-flip .5s ease-in-out; }
+@keyframes tag-warm { 0%, 25% { background: var(--glow); color: var(--ink); border-color: var(--glow); } 100% { background: rgba(10,10,10,.8); color: #fff; border-color: rgba(255,255,255,.22); } }
+@keyframes tag-flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@container (max-width: 230px) { .ov-tag:nth-child(n+4) { display: none; } }
+
+/* Section 4: a contribution lifts off its point as one field, then folds into a point of light that rises */
+.ov-chip { position: absolute; }
+.ov-chip .o-ring, .ov-chip .o-dot, .ov-chip .spark { position: absolute; border-radius: 50%; }
+.ov-chip .o-ring { left: -9px; top: -9px; width: 18px; height: 18px; border: 1px solid var(--glow); opacity: 0; animation: chip-ring 5s ease-out forwards; }
+.ov-chip .o-dot { left: -2px; top: -2px; width: 4px; height: 4px; background: rgba(255,255,255,.85); opacity: 0; animation: chip-dot 5s linear forwards; }
+.ov-chip .field {
+  position: absolute; left: 0; bottom: 0; white-space: nowrap; transform-origin: 0 100%;
+  font-family: var(--mono); font-size: max(.5rem, 2.7cqw);
+  padding: max(3px, 1.3cqw) max(5px, 2.1cqw); border-radius: max(4px, 1.5cqw);
+  background: rgba(10,10,10,.8); border: 1px solid rgba(255,255,255,.22); color: #fff;
+  opacity: 0; animation: chip-field 5s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.ov-chip .field em { font-style: normal; color: var(--glow); }
+.ov-chip .spark { left: -3px; top: -3px; width: 6px; height: 6px; background: var(--glow); box-shadow: 0 0 12px 3px rgba(255,217,160,.7); opacity: 0; animation: chip-spark 5s ease-in forwards; }
+@keyframes chip-ring { 0% { opacity: .9; transform: scale(.3); } 14% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+@keyframes chip-dot { 0% { opacity: 0; } 6%, 62% { opacity: .85; } 78%, 100% { opacity: 0; } }
+@keyframes chip-field { 0% { opacity: 0; transform: translateY(0) scale(.85); } 12% { opacity: 1; transform: translateY(-9cqw) scale(1); } 60% { opacity: 1; transform: translateY(-11cqw) scale(1); } 73% { opacity: 0; transform: translateY(-12cqw) scale(.15); } 100% { opacity: 0; transform: translateY(-12cqw) scale(.15); } }
+@keyframes chip-spark { 0%, 62% { opacity: 0; transform: translateY(-11cqw); } 73% { opacity: 1; transform: translateY(-12cqw); } 100% { opacity: 0; transform: translateY(-30cqw); } }
 
 /* ---------- 5. Three cards ---------- */
 .props { padding-block: clamp(88px, 14vh, 180px); overflow: clip; }
@@ -418,7 +469,8 @@ a { color: inherit; text-decoration: none; }
   .hero h1 { font-size: 2rem; line-height: 1.05; }
   .dark-band .story { padding-block: 40px; }
   .dark-band .story-grid { gap: 24px; }
-  .dark-band .visual { order: -1; width: min(78vw, 30vh); width: min(78vw, 30svh); }
+  /* The visual is a landscape rectangle here, wider and shorter than the square of large screens. */
+  .dark-band .visual { order: -1; aspect-ratio: 3 / 2; width: min(70vw, 36vh); width: min(70vw, 36svh); }
   .dark-band .story-text { align-items: center; text-align: center; gap: 14px; padding-inline: 14px; }
   .dark-band .h2 { font-size: 1.5rem; line-height: 1.19; letter-spacing: -0.02em; }
   .dark-band .story-text .second { font-size: 0.9375rem; line-height: 1.35; }
@@ -426,9 +478,10 @@ a { color: inherit; text-decoration: none; }
   .dark-band .btn { font-size: 0.875rem; padding: 10px 16px; border-radius: 6px; }
   .dark-band .tip-host { margin-top: 6px; }
   /* Pinned: the stage is as tall as the screen with the browser's bars showing (svh), so nothing
-     hides behind them, and each section is centred in the space under the top bar. */
+     hides behind them. Each section starts a little under the top bar instead of being centred
+     as a whole: with the small visual above it, that puts the text near the middle of the screen. */
   .dark-band.pinned .stage { height: 100svh; }
-  .dark-band.pinned .story { padding-block: calc(var(--bar) + 12px) 12px; }
+  .dark-band.pinned .story { align-items: start; padding-block: calc(var(--bar) + 4vh) 12px; padding-block: calc(var(--bar) + 4svh) 12px; }
   /* Text arrives about 1.4 times faster than on large screens. */
   .dark-band.pinned .story[data-state="in"] .story-text .li {
     transition: opacity .57s ease-out, transform .7s cubic-bezier(.2,.7,.2,1);
@@ -450,8 +503,10 @@ a { color: inherit; text-decoration: none; }
   .menu-button span { transition: none; }
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .scroll-cue i::after, .marker.active .ring { animation: none; }
-  .marker.active .ring { opacity: .7; }
+  .scroll-cue i::after, .ov-mk.on::after, .ov-tag.chg .ov-pill, .ov-tag.chg .ov-pill b { animation: none; }
+  .ov-mk.on::after { opacity: .7; }
+  .ov-chip .o-ring, .ov-chip .o-dot, .ov-chip .spark { animation: none; }
+  .ov-chip .field { animation: none; opacity: 1; transform: translateY(-10cqw); }
   .dropdown, .dropdown-inner, .tip, .place-card, .hero video, .visual video, .visual .visual-shade { transition: none; }
 }
 </style>
@@ -518,6 +573,10 @@ a { color: inherit; text-decoration: none; }
   <div class="scroll-cue label" aria-hidden="true"><span>Scroll</span><i></i></div>
 </section>
 
+<!-- Pinned sequence only: the dark wash as its own sheet between the video (the hero box) and
+     the section visuals. Placed by initStage(). -->
+<div class="frame-shade" id="frame-shade" aria-hidden="true"></div>
+
 
 <!-- 2. Text left, visual right -->
 <section class="story" id="section-2">
@@ -528,8 +587,8 @@ a { color: inherit; text-decoration: none; }
         <p class="second">It is the difference between finding a place and knowing it is the right one.</p>
         <p class="body">We understand how people interact with a place: what draws them in, what makes them think twice and how long they stay, shared by the visitors and owners themselves. No listing of addresses and opening hours can tell you that.</p>
       </div>
-      <!-- PLACEHOLDER VISUAL 2: abstract map with place markers and a detail card.
-           Built in code by initVisual2(); replace the contents of #visual-2 to swap it. -->
+      <!-- PLACEHOLDER VISUAL 2: place markers and a card of written answers about one place.
+           Built in code by initVisual2(); the places and answers are examples. -->
       <div class="visual" id="visual-2" aria-hidden="true"></div>
     </div>
   </div>
@@ -544,9 +603,9 @@ a { color: inherit; text-decoration: none; }
         <p class="body">Urban places change faster than location data is refreshed. A shop can open and close within months; its hours, prices and rules can change in a week.</p>
         <p class="body">Aknopla updates each place record as the change is observed, sourced from the people who were just there.</p>
       </div>
-      <!-- VISUAL 3: place tags whose values flip as they change, drawn over video footage.
-           Built in code by initVisual3(). PLACEHOLDER MEDIA: the footage is VISUAL3_VIDEO_URL
-           at the top of the script. -->
+      <!-- VISUAL 3: tags pinned to places; a value flips when it changes. Built in code by
+           initVisual3(); the values are examples. PLACEHOLDER MEDIA: the footage behind it when
+           the section stands alone is VISUAL3_VIDEO_URL at the top of the script. -->
       <div class="visual" id="visual-3" aria-hidden="true"></div>
     </div>
   </div>
@@ -564,9 +623,9 @@ a { color: inherit; text-decoration: none; }
           <a class="btn" href="technology.html">How it works</a>
         </span>
       </div>
-      <!-- VISUAL 4: contributions appear evenly across the square as schema fields, lift off and
-           fold into points of light, drawn over a darkened video. Built in code by initVisual4().
-           PLACEHOLDER MEDIA: the video. Its source is CONTRIB_VIDEO_URL at the top of the script. -->
+      <!-- VISUAL 4: contributions lift off as single fields and fold into points of light.
+           Built in code by initVisual4(); the fields are examples. PLACEHOLDER MEDIA: the video
+           behind it when the section stands alone is CONTRIB_VIDEO_URL at the top of the script. -->
       <div class="visual" id="visual-4" aria-hidden="true"></div>
     </div>
   </div>
@@ -673,6 +732,9 @@ a { color: inherit; text-decoration: none; }
   </div>
 </footer>
 
+<!-- The arithmetic of the pinned sequence, kept apart from the page so it can be tested
+     (node --test "tests/*.test.js"). initStage() below reads it as StageTimeline. -->
+<script src="stage-timeline.js"></script>
 <script>
 /* ==========================================================================
    PLACEHOLDER — hero background video. Replace this URL with the final file.
@@ -705,6 +767,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const rand = (a, b) => a + Math.random() * (b - a);
+  // True while the pinned sequence runs (set by initStage()). The visuals of sections 3 and 4
+  // are then clear sheets over the one shared video, so they leave their own footage alone.
+  // initStage() fires "stage:mode" on window whenever this may have changed.
+  const layered = () => $('#dark-band').classList.contains('pinned');
 
   /* ---------- Reduced motion ---------- */
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -830,422 +896,172 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
   })();
 
   /* ==========================================================================
-     PLACEHOLDER VISUAL 2 — abstract map with place markers and a detail card.
-     The card differs by type of place. Auto-cycles; markers can be clicked.
+     Sections 2 to 4: the visuals. Each is a sheet (.ov) of small HTML pieces styled
+     in the stylesheet above ("Sections 2 to 4: what is drawn on each visual").
+     In the pinned sequence the sheet floats over the one shared video. Where a
+     section stands alone (flow mode, reduced motion) sectionVideo() gives its
+     visual a video and dark shade of its own.
+     PLACEHOLDER: every place, value and field below is an example.
      ========================================================================== */
-  (function initVisual2() {
-    const host = $('#visual-2');
-    const NS = 'http://www.w3.org/2000/svg';
-    // Two kinds of place, each with its own fields (bars stand in for values).
-    const TYPES = [
-      { name: 'somewhere to sit and talk', fields: ['time limit', 'noise'], shape: 'circle' },
-      { name: 'badminton court', fields: ['price', 'how to book'], shape: 'square' }
-    ];
-    const MARKERS = [
-      { x: 24, y: 27, t: 0, v: [62, 2] }, { x: 46, y: 54, t: 1, v: [44, 78] },
-      { x: 82, y: 33, t: 0, v: [88, 4] }, { x: 34, y: 74, t: 1, v: [70, 52] },
-      { x: 68, y: 79, t: 0, v: [36, 3] }, { x: 66, y: 19, t: 1, v: [56, 90] },
-      { x: 14, y: 50, t: 0, v: [74, 1] }
-    ];
-    const ROADS = [
-      ['M-5 22 L105 30', 0.6, 0.16], ['M-5 58 L105 50', 0.9, 0.2], ['M-5 86 L105 90', 0.6, 0.14],
-      ['M18 -5 L24 105', 0.6, 0.16], ['M52 -5 L47 105', 0.9, 0.2], ['M80 -5 L87 105', 0.6, 0.14],
-      ['M-5 96 L62 -5', 0.4, 0.1], ['M36 -5 L105 70', 0.4, 0.1],
-      ['M-5 40 C 28 34, 60 72, 105 64', 3.2, 0.06]
-    ];
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    ROADS.forEach(r => {
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', r[0]); p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', 'rgba(255,255,255,' + r[2] + ')'); p.setAttribute('stroke-width', r[1]);
-      svg.appendChild(p);
-    });
-    const nodes = MARKERS.map((m, i) => {
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'marker');
-      const ring = document.createElementNS(NS, 'circle');
-      ring.setAttribute('class', 'ring'); ring.setAttribute('cx', m.x); ring.setAttribute('cy', m.y); ring.setAttribute('r', 5);
-      let dot;
-      if (TYPES[m.t].shape === 'circle') {
-        dot = document.createElementNS(NS, 'circle');
-        dot.setAttribute('cx', m.x); dot.setAttribute('cy', m.y); dot.setAttribute('r', 1.7);
-      } else {
-        dot = document.createElementNS(NS, 'rect');
-        dot.setAttribute('x', m.x - 1.6); dot.setAttribute('y', m.y - 1.6);
-        dot.setAttribute('width', 3.2); dot.setAttribute('height', 3.2); dot.setAttribute('rx', 0.6);
-      }
-      dot.setAttribute('class', 'dot');
-      const hit = document.createElementNS(NS, 'circle');
-      hit.setAttribute('cx', m.x); hit.setAttribute('cy', m.y); hit.setAttribute('r', 6); hit.setAttribute('fill', 'transparent');
-      g.appendChild(ring); g.appendChild(dot); g.appendChild(hit);
-      g.addEventListener('click', () => { show(i); restart(); });
-      svg.appendChild(g);
-      return g;
-    });
-    host.appendChild(svg);
-
-    const card = document.createElement('div');
-    card.className = 'place-card';
-    host.appendChild(card);
-
-    let current = -1, timer = 0, swapTimer = 0;
-    function fill(i) {
-      const m = MARKERS[i], type = TYPES[m.t];
-      let html = '<div class="pc-type label">' + type.name + '</div>';
-      type.fields.forEach((f, k) => {
-        let bar;
-        if (m.t === 0 && k === 1) {           // level meter
-          bar = '<div class="seg">';
-          for (let s = 1; s <= 5; s++) bar += '<i class="' + (s <= m.v[1] ? '' : 'off') + '"></i>';
-          bar += '</div>';
-        } else {
-          bar = '<i style="width:' + m.v[k] + '%"></i>';
-        }
-        html += '<div class="pc-row"><span class="label">' + f + '</span>' + bar + '</div>';
-      });
-      card.innerHTML = html;
-      place(i);
-      card.classList.remove('swap');
-    }
-    // Put the card beside its marker, on the side the marker leaves more room, and keep the
-    // whole card inside the box whatever size the box is.
-    function place(i) {
-      const m = MARKERS[i];
-      const w = host.clientWidth, h = host.clientHeight;
-      if (!m || !w || !h) return;
-      const cw = card.offsetWidth, ch = card.offsetHeight;
-      const pad = Math.max(8, w * 0.035), gap = Math.max(8, w * 0.035);
-      const mx = m.x / 100 * w, my = m.y / 100 * h;
-      const side = (at, size, len, wantBefore) => {
-        const after = at + gap, before = at - gap - size;
-        const fitsAfter = after + size <= len - pad, fitsBefore = before >= pad;
-        const v = wantBefore ? (fitsBefore || !fitsAfter ? before : after) : (fitsAfter || !fitsBefore ? after : before);
-        return Math.max(pad, Math.min(len - size - pad, v));
-      };
-      card.style.left = side(mx, cw, w, m.x > 55).toFixed(1) + 'px';
-      card.style.top = side(my, ch, h, m.y > 55).toFixed(1) + 'px';
-    }
-    if ('ResizeObserver' in window) new ResizeObserver(() => place(current)).observe(host);
-    function show(i) {
-      if (i === current) return;
-      nodes.forEach((n, k) => n.classList.toggle('active', k === i));
-      current = i;
-      clearTimeout(swapTimer);
-      if (reduced) { fill(i); return; }
-      card.classList.add('swap');
-      swapTimer = setTimeout(() => fill(i), 220);
-    }
-    function restart() {
-      clearInterval(timer); timer = 0;
-      if (!reduced) timer = setInterval(() => show((current + 1) % MARKERS.length), 2800);
-    }
-    motionListeners.push(restart);
-    fill(0); nodes[0].classList.add('active'); current = 0;
-    restart();
-  })();
-
-  /* ==========================================================================
-     VISUAL 3 — flip tags drawn over video footage. Each tag is pinned to a place
-     and shows one field; when the field changes, its characters flip to the new
-     value and the tag glows warm, then cools.
-     Two sets, chosen by the width of the block: under 360px the phone set (three
-     larger tags, one change at a time), otherwise the desktop set (eight tags
-     with an age on each, one to three changing together).
-     The footage is VISUAL3_VIDEO_URL at the top of the script. Until it plays,
-     or if it cannot, the tags sit on the black block with faint street lines.
-     PLACEHOLDER: the footage, the tag positions (set for no particular shot) and
-     the field values (examples).
-     ========================================================================== */
-  (function initVisual3() {
-    const host = $('#visual-3');
+  // A video and shade behind one visual, used only while the section stands alone. The video
+  // loads the first time the visual comes near the screen and plays only while it is near.
+  function sectionVideo(host, url) {
     const video = document.createElement('video');
     video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
     video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1;
-    const canvas = document.createElement('canvas');
-    host.appendChild(video);
-    host.appendChild(canvas);
-
-    const MONO = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    const DIM = 'rgba(5,5,5,.58)';       // darkens the footage under the tags; same wash as the hero video (.hero-overlay)
-    // Sizes are in units of 1% of the block's width, so a set scales with the block.
-    // fs/ls: value and label text; pad/gap: inside the tag; dx/dy: tag offset from its anchor;
-    // every: seconds between changes; script: which tags change at each step.
-    const DESKTOP = {
-      fs: 3.4, ls: 2, pad: 1.6, gap: 0.8, dx: 3.5, dy: 2.5, minFs: 9, minLs: 7, age: true, every: 1.5,
-      script: [[0], [2, 5], [3], [1, 4, 6], [7], [2], [0, 3], [5, 6, 7], [4], [1]],
-      tags: [
-        { x: 0.08, y: 0.18, label: 'HOURS', vals: ['09–18', '10–22', '10–00'] },
-        { x: 0.38, y: 0.15, label: 'TIME LIMIT', vals: ['2 H', '90 MIN', 'NONE'] },
-        { x: 0.72, y: 0.23, label: 'STATUS', vals: ['OPEN', 'CLOSED', 'OPEN', 'MOVED'] },
-        { x: 0.22, y: 0.45, label: 'PRICE', vals: ['12 / H', '14 / H', '15 / H'] },
-        { x: 0.56, y: 0.42, label: 'NOISE', vals: ['QUIET', 'LIVELY', 'LOUD'] },
-        { x: 0.74, y: 0.66, label: 'STATUS', vals: ['OPEN', 'CLOSED'] },
-        { x: 0.10, y: 0.70, label: 'QUEUE', vals: ['5 MIN', '20 MIN', 'NONE'] },
-        { x: 0.40, y: 0.90, label: 'BOOKING', vals: ['WALK IN', 'APP ONLY', 'PHONE'] }
-      ]
-    };
-    const PHONE = {
-      fs: 5.2, ls: 3.4, pad: 2.4, gap: 1.2, dx: 4.5, dy: 3, minFs: 11, minLs: 8, age: false, every: 2.2,
-      script: [[0], [1], [2]],
-      tags: [
-        { x: 0.12, y: 0.27, label: 'HOURS', vals: ['09–18', '10–22', '10–00'] },
-        { x: 0.52, y: 0.57, label: 'STATUS', vals: ['OPEN', 'CLOSED', 'OPEN', 'MOVED'] },
-        { x: 0.20, y: 0.89, label: 'QUEUE', vals: ['5 MIN', '20 MIN', 'NONE'] }
-      ]
-    };
-    const ROADS = [[-5, 22, 105, 30, 0.13], [-5, 58, 105, 50, 0.16], [-5, 86, 105, 90, 0.11], [18, -5, 24, 105, 0.13],
-                   [52, -5, 47, 105, 0.16], [80, -5, 87, 105, 0.11], [-5, 96, 62, -5, 0.08], [36, -5, 105, 70, 0.08]];
-
-    const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
-    // White that turns warm (the page's glow colour) as h goes from 0 to 1.
-    const warm = (h, a) => 'rgba(255,' + Math.round(255 - 38 * h) + ',' + Math.round(255 - 95 * h) + ',' + a.toFixed(3) + ')';
-    const padTo = (s, n) => { while (s.length < n) s += ' '; return s; };
-
-    let cfg = null, tags = [], turn = 0, clock = 0;
-    function choose() {
-      const next = S.w < 360 ? PHONE : DESKTOP;
-      if (next === cfg) return;
-      cfg = next; turn = 0; clock = cfg.every - 0.4;
-      tags = cfg.tags.map((t, i) => ({
-        x: t.x, y: t.y, label: t.label, vals: t.vals, i: 0, prev: t.vals[0], cur: t.vals[0],
-        flip: 9, age: 7 + i * 6, n: Math.max.apply(null, t.vals.map(v => v.length))
-      }));
-    }
-    function step(sec) {
-      clock += sec;
-      tags.forEach(t => { t.flip += sec; if (t.flip >= 0) t.age += sec; });
-      if (clock >= cfg.every) {
-        clock = 0;
-        cfg.script[turn++ % cfg.script.length].forEach((idx, j) => {
-          const t = tags[idx];
-          t.prev = t.cur; t.i = (t.i + 1) % t.vals.length; t.cur = t.vals[t.i];
-          t.flip = -j * 0.1; t.age = 0;              // tags in one group start 0.1s apart
-        });
-      }
-    }
-    function draw(dt) {
-      const c = S.ctx, w = S.w, u = w / 100;
-      if (dt > 0) step(dt / 1000);
-      c.clearRect(0, 0, S.w, S.h);
-      if (videoPlaying) {
-        c.fillStyle = DIM; c.fillRect(0, 0, S.w, S.h);
-      } else {
-        c.lineWidth = 1;
-        ROADS.forEach(r => {
-          c.strokeStyle = 'rgba(255,255,255,' + r[4] + ')';
-          c.beginPath(); c.moveTo(r[0] * u, r[1] * u); c.lineTo(r[2] * u, r[3] * u); c.stroke();
-        });
-      }
-      const fs = Math.max(cfg.minFs, cfg.fs * u), ls = Math.max(cfg.minLs, cfg.ls * u);
-      const pad = cfg.pad * u, gap = cfg.gap * u;
-      tags.forEach(t => {
-        const x = t.x * w, y = t.y * w, waiting = t.flip < 0, fl = Math.max(0, t.flip);
-        c.font = '500 ' + fs.toFixed(1) + 'px ' + MONO;
-        const cw = c.measureText('0').width;
-        c.font = '400 ' + ls.toFixed(1) + 'px ' + MONO;
-        const lw = c.measureText(t.label + (cfg.age ? ' · 00s' : '')).width;
-        const bw = Math.max(t.n * cw, lw) + pad * 2, bh = ls + gap + fs + pad * 2;
-        const bx = x + cfg.dx * u, by = y - bh - cfg.dy * u;
-        const heat = waiting ? 0 : clamp(1 - (fl - 0.9) / 1.6);
-        // anchor and leader
-        c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(x, y); c.lineTo(bx, by + bh); c.stroke();
-        if (videoPlaying) { c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.arc(x, y, 2 * u, 0, 6.2832); c.fill(); }
-        c.fillStyle = warm(heat, 1); c.beginPath(); c.arc(x, y, u, 0, 6.2832); c.fill();
-        if (!waiting && fl < 1.2) {
-          c.strokeStyle = 'rgba(255,217,160,' + (0.9 * (1 - fl / 1.2)).toFixed(3) + ')';
-          c.lineWidth = Math.max(1, 0.28 * u);
-          c.beginPath(); c.arc(x, y, (1.4 + 5 * fl / 1.2) * u, 0, 6.2832); c.stroke();
-        }
-        // tag
-        c.beginPath();
-        if (c.roundRect) c.roundRect(bx, by, bw, bh, 1.6 * u); else c.rect(bx, by, bw, bh);
-        c.fillStyle = 'rgba(5,5,5,.78)'; c.fill();
-        c.strokeStyle = warm(heat, 0.26 + 0.5 * heat); c.lineWidth = 1; c.stroke();
-        c.textAlign = 'left'; c.textBaseline = 'top';
-        c.fillStyle = 'rgba(255,255,255,.62)';
-        c.fillText(t.label + (cfg.age ? ' · ' + (t.age < 1 ? 'now' : Math.floor(t.age) + 's') : ''), bx + pad, by + pad);
-        // value: each character squashes flat, swaps and opens again, left to right
-        const a = padTo(t.prev, t.n), b = padTo(t.cur, t.n), cy = by + pad + ls + gap + fs / 2;
-        c.font = '500 ' + fs.toFixed(1) + 'px ' + MONO;
-        c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = warm(heat, 1);
-        for (let i = 0; i < t.n; i++) {
-          const k = a[i] === b[i] ? 1 : clamp((t.flip - i * 0.07) / 0.34);
-          const ch = k < 0.5 ? a[i] : b[i], sy = k < 0.5 ? 1 - 2 * k : 2 * k - 1;
-          if (ch === ' ') continue;
-          c.save(); c.translate(bx + pad + (i + 0.5) * cw, cy); c.scale(1, Math.max(0.03, sy)); c.fillText(ch, 0, 0); c.restore();
-        }
-      });
-    }
-
-    // Footage: loaded only once the block is near the screen, paused while it is away.
-    let videoPlaying = false, sourceSet = false, near = !('IntersectionObserver' in window);
-    video.addEventListener('playing', () => { videoPlaying = true; host.classList.add('has-video'); });
-    video.addEventListener('error', () => { videoPlaying = false; host.classList.remove('has-video'); draw(0); });
-    function syncVideo() {
-      if (reduced || !near || !VISUAL3_VIDEO_URL) { video.pause(); return; }   // reduced motion: footage stays paused
-      if (!sourceSet) { video.src = VISUAL3_VIDEO_URL; sourceSet = true; }
-      const p = video.play();
-      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: black block stays */ });
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; syncVideo(); }, { rootMargin: '50% 0px' }).observe(host);
-    }
-    motionListeners.push(syncVideo);
-
-    const S = fit(canvas, () => { choose(); draw(0); });
-    S.resize();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw(0));
-    makeLoop(host, draw);
-    syncVideo();
-  })();
-
-  /* ==========================================================================
-     VISUAL 4 — open contribution. Contributions appear evenly across the square,
-     each as one field of a place's schema. A ring marks where it was made; the
-     chip lifts off that point, holds long enough to be read, folds into a point
-     of light, and the point rises and fades.
-     Layers, back to front: video (CONTRIB_VIDEO_URL), a dark shade as on the
-     hero video, then this canvas. Without a playing video the canvas is on black.
-     ========================================================================== */
-  (function initVisual4() {
-    const host = $('#visual-4');
-    const video = document.createElement('video');
-    video.muted = true; video.loop = true; video.playsInline = true;
-    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
-    video.preload = 'none'; video.tabIndex = -1;
     const shade = document.createElement('div');
     shade.className = 'visual-shade';
-    const canvas = document.createElement('canvas');
-    host.appendChild(video); host.appendChild(shade); host.appendChild(canvas);
-
-    const TAU = 6.2832, GLOW = '255,217,160';
-    const FIELDS = ['time limit', 'noise', 'price', 'how to book'];
-    const MONO = '"Geist Mono", ui-monospace, Menlo, Consolas, monospace';
-    const clamp = (v, a, b) => Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, v));
-    const lerp = (a, b, m) => a + (b - a) * m;
-    const easeOut = x => 1 - Math.pow(1 - x, 3);
-    function box(c, x, y, w, h, r) {
-      r = Math.min(r, w / 2, h / 2);
-      c.beginPath(); c.moveTo(x + r, y);
-      c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-      c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-    }
-    function disc(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, TAU); }
-
-    let chips = [], debt = 0;
-    // Chip size follows the canvas, within limits that keep the label legible.
-    const dims = () => { const W = clamp(S.w * 0.24, 78, 100); return { W: W, H: W * 0.4, pad: W * 0.09, fs: W * 0.1 }; };
-    // Chips per second. It falls with the room a chip has, so a small canvas (about 250px on a
-    // phone) shows about two readable chips at once where the desktop canvas shows about five.
-    const rate = () => { const W = dims().W; return 2.2 * clamp((S.w * S.w) / (552 * 552) * (100 * 100) / (W * W), 0.3, 1); };
-    // How far a chip has risen above its origin at k (0 to 1) of its life.
-    const liftOf = (k, H) => H * 0.95 * easeOut(clamp(k / 0.12)) + S.h * 0.05 * clamp(k / 0.55) + S.h * 0.24 * Math.pow(clamp((k - 0.6) / 0.4), 1.6);
-    function spawn() {
-      const d = dims();
-      // Even placement: of 16 random candidates, take the one farthest from every chip on the canvas.
-      let best = null, bestScore = -1;
-      for (let n = 0; n < 16; n++) {
-        const x = rand(d.W / 2 + 10, S.w - d.W / 2 - 10), y = rand(d.H * 1.5 + 14, S.h - 14);
-        let score = Infinity;
-        for (const ch of chips) {
-          const k = ch.age / ch.life, weight = k < 0.7 ? 1 : 0.45;   // folded points matter less
-          const dist = Math.hypot((x - ch.x) / d.W, (y - (ch.y - liftOf(k, d.H) + d.H)) / (d.H * 1.6)) / weight;
-          if (dist < score) score = dist;
-        }
-        if (score > bestScore) { bestScore = score; best = { x: x, y: y }; }
-      }
-      chips.push({ x: best.x, y: best.y, age: 0, life: rand(4.6, 5.6), f: Math.floor(Math.random() * FIELDS.length), v: rand(0.25, 0.95), ph: rand(0, TAU) });
-    }
-    function advance(sec) {
-      debt += sec * rate();
-      while (debt >= 1) { debt -= 1; spawn(); }
-      chips = chips.filter(ch => (ch.age += sec) < ch.life);
-    }
-    function draw(dt) {
-      const c = S.ctx, d = dims(), W = d.W, H = d.H, pad = d.pad, fs = d.fs;
-      if (dt > 0) advance(dt / 1000);
-      c.clearRect(0, 0, S.w, S.h);                               // transparent: the video shows through
-      for (const ch of chips) {
-        const k = ch.age / ch.life;
-        const m = clamp((k - 0.55) / 0.15);                      // fold: 0 is a chip, 1 is a point
-        const grow = 0.3 + 0.7 * easeOut(clamp(k / 0.1));
-        const w = lerp(W * grow, 4, m), h = lerp(H * grow, 4, m);
-        const x = ch.x + Math.sin(ch.age * 0.8 + ch.ph) * S.w * 0.006 * clamp(k / 0.3);
-        const y = ch.y - liftOf(k, H);
-        const a = clamp(k / 0.06) * clamp((1 - k) / 0.14);
-        // Origin: a ring at the moment of contribution, then a dot and a tether while the chip holds.
-        if (ch.age < 0.9) {
-          const r = ch.age / 0.9;
-          c.strokeStyle = 'rgba(' + GLOW + ',' + (0.75 * (1 - r)) + ')'; c.lineWidth = 1.2;
-          disc(c, ch.x, ch.y, 4 + 15 * r); c.stroke();
-        }
-        const oa = clamp((0.62 - k) / 0.12);
-        if (oa > 0) {
-          c.strokeStyle = 'rgba(' + GLOW + ',' + (0.4 * oa) + ')'; c.lineWidth = 1;
-          c.beginPath(); c.moveTo(ch.x, ch.y); c.lineTo(x, y + h / 2); c.stroke();
-          c.fillStyle = 'rgba(' + GLOW + ',' + (0.9 * oa) + ')'; disc(c, ch.x, ch.y, 2); c.fill();
-        }
-        if (m >= 1) {                                            // the point of light
-          const halo = c.createRadialGradient(x, y, 0, x, y, 11);
-          halo.addColorStop(0, 'rgba(' + GLOW + ',' + (0.42 * a) + ')'); halo.addColorStop(1, 'rgba(' + GLOW + ',0)');
-          c.fillStyle = halo; disc(c, x, y, 11); c.fill();
-          c.fillStyle = 'rgba(255,255,255,' + (0.95 * a) + ')'; disc(c, x, y, 2); c.fill();
-          continue;
-        }
-        box(c, x - w / 2, y - h / 2, w, h, 7);
-        c.fillStyle = 'rgba(' + Math.round(lerp(5, 255, m)) + ',' + Math.round(lerp(5, 217, m)) + ',' + Math.round(lerp(5, 160, m)) + ',' + (0.8 * a) + ')';
-        c.fill();
-        c.strokeStyle = 'rgba(255,255,255,' + (0.36 * a) + ')'; c.lineWidth = 1; c.stroke();
-        const la = (1 - clamp(m * 2)) * clamp((k - 0.03) / 0.07) * a;   // label and value
-        if (la > 0.01) {
-          c.save(); box(c, x - w / 2, y - h / 2, w, h, 7); c.clip();
-          const lx = x - w / 2 + pad, iw = w - pad * 2, by = y + h / 2 - pad - 3;
-          c.font = '500 ' + fs + 'px ' + MONO; c.textBaseline = 'top'; c.textAlign = 'left';
-          c.fillStyle = 'rgba(255,255,255,' + (0.9 * la) + ')';
-          c.fillText(FIELDS[ch.f].toUpperCase(), lx, y - h / 2 + pad);
-          if (ch.f === 1) {                                      // noise: the five-step level meter of the place card
-            const on = Math.max(1, Math.round(ch.v * 5)), sw = (iw - 8) / 5;
-            for (let s = 0; s < 5; s++) {
-              c.fillStyle = s < on ? 'rgba(' + GLOW + ',' + la + ')' : 'rgba(255,255,255,' + (0.2 * la) + ')';
-              c.fillRect(lx + s * (sw + 2), by, sw, 3);
-            }
-          } else {
-            c.fillStyle = 'rgba(255,255,255,' + (0.2 * la) + ')'; c.fillRect(lx, by, iw, 3);
-            c.fillStyle = 'rgba(' + GLOW + ',' + la + ')'; c.fillRect(lx, by, iw * ch.v, 3);
-          }
-          c.restore();
-        }
-      }
-    }
-    const S = fit(canvas, () => {
-      chips = []; debt = 0;
-      for (let i = 0; i < 260; i++) advance(0.033);              // pre-fill so a still frame is populated
-      draw(0);
-    });
-    S.resize();
-    makeLoop(host, draw);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw(0));
-
-    // Video: loaded the first time the visual comes near the screen, played only while it is on
-    // screen, paused for reduced motion. The shade appears with it (.has-video).
+    host.appendChild(video); host.appendChild(shade);
     let near = !('IntersectionObserver' in window), sourceSet = false;
     video.addEventListener('playing', () => host.classList.add('has-video'));
     video.addEventListener('error', () => host.classList.remove('has-video'));
-    function syncVideo() {
-      if (!CONTRIB_VIDEO_URL) return;
-      if (reduced || !near) { video.pause(); if (reduced) host.classList.remove('has-video'); return; }
-      if (!sourceSet) { video.src = CONTRIB_VIDEO_URL; sourceSet = true; }
+    function sync() {
+      if (!url) return;
+      if (reduced || !near || layered()) { video.pause(); if (reduced) host.classList.remove('has-video'); return; }
+      if (!sourceSet) { video.src = url; sourceSet = true; }
       const p = video.play();
-      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: the canvas stays on black */ });
+      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: the visual stays on black */ });
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; syncVideo(); }, { rootMargin: '50% 0px' }).observe(host);
+      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '50% 0px' }).observe(host);
     }
-    motionListeners.push(syncVideo);
-    syncVideo();
+    motionListeners.push(sync);
+    window.addEventListener('stage:mode', sync);
+    sync();
+  }
+  function sheetIn(host) {
+    const el = document.createElement('div');
+    el.className = 'ov';
+    host.appendChild(el);
+    return el;
+  }
+
+  /* ---------- 2. Place markers and a card of written answers; the card moves from place to place ---------- */
+  (function initVisual2() {
+    const host = $('#visual-2');
+    sectionVideo(host, HERO_VIDEO_URL);
+    const ov = sheetIn(host);
+    // % of the sheet. Spread over the whole sheet, on purpose not on a grid.
+    const POINTS = [[12, 26], [70, 17], [91, 47], [27, 61], [62, 79], [10, 90]];
+    const PLACES = [                                                               // m: which point
+      { m: 1, type: 'Listening bar · 2nd floor', a: 'Vinyl nights', b: 'Cash only', c: '1 h 40 min' },
+      { m: 3, type: 'Noodle counter · side street', a: 'Hand-pulled noodles', b: 'Queue after 7pm', c: '35 min' },
+      { m: 4, type: 'Co-working café · upstairs', a: 'Quiet tables', b: 'Laptops until 5pm only', c: '2 h 15 min' }
+    ];
+    const marks = POINTS.map(p => {
+      const el = document.createElement('span');
+      el.className = 'ov-mk'; el.style.left = p[0] + '%'; el.style.top = p[1] + '%';
+      ov.appendChild(el);
+      return el;
+    });
+    const card = document.createElement('div');
+    card.className = 'place-card';
+    card.innerHTML = '<div class="pc-type"></div><dl><div><dt>Draws people in</dt><dd></dd></div><div><dt>Makes them think twice</dt><dd></dd></div><div><dt>Typical stay</dt><dd></dd></div></dl>';
+    ov.appendChild(card);
+    const type = $('.pc-type', card), dds = $$('dd', card);
+    let n = 0;
+    function show() {
+      const pl = PLACES[n % PLACES.length], p = POINTS[pl.m];
+      marks.forEach((m, i) => m.classList.toggle('on', i === pl.m));
+      type.textContent = pl.type; dds[0].textContent = pl.a; dds[1].textContent = pl.b; dds[2].textContent = pl.c;
+      const right = p[0] <= 50;                       // the card sits on the side with more room
+      card.style.left = (right ? p[0] + 5 : p[0] - 5) + '%';
+      // Beside its point, but never lower than the card's own height allows on a short sheet.
+      const room = host.clientHeight ? 96 - card.offsetHeight / host.clientHeight * 100 : 46;
+      card.style.top = Math.max(4, Math.min(46, room, p[1] - 12)) + '%';
+      card.style.transform = right ? 'none' : 'translateX(-100%)';
+      card.classList.remove('swap');
+    }
+    show();
+    setInterval(() => {
+      if (reduced) return;                            // reduced motion: the card stays on one place
+      card.classList.add('swap');
+      setTimeout(() => { n++; show(); }, 320);
+    }, 3200);
+  })();
+
+  /* ---------- 3. Tags pinned to places; one value changes at a time ---------- */
+  (function initVisual3() {
+    const host = $('#visual-3');
+    sectionVideo(host, VISUAL3_VIDEO_URL);
+    const ov = sheetIn(host);
+    // x, y: % of the sheet; v: the values the tag steps through, in order, then round again. On a sheet under 230px
+    // wide only the first three tags are shown.
+    // The tag stands above and to the right of its point. Points are spread over the whole sheet,
+    // on purpose not on a grid, and far enough apart that no two tags overlap on the square
+    // sheet or on the shorter one of small screens.
+    const TAGS = [
+      { x: 9, y: 27, k: 'Hours', v: ['Open until 22:00', 'Open until 01:00'] },
+      { x: 58, y: 52, k: 'Wait', v: ['No queue', '15 min queue'] },
+      { x: 38, y: 94, k: 'Status', v: ['Opening soon', 'Now open'] },
+      { x: 71, y: 19, k: 'Lunch set', v: ['£9.50', '€12.00', '$13.50', '¥1,400', 'HK$88', 'S$14.00'] },   // no one currency: each change shows another
+      { x: 5, y: 71, k: 'House rule', v: ['Dogs welcome', 'Dogs on terrace only'] }
+    ];
+    const tags = TAGS.map(d => {
+      const el = document.createElement('div');
+      el.className = 'ov-tag'; el.style.left = d.x + '%'; el.style.top = d.y + '%';
+      el.innerHTML = '<i></i><div class="ov-pill"><small></small><b></b></div>';
+      $('small', el).textContent = d.k; $('b', el).textContent = d.v[0];
+      ov.appendChild(el);
+      return { el: el, d: d, at: 0 };
+    });
+    let n = 0;
+    setInterval(() => {
+      if (reduced) return;                            // reduced motion: values stay as they are
+      const t = tags[n++ % tags.length];
+      t.at = (t.at + 1) % t.d.v.length;
+      t.el.classList.remove('chg'); void t.el.offsetWidth; t.el.classList.add('chg');
+      setTimeout(() => { $('b', t.el).textContent = t.d.v[t.at]; }, 250);   // swap the text while it is edge-on
+    }, 1500);
+  })();
+
+  /* ---------- 4. Contributions: a ring where one is made, the field lifts off, folds into a point of light ---------- */
+  (function initVisual4() {
+    const host = $('#visual-4');
+    sectionVideo(host, CONTRIB_VIDEO_URL);
+    const ov = sheetIn(host);
+    const FIELDS = [['seating', '12 outdoor'], ['wifi', 'reliable'], ['queue', '10 min'], ['step_free', 'yes'],
+                    ['payment', 'card only'], ['noise', 'quiet until 6pm'], ['shared', '2 min ago'], ['evidence', 'photo + visit']];
+    let n = 0;
+    // Where the next contribution appears, in % of the sheet: of a few random spots, the one
+    // farthest from the chips already showing. Few tries on purpose, so chips spread over the
+    // sheet without settling into an even pattern; more tries only while the best spot so far
+    // would put two fields on top of each other. Distance is counted in field sizes (a field is
+    // about 34% of the sheet's width long and 13% tall), so 1 means just clear of each other.
+    function pick() {
+      const W = host.clientWidth || 1, H = host.clientHeight || 1;
+      const top = Math.min(60, 19 * W / H + 4);       // room above the point for the field to rise into
+      const shown = $$('.ov-chip', ov);
+      let best = null, bestD = -1;
+      for (let i = 0; i < 30 && (i < 4 || bestD < 1.15); i++) {
+        const cx = rand(6, 66), cy = rand(top, 94);
+        let d = Infinity;
+        shown.forEach(c => { d = Math.min(d, Math.hypot((cx - c.dataset.x) / 34, (cy - c.dataset.y) * H / W / 13)); });
+        if (d > bestD) { bestD = d; best = [cx, cy]; }
+      }
+      return best;
+    }
+    function spawn(x, y, still) {
+      const f = FIELDS[n++ % FIELDS.length];
+      const el = document.createElement('div');
+      el.className = 'ov-chip';
+      const at = x === undefined ? pick() : [x, y];
+      el.dataset.x = at[0]; el.dataset.y = at[1];
+      el.style.left = at[0] + '%'; el.style.top = at[1] + '%';
+      el.innerHTML = '<span class="o-ring"></span><span class="o-dot"></span><span class="field"></span><span class="spark"></span>';
+      $('.field', el).innerHTML = f[0] + ': <em></em>'; $('em', el).textContent = f[1];
+      ov.appendChild(el);
+      if (!still) setTimeout(() => el.remove(), 5100);      // its animation lasts 5 seconds
+    }
+    if (reduced) {                                    // reduced motion: four fields, held still
+      [[8, 40], [52, 34], [30, 66], [58, 91]].forEach(p => spawn(p[0], p[1], true));
+    } else {
+      spawn(); spawn();
+    }
+    // How many show at once follows the room: five on the square sheet, three on the shorter one.
+    const most = () => Math.max(2, Math.min(6, Math.round((host.clientHeight || 1) / (host.clientWidth || 1) * 5)));
+    setInterval(() => { if (!reduced && $$('.ov-chip', ov).length < most()) spawn(); }, 950);
   })();
 
   /* ---------- 7. Closing block background ---------- */
@@ -1263,37 +1079,60 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 
   /* ---------- Pinned sequence: hero + sections 2 to 4 ----------
      Pinned mode: the stage holds still and shows one of four steps: hero, section 2, 3 or 4.
-       Scrolling is never taken over. The scroll position only decides which step is current;
-       each change of step then plays by itself, to the end, in either direction.
-       1. The hero box shrinks (zooms out) and lands behind the section 2 visual,
-          becoming its back layer, while the headline fades and section 2 fades in.
-       2. Sections 2, 3 and 4 then replace each other in place.
-     Flow mode (small screens, or reduced motion): normal scrolling, static hero box. */
+       Scrolling is never taken over. The hero gives way to section 2 by itself after a short
+       scroll. The changes between sections 2, 3 and 4 follow the scroll: each is spread over
+       SWAP screen heights of scrolling, so it moves only as far and as fast as the visitor
+       scrolls. When they stop part-way, the change finishes by itself to the nearer section,
+       and holds there until the scroll clearly heads for the other one. What is on screen eases toward the scroll
+       position at a limited speed, so a fast flick plays the change through instead of skipping it.
+       1. The hero box shrinks (zooms out) and lands where the section 2 visual sits, while the
+          headline fades. It then opens into three sheets seen at a slight angle: the video
+          (the box itself), the dark shade lifted off it, and the section 2 visual dropping in
+          on top.
+       2. Sections 2, 3 and 4 then replace each other. Each change plays in a fixed order: the
+          text clears, the top sheet falls through the shade and the video, the frame crosses
+          to the other side, the next sheet drops into place and the new text arrives.
+     The angle: on wide screens the sheets tilt back 2 degrees and swing 17 degrees about their
+     vertical axis to face the centre of the page, one way on the right and the other on the
+     left. On small screens the frame does not change sides, so there is no swing and the tilt
+     is 22 degrees. The gap between video and top sheet is 40% of the frame's width on both.
+     Flow mode (sections too tall for the screen, or reduced motion): normal scrolling, static
+     hero box, flat visuals each with its own video. */
   (function initStage() {
     const band = $('#dark-band'), stage = $('#stage');
     const hero = $('#hero'), box = $('#hero-box'), media = $('#hero-media'), target = $('#visual-2');
     const stories = $$('.story', band);
-    const clamp = v => Math.max(0, Math.min(1, v));
-    const lerp = (a, b, m) => a + (b - a) * m;
+    // The timeline arithmetic lives in stage-timeline.js, where it is unit tested.
+    const TL = window.StageTimeline, clamp = TL.clamp, lerp = TL.lerp;
     const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const FADE = 0.2;          // share of each section's scroll spent fading in, and fading out
     let pinned = false, queued = false, T = null;
 
-    /* Steps (pinned mode). REST holds where each step sits on the played timeline, in screen heights:
-       hero, section 2, section 3, section 4. `shown` is the point of that timeline now on screen. */
-    const REST = [0, 1.3 + 1.1 * 0.3, 1.3 + 1.1 * 1.5, 1.3 + 1.1 * 2.5];
-    const HERO_STEP = 0.08;    // scroll, in screen heights, before the hero gives way to section 2
-    const HOLD = [1.9, 1.5, 1.6];   // scroll, in screen heights, that sections 2, 3 and 4 each hold for
+    /* Steps (pinned mode): hero, section 2, section 3, section 4. Where each rests on the played
+       timeline, and how much scroll each holds for, is set in stage-timeline.js. `shown` is the
+       point of that timeline now on screen. */
+    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal();
     const small = window.matchMedia('(max-width: 899px)');
     const svh = document.createElement('div');   // measures the screen height with the browser's bars showing
     svh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
     document.body.appendChild(svh);
-    const stepMs = () => small.matches ? 800 : 1100;   // time one change of step takes to play
-    let shown = 0, current = 0, raf = 0;
+    const speed = () => small.matches ? 1.5 : 1.1;   // fastest the timeline plays, in screen heights a second
+    let shown = 0, goal = 0, vel = 0, lastT = 0, raf = 0;
 
     const visuals = stories.map(s => s.querySelector('.visual'));
     const texts = stories.map(s => $$('.story-text > h2, .story-text > p', s));
     let rects = [];
+
+    /* The layered frame. Depths are measured up from the video: video 0, shade half the gap,
+       top sheet the whole gap. Every sheet gets the same view (perspective, swing, tilt), so
+       they read as one stack although each element is transformed by itself. */
+    const shade = $('#frame-shade'), wash = $('.hero-overlay', box);
+    const GAP = 0.40;          // video to top sheet, as a share of the frame's width (its shorter side if not square)
+    const SWING = 17;          // degrees about the vertical axis, toward the centre of the page
+    const tiltDeg = () => small.matches ? 22 : 2;
+    const VIEW = 3.6;          // viewing distance, in frame widths
+    const FIT = 0.9;           // the opened stack is drawn slightly smaller so it stays in its slot
+    let yaws = [0, 0, 0];      // swing of the frame at each section's position
 
     // Split a text block into masked lines and words (same words, same order), or restore it.
     function split(el, order) {
@@ -1323,7 +1162,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
       band.classList.remove('pinned');
       texts.forEach(list => list.forEach(unsplit));
       visuals.forEach(v => v.removeAttribute('style'));
-      stories.forEach(s => s.removeAttribute('data-state'));
+      stories.forEach(s => { s.removeAttribute('data-state'); s.style.removeProperty('z-index'); });
       const room = Math.min(window.innerHeight, svh.offsetHeight || Infinity) - 64 - 40;   // space under the top bar, with the browser's bars showing
       const fits = stories.every(s => s.querySelector('.story-grid').offsetHeight <= room);
       pinned = fits && !reduced;
@@ -1334,20 +1173,27 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
         const a = stage.getBoundingClientRect();
         rects = visuals.map(v => { const b = v.getBoundingClientRect(); return { l: b.left - a.left, t: b.top - a.top, w: b.width, h: b.height }; });
         T = rects[0];
+        // A frame left of centre swings one way, right of centre the other; a centred one not at all.
+        yaws = rects.map(r => {
+          const off = r.l + r.w / 2 - a.width / 2;
+          return Math.abs(off) < a.width * 0.08 ? 0 : (off > 0 ? -SWING : SWING);
+        });
         band.style.height = ((HERO_STEP + HOLD.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
         cancelAnimationFrame(raf); raf = 0;
-        current = stepAt(); shown = REST[current];
+        scrollGoal.reset(); shown = goal = goalAt(true); vel = 0;
       } else {
         band.style.removeProperty('height'); delete band.dataset.dark;
         box.removeAttribute('style'); hero.removeAttribute('style'); media.removeAttribute('style'); stage.removeAttribute('style');
+        shade.removeAttribute('style'); wash.removeAttribute('style');
       }
       apply();
+      window.dispatchEvent(new Event('stage:mode'));
     }
     function apply() {
       queued = false;
       const vh = window.innerHeight, vw = stage.clientWidth;
       const scrolled = pinned && !reduced ? shown * vh : -band.getBoundingClientRect().top;
-      const lead = vh * 1.3;                           // length of the hero transition on the played timeline
+      const lead = vh * TL.LEAD;                           // length of the hero transition on the played timeline
       const t0 = clamp(scrolled / lead);
       if (reduced || !pinned) {
         stories.forEach((s, i) => {
@@ -1361,33 +1207,49 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
         return;
       }
       if (!T) return;
-      const u = (scrolled - lead) / (vh * 1.1);        // 0.3, 1.5 and 2.5 are the resting points of sections 2, 3 and 4
-      const r1 = clamp((u - 0.65) / 0.55), r2 = clamp((u - 1.8) / 0.5);  // progress of the frame's 2-to-3 and 3-to-4 moves
+      const u = (scrolled - lead) / (vh * TL.UNIT);    // TL.REST_AT lists the resting points of sections 2, 3 and 4
+      // Progress of the 2-to-3 and 3-to-4 changes (t1, t2) and of the frame's crossing inside each (r1, r2).
+      const sw = TL.swaps(u), t1 = sw.t1, t2 = sw.t2, r1 = sw.r1, r2 = sw.r2;
 
       // Hero box. Step A: shrinks to the visual's size and moves down to its height, staying centred.
       // Step B: slides sideways into the section 2 position. After that it is the shared frame and
       // slides across for section 3 and back for section 4.
       const a = ease(clamp(t0 / 0.45)), b = ease(clamp((t0 - 0.45) / 0.4));
       const w = lerp(vw - 24, T.w, a), h = lerp(vh - 76, T.h, a);
-      const left = lerp((vw - w) / 2, T.l, b) + (rects[1].l - rects[0].l) * ease(r1) + (rects[2].l - rects[1].l) * ease(r2);
-      const top = lerp(64, T.t, a) + (rects[1].t - rects[0].t) * ease(r1) + (rects[2].t - rects[1].t) * ease(r2);
+      const left = lerp((vw - w) / 2, T.l, b) + (rects[1].l - rects[0].l) * r1 + (rects[2].l - rects[1].l) * r2;
+      const top = lerp(64, T.t, a) + (rects[1].t - rects[0].t) * r1 + (rects[2].t - rects[1].t) * r2;
       box.style.width = w + 'px';
       box.style.height = h + 'px';
       box.style.top = top + 'px';
       box.style.left = left + 'px';
       media.style.setProperty('--s', lerp(1, Math.max(T.w / vw, T.h / vh), a).toFixed(4));
-      media.style.opacity = (1 - clamp(r1 / 0.5)).toFixed(3);          // the video is the back layer of section 2 only
+
+      // The view of the stack. g: how far the landed box has opened into sheets (0 flat, 1 open).
+      const g = ease(clamp((t0 - 0.55) / 0.4));
+      const gap = Math.min(T.w, T.h) * GAP * g;       // of the shorter side, where the frame is not square
+      const view = 'perspective(' + (T.w * VIEW).toFixed(0) + 'px) scale(' + lerp(1, FIT, g).toFixed(4) + ') rotateY(' +
+        (lerp(lerp(yaws[0], yaws[1], r1), yaws[2], r2) * g).toFixed(2) + 'deg) rotateX(' + (tiltDeg() * g).toFixed(2) + 'deg)';
+      // A sheet at depth z above the video. The stack is centred on the frame's slot, so the
+      // video sits half a gap behind it and the top sheet half a gap in front.
+      const sheet = z => g ? view + ' translateZ(' + (z - gap / 2).toFixed(1) + 'px)' : 'none';
+      // The three top sheets: depth and opacity of each, and how strongly a falling one lights
+      // the video (hit) and the shade (hitShade) as it passes through them.
+      const layers = TL.topSheets(t0, t1, t2, gap), tops = layers.tops, hit = layers.hit, hitShade = layers.hitShade;
+      box.style.transform = sheet(0);
+      box.style.setProperty('--hit', hit.toFixed(3));
+      shade.style.width = w + 'px';
+      shade.style.height = h + 'px';
+      shade.style.top = top + 'px';
+      shade.style.left = left + 'px';
+      shade.style.transform = sheet(gap / 2);
+      shade.style.opacity = g.toFixed(3);
+      shade.style.setProperty('--hit', hitShade.toFixed(3));
+      wash.style.opacity = (1 - g).toFixed(3);                         // the wash inside the box hands over to the shade sheet
       stage.style.setProperty('--white', (1 - clamp((t0 - 0.25) / 0.25)).toFixed(3));   // white page turns black
       const dark = t0 > 0.36 ? '1' : '0';                                                // tells the top bar when to turn black
       if (band.dataset.dark !== dark) { band.dataset.dark = dark; window.dispatchEvent(new Event('stage:tone')); }
       hero.style.setProperty('--head', (1 - clamp(t0 / 0.25)).toFixed(3));
 
-      // Visual content: rides with the frame and cross-fades halfway through each change.
-      const show = [
-        clamp((t0 - 0.72) / 0.25) * (1 - clamp(r1 / 0.5)),
-        clamp((r1 - 0.5) / 0.5) * (1 - clamp(r2 / 0.5)),
-        clamp((r2 - 0.5) / 0.5)
-      ];
       // Text: a state per section; the CSS plays the in and out animations.
       const state = [
         // Order of each change: old text leaves, then the frame moves, then new text arrives.
@@ -1399,41 +1261,41 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
       stories.forEach((s, i) => {
         s.style.setProperty('--o', '1'); s.classList.add('live');
         if (s.dataset.state !== state[i]) s.dataset.state = state[i];
-        const v = visuals[i];
-        v.style.transform = 'translate(' + (left - rects[i].l).toFixed(1) + 'px,' + (top - rects[i].t).toFixed(1) + 'px)';
-        v.style.opacity = show[i].toFixed(3);
-        v.style.pointerEvents = show[i] > 0.5 ? 'auto' : 'none';
+        // Visual: the top sheet. It rides with the frame at its own depth. The section is stacked
+        // to match that depth, above the shade (z-index 3), between shade and video (the hero,
+        // z-index 1) or under the video, so a falling sheet is really hidden by what it passes.
+        const v = visuals[i], p = tops[i];
+        const move = 'translate(' + (left - rects[i].l).toFixed(1) + 'px,' + (top - rects[i].t).toFixed(1) + 'px)';
+        v.style.transform = g ? move + ' ' + sheet(p.z) : move;
+        v.style.opacity = p.o.toFixed(3);
+        v.style.pointerEvents = p.o > 0.5 ? 'auto' : 'none';
+        s.style.zIndex = p.z >= gap / 2 ? 4 : (p.z >= 0 ? 2 : 0);
       });
     }
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(apply); } };
 
-    // Which step the scroll position asks for.
-    function stepAt() {
-      const y = -band.getBoundingClientRect().top / window.innerHeight;
-      let k = 0, edge = HERO_STEP;
-      while (k < HOLD.length && y >= edge) { edge += HOLD[k]; k++; }
-      return k;
-    }
-    // Play from what is on screen now to a step. A new call replaces the one in flight, so a fast
-    // scroll through several steps plays one short move to the last of them.
-    function play(to) {
-      const from = shown, dist = Math.abs(REST[to] - from), start = performance.now();
-      const ms = Math.max(450, Math.min(1400, stepMs() * dist / 1.3));
-      const curve = raf ? (x => 1 - Math.pow(1 - x, 3)) : ease;   // already moving: no slow start
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function tick(now) {
-        const k = Math.min(1, (now - start) / ms);
-        shown = from + (REST[to] - from) * curve(k);
-        apply();
-        raf = k < 1 ? requestAnimationFrame(tick) : 0;
-      });
+    // Where on the timeline the scroll position asks to be. settle: the scroll has stopped, so a
+    // change caught part-way finishes to the nearer section (see createScrollGoal).
+    const goalAt = settle => scrollGoal.at(-band.getBoundingClientRect().top / window.innerHeight, settle);
+    // Ease what is on screen toward the goal, one frame at a time (see chaseStep).
+    function chase(now) {
+      const s = TL.chaseStep(shown, vel, goal, (now - lastT) / 1000, speed());
+      lastT = now; shown = s.shown; vel = s.vel;
+      apply();
+      raf = s.done ? 0 : requestAnimationFrame(chase);
     }
 
-    let resizeTimer = 0;
+    let resizeTimer = 0, idleTimer = 0;
     window.addEventListener('scroll', () => {
       if (!pinned || reduced) { request(); return; }
-      const next = stepAt();
-      if (next !== current) { current = next; play(next); }
+      const go = settle => {
+        goal = goalAt(settle);
+        if (!raf && goal !== shown) { lastT = performance.now(); raf = requestAnimationFrame(chase); }
+      };
+      go(false);
+      // A change never stays half done: shortly after the scroll stops it finishes to whichever
+      // section is nearer, without moving the page.
+      clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (pinned && !reduced) go(true); }, 180);
     }, { passive: true });
     // On touch screens the browser's bars slide away while scrolling, which changes the height
     // only. The layout is sized to the smaller height already, so that is not a reason to rebuild.

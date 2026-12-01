@@ -1,0 +1,16 @@
+#!/bin/sh
+# Runs the unit tests before every push; a failing test stops the push.
+# Turned on once per clone with:  git config core.hooksPath .githooks
+# To push without it (not advised):  git push --no-verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+ls tests/*.test.js >/dev/null 2>&1 || exit 0          # nothing to run on this branch
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: Node.js is needed to run the tests (node --test). Push stopped." >&2
+  exit 1
+fi
+if ! out=$(node --test "tests/*.test.js" 2>&1); then
+  echo "$out" >&2
+  echo "pre-push: tests failed. Push stopped." >&2
+  exit 1
+fi
+echo "pre-push: tests passed."
