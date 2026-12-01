@@ -120,11 +120,16 @@ a { color: inherit; text-decoration: none; }
   background: var(--paper); color: var(--ink); border-bottom-color: transparent;
 }
 .menu-button {
-  display: none; margin-left: auto;
-  font: inherit; font-size: 0.95rem; color: inherit;
-  background: none; border: 1px solid currentColor; border-radius: 8px;
-  padding: 7px 14px; cursor: pointer;
+  display: none; margin-left: auto; margin-right: -8px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; padding: 0;
+  color: inherit; background: none; border: 0; border-radius: 8px; cursor: pointer;
 }
+/* Three bars; they fold into a cross while the menu is open. */
+.menu-button span { display: block; width: 20px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
+.menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
 /* ---------- 1. Hero ----------
    A rounded box holding the background video. In the pinned sequence, initStage()
@@ -182,6 +187,7 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
 }
 .visual canvas, .visual svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#visual-2 { container-type: inline-size; }
 
 @media (min-width: 900px) {
   .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -276,19 +282,20 @@ a { color: inherit; text-decoration: none; }
 /* Section 2 visual: detail card */
 .place-card {
   position: absolute; z-index: 2;
-  width: min(200px, 46%);
-  padding: 14px; border-radius: 12px;
+  width: clamp(104px, 46%, 200px);                /* sizes below follow the box width (cqw), so the card stays in proportion */
+  padding: clamp(9px, 3.2cqw, 14px); border-radius: clamp(8px, 2.8cqw, 12px);
   background: #fff; color: var(--ink);
   box-shadow: 0 16px 40px rgba(0,0,0,.45);
-  display: flex; flex-direction: column; gap: 12px;
+  display: flex; flex-direction: column; gap: clamp(7px, 2.8cqw, 12px);
   transition: opacity .35s;
   pointer-events: none;
 }
 .place-card.swap { opacity: 0; }
+.place-card .label { font-size: clamp(0.5625rem, 2.7cqw, 0.72rem); }
 .pc-type { color: var(--ink); line-height: 1.3; }
-.pc-row { display: flex; flex-direction: column; gap: 6px; }
+.pc-row { display: flex; flex-direction: column; gap: clamp(4px, 1.4cqw, 6px); }
 .pc-row span { color: var(--muted); }
-.pc-row i { display: block; height: 8px; border-radius: 4px; background: var(--ink); }
+.pc-row i { display: block; height: clamp(5px, 1.9cqw, 8px); border-radius: 4px; background: var(--ink); }
 .pc-row .seg { display: flex; gap: 4px; }
 .pc-row .seg i { flex: 1; }
 .pc-row .seg i.off { background: var(--line); }
@@ -392,10 +399,42 @@ a { color: inherit; text-decoration: none; }
   .card-icon svg { width: 20px; height: 20px; }
   .card h3 { margin-top: 24px; }
   .partner-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Story on small screens: the visual sits in the upper part of the screen with the text
+     centred below it, so the three sections share one layout and replace each other in place. */
+  .hero h1 { font-size: 2rem; line-height: 1.05; }
+  .dark-band .story { padding-block: 40px; }
+  .dark-band .story-grid { gap: 24px; }
+  .dark-band .visual { order: -1; width: min(78vw, 30vh); width: min(78vw, 30svh); }
+  .dark-band .story-text { align-items: center; text-align: center; gap: 14px; padding-inline: 14px; }
+  .dark-band .h2 { font-size: 1.5rem; line-height: 1.19; letter-spacing: -0.02em; }
+  .dark-band .story-text .second { font-size: 0.9375rem; line-height: 1.35; }
+  .dark-band .body { font-size: 0.875rem; line-height: 1.43; }
+  .dark-band .btn { font-size: 0.875rem; padding: 10px 16px; border-radius: 6px; }
+  .dark-band .tip-host { margin-top: 6px; }
+  /* Pinned: the stage is as tall as the screen with the browser's bars showing (svh), so nothing
+     hides behind them, and each section is centred in the space under the top bar. */
+  .dark-band.pinned .stage { height: 100svh; }
+  .dark-band.pinned .story { padding-block: calc(var(--bar) + 12px) 12px; }
+  /* Text arrives about 1.4 times faster than on large screens. */
+  .dark-band.pinned .story[data-state="in"] .story-text .li {
+    transition: opacity .57s ease-out, transform .7s cubic-bezier(.2,.7,.2,1);
+    transition-delay: calc(.04s + var(--e, 0) * .085s + var(--l, 0) * .065s);
+  }
+  .dark-band.pinned .story[data-state="in"] .story-text .w {
+    transition: opacity .43s ease-out;
+    transition-delay: calc(.14s + var(--e, 0) * .085s + var(--i, 0) * .013s);
+  }
+  .dark-band.pinned .story[data-state="in"] .story-text .h2 .w {
+    transition: color .8s ease-out;
+    transition-delay: calc(.14s + var(--i, 0) * .05s);
+  }
+  .dark-band.pinned .story[data-state="in"] .story-text .tip-host { transition: opacity .57s ease-out .8s; }
 }
 
 /* ---------- Reduced motion: no movement anywhere ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .menu-button span { transition: none; }
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .scroll-cue i::after, .marker.active .ring { animation: none; }
@@ -431,7 +470,7 @@ a { color: inherit; text-decoration: none; }
       <a href="technology.html" class="nav-link">Technology</a>
     </nav>
 
-    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -822,12 +861,28 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
         html += '<div class="pc-row"><span class="label">' + f + '</span>' + bar + '</div>';
       });
       card.innerHTML = html;
-      card.style.left = m.x + '%'; card.style.top = m.y + '%';
-      const tx = m.x > 55 ? 'calc(-100% - 16px)' : '16px';
-      const ty = m.y > 55 ? 'calc(-100% - 12px)' : '12px';
-      card.style.transform = 'translate(' + tx + ',' + ty + ')';
+      place(i);
       card.classList.remove('swap');
     }
+    // Put the card beside its marker, on the side the marker leaves more room, and keep the
+    // whole card inside the box whatever size the box is.
+    function place(i) {
+      const m = MARKERS[i];
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!m || !w || !h) return;
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      const pad = Math.max(8, w * 0.035), gap = Math.max(8, w * 0.035);
+      const mx = m.x / 100 * w, my = m.y / 100 * h;
+      const side = (at, size, len, wantBefore) => {
+        const after = at + gap, before = at - gap - size;
+        const fitsAfter = after + size <= len - pad, fitsBefore = before >= pad;
+        const v = wantBefore ? (fitsBefore || !fitsAfter ? before : after) : (fitsAfter || !fitsBefore ? after : before);
+        return Math.max(pad, Math.min(len - size - pad, v));
+      };
+      card.style.left = side(mx, cw, w, m.x > 55).toFixed(1) + 'px';
+      card.style.top = side(my, ch, h, m.y > 55).toFixed(1) + 'px';
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(() => place(current)).observe(host);
     function show(i) {
       if (i === current) return;
       nodes.forEach((n, k) => n.classList.toggle('active', k === i));
@@ -998,7 +1053,11 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
     const REST = [0, 1.3 + 1.1 * 0.3, 1.3 + 1.1 * 1.5, 1.3 + 1.1 * 2.5];
     const HERO_STEP = 0.08;    // scroll, in screen heights, before the hero gives way to section 2
     const HOLD = [1.9, 1.5, 1.6];   // scroll, in screen heights, that sections 2, 3 and 4 each hold for
-    const STEP_MS = 1100;      // time one change of step takes to play
+    const small = window.matchMedia('(max-width: 899px)');
+    const svh = document.createElement('div');   // measures the screen height with the browser's bars showing
+    svh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(svh);
+    const stepMs = () => small.matches ? 800 : 1100;   // time one change of step takes to play
     let shown = 0, current = 0, raf = 0;
 
     const visuals = stories.map(s => s.querySelector('.visual'));
@@ -1034,7 +1093,7 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
       texts.forEach(list => list.forEach(unsplit));
       visuals.forEach(v => v.removeAttribute('style'));
       stories.forEach(s => s.removeAttribute('data-state'));
-      const room = window.innerHeight - 64 - 40;
+      const room = Math.min(window.innerHeight, svh.offsetHeight || Infinity) - 64 - 40;   // space under the top bar, with the browser's bars showing
       const fits = stories.every(s => s.querySelector('.story-grid').offsetHeight <= room);
       pinned = fits && !reduced;
       band.classList.toggle('pinned', pinned);
@@ -1128,7 +1187,7 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
     // scroll through several steps plays one short move to the last of them.
     function play(to) {
       const from = shown, dist = Math.abs(REST[to] - from), start = performance.now();
-      const ms = Math.max(450, Math.min(1400, STEP_MS * dist / 1.3));
+      const ms = Math.max(450, Math.min(1400, stepMs() * dist / 1.3));
       const curve = raf ? (x => 1 - Math.pow(1 - x, 3)) : ease;   // already moving: no slow start
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(function tick(now) {
@@ -1145,7 +1204,15 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
       const next = stepAt();
       if (next !== current) { current = next; play(next); }
     }, { passive: true });
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(chooseMode, 120); });
+    // On touch screens the browser's bars slide away while scrolling, which changes the height
+    // only. The layout is sized to the smaller height already, so that is not a reason to rebuild.
+    const touch = window.matchMedia('(pointer: coarse)');
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (touch.matches && window.innerWidth === lastWidth) { if (pinned) apply(); else request(); return; }
+      lastWidth = window.innerWidth;
+      clearTimeout(resizeTimer); resizeTimer = setTimeout(chooseMode, 120);
+    });
     motionListeners.push(chooseMode);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(chooseMode);
     chooseMode();
