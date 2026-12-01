@@ -301,19 +301,22 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 5. Three cards ---------- */
 .props { padding-block: clamp(88px, 14vh, 180px); overflow: clip; }
-.props-head { display: flex; flex-direction: column; gap: 20px; }
-.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-block: clamp(48px, 8vh, 88px); }
+.props-head h2 { max-width: 16em; }
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(40px, 7vh, 64px); }
 .fan-slot { min-width: 0; display: flex; }
 .card {
   flex: 1;
-  display: flex; flex-direction: column; gap: 56px; justify-content: space-between;
-  padding: 28px; border-radius: 12px;
-  background: var(--paper); border: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  padding: 40px; border-radius: 16px; min-height: 420px;
+  background: var(--wash);
 }
-.card h3 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); }
-.card p { font-size: 1rem; line-height: 1.5; color: var(--muted); }
-.card p strong { font-weight: 600; color: var(--ink); }
-.props-close { font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.3; letter-spacing: -0.015em; max-width: 30em; }
+.card-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 12px; background: var(--paper); color: var(--ink);
+}
+.card-icon svg { width: 28px; height: 28px; }
+.card h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.2; margin-top: clamp(40px, 5vw, 64px); }
+.card p { font-size: 1rem; line-height: 1.5; color: var(--muted); margin-top: auto; padding-top: 24px; max-width: 26em; }
 
 /* ---------- 6. Partners ---------- */
 .partners { padding-block: clamp(56px, 9vh, 110px) clamp(140px, 24vh, 280px); }
@@ -384,7 +387,10 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 899px) {
   .fan { grid-template-columns: 1fr; gap: 12px; }
-  .card { gap: 28px; }
+  .card { padding: 24px; border-radius: 8px; min-height: 0; }
+  .card-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .card-icon svg { width: 20px; height: 20px; }
+  .card h3 { margin-top: 24px; }
   .partner-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -510,30 +516,31 @@ a { color: inherit; text-decoration: none; }
 <section class="props" id="section-5">
   <div class="wrap">
     <div class="props-head">
-      <h2 class="display h2" data-reveal>Breadth, depth and freshness</h2>
-      <p class="body" data-reveal style="--d:.08s">Three properties of the data follow from the technology.</p>
+      <h2 class="display h2" data-reveal>What understanding every place makes possible</h2>
     </div>
     <div class="fan">
       <div class="fan-slot" data-reveal>
         <article class="card">
-          <h3 class="display">Breadth</h3>
-          <p><strong>Coverage.</strong> With no vetting step, the source base is everyone who visits and runs places. Coverage extends to more places and more kinds of place.</p>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+          <h3 class="display">A new way to discover places.</h3>
+          <p>People search for what a place offers, not where it is. A shop upstairs or on a side street gets found for exactly what it does.</p>
         </article>
       </div>
       <div class="fan-slot" data-reveal style="--d:.1s">
         <article class="card">
-          <h3 class="display">Depth</h3>
-          <p><strong>Attribute granularity.</strong> Each kind of place carries its own schema, so a place is described field by field, well beyond a name, a category and a rating.</p>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>
+          <h3 class="display">Broad, deep and fresh, all at once.</h3>
+          <p>More kinds of place, more detail on each, and changes that show as they happen.</p>
         </article>
       </div>
       <div class="fan-slot" data-reveal style="--d:.2s">
         <article class="card">
-          <h3 class="display">Freshness</h3>
-          <p><strong>Latency.</strong> Contribution is continuous. A change enters the data when it is observed, with no wait for the next release.</p>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3 class="display">We understand places, not people.</h3>
+          <p>Everything people share is anonymised. No answer points back to the person who gave it.</p>
         </article>
       </div>
     </div>
-    <p class="props-close" data-reveal>Breadth and depth compound. Any community can define a schema for a new kind of place, which extends coverage and granularity without central curation.</p>
   </div>
 </section>
 
