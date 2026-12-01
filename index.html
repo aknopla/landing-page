@@ -186,7 +186,9 @@ a { color: inherit; text-decoration: none; }
   background: var(--ink); border-radius: var(--radius-block);
   overflow: hidden;
 }
-.visual canvas, .visual svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.visual canvas, .visual svg, .visual video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.visual video { object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.visual.has-video video { opacity: 1; }
 #visual-2 { container-type: inline-size; }
 
 @media (min-width: 900px) {
@@ -439,7 +441,7 @@ a { color: inherit; text-decoration: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .scroll-cue i::after, .marker.active .ring { animation: none; }
   .marker.active .ring { opacity: .7; }
-  .dropdown, .dropdown-inner, .tip, .place-card, .hero video { transition: none; }
+  .dropdown, .dropdown-inner, .tip, .place-card, .hero video, .visual video { transition: none; }
 }
 </style>
 </head>
@@ -522,8 +524,9 @@ a { color: inherit; text-decoration: none; }
         <p class="body">Urban places change faster than location data is refreshed. A shop can open and close within months; its hours, prices and rules can change in a week.</p>
         <p class="body">Aknopla updates each place record as the change is observed, sourced from the people who were just there.</p>
       </div>
-      <!-- PLACEHOLDER VISUAL 3: grid of place markers that appear, disappear and update.
-           Built in code by initVisual3(); replace the contents of #visual-3 to swap it. -->
+      <!-- VISUAL 3: place tags whose values flip as they change, drawn over video footage.
+           Built in code by initVisual3(). PLACEHOLDER MEDIA: the footage is VISUAL3_VIDEO_URL
+           at the top of the script. -->
       <div class="visual" id="visual-3" aria-hidden="true"></div>
     </div>
   </div>
@@ -655,6 +658,14 @@ a { color: inherit; text-decoration: none; }
    If the video cannot load or play, the animated canvas behind it stays visible.
    ========================================================================== */
 const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Shore_Drive_Traffic.webm';
+
+/* ==========================================================================
+   PLACEHOLDER — footage under the tags in section 3. Replace this URL with the
+   final file: a fixed-camera shot, cropped to a square by the page, that loops
+   cleanly. For now it reuses the hero file, so the same attribution applies.
+   Set it to '' to show the tags on the black block with no footage.
+   ========================================================================== */
+const VISUAL3_VIDEO_URL = HERO_VIDEO_URL;
 
 (function () {
   'use strict';
@@ -902,62 +913,160 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
   })();
 
   /* ==========================================================================
-     PLACEHOLDER VISUAL 3 — grid of place markers; about once a second a few
-     markers appear, disappear or update.
+     VISUAL 3 — flip tags drawn over video footage. Each tag is pinned to a place
+     and shows one field; when the field changes, its characters flip to the new
+     value and the tag glows warm, then cools.
+     Two sets, chosen by the width of the block: under 360px the phone set (three
+     larger tags, one change at a time), otherwise the desktop set (eight tags
+     with an age on each, one to three changing together).
+     The footage is VISUAL3_VIDEO_URL at the top of the script. Until it plays,
+     or if it cannot, the tags sit on the black block with faint street lines.
+     PLACEHOLDER: the footage, the tag positions (set for no particular shot) and
+     the field values (examples).
      ========================================================================== */
   (function initVisual3() {
     const host = $('#visual-3');
+    const video = document.createElement('video');
+    video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1;
     const canvas = document.createElement('canvas');
+    host.appendChild(video);
     host.appendChild(canvas);
-    let cells = [], cols = 0, rows = 0, step = 0, ox = 0, oy = 0, clock = 0;
-    function build() {
-      step = Math.max(30, Math.min(52, S.w / 10));
-      cols = Math.max(3, Math.floor((S.w - step) / step));
-      rows = Math.max(3, Math.floor((S.h - step) / step));
-      ox = (S.w - (cols - 1) * step) / 2; oy = (S.h - (rows - 1) * step) / 2;
-      cells = [];
-      for (let i = 0; i < cols * rows; i++) {
-        const on = Math.random() < 0.55 ? 1 : 0;
-        cells.push({ on: on, p: on, pulse: 0 });
-      }
+
+    const MONO = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    const DIM = 'rgba(5,5,5,.58)';       // darkens the footage under the tags; same wash as the hero video (.hero-overlay)
+    // Sizes are in units of 1% of the block's width, so a set scales with the block.
+    // fs/ls: value and label text; pad/gap: inside the tag; dx/dy: tag offset from its anchor;
+    // every: seconds between changes; script: which tags change at each step.
+    const DESKTOP = {
+      fs: 3.4, ls: 2, pad: 1.6, gap: 0.8, dx: 3.5, dy: 2.5, minFs: 9, minLs: 7, age: true, every: 1.5,
+      script: [[0], [2, 5], [3], [1, 4, 6], [7], [2], [0, 3], [5, 6, 7], [4], [1]],
+      tags: [
+        { x: 0.08, y: 0.18, label: 'HOURS', vals: ['09–18', '10–22', '10–00'] },
+        { x: 0.38, y: 0.15, label: 'TIME LIMIT', vals: ['2 H', '90 MIN', 'NONE'] },
+        { x: 0.72, y: 0.23, label: 'STATUS', vals: ['OPEN', 'CLOSED', 'OPEN', 'MOVED'] },
+        { x: 0.22, y: 0.45, label: 'PRICE', vals: ['12 / H', '14 / H', '15 / H'] },
+        { x: 0.56, y: 0.42, label: 'NOISE', vals: ['QUIET', 'LIVELY', 'LOUD'] },
+        { x: 0.74, y: 0.66, label: 'STATUS', vals: ['OPEN', 'CLOSED'] },
+        { x: 0.10, y: 0.70, label: 'QUEUE', vals: ['5 MIN', '20 MIN', 'NONE'] },
+        { x: 0.40, y: 0.90, label: 'BOOKING', vals: ['WALK IN', 'APP ONLY', 'PHONE'] }
+      ]
+    };
+    const PHONE = {
+      fs: 5.2, ls: 3.4, pad: 2.4, gap: 1.2, dx: 4.5, dy: 3, minFs: 11, minLs: 8, age: false, every: 2.2,
+      script: [[0], [1], [2]],
+      tags: [
+        { x: 0.12, y: 0.27, label: 'HOURS', vals: ['09–18', '10–22', '10–00'] },
+        { x: 0.52, y: 0.57, label: 'STATUS', vals: ['OPEN', 'CLOSED', 'OPEN', 'MOVED'] },
+        { x: 0.20, y: 0.89, label: 'QUEUE', vals: ['5 MIN', '20 MIN', 'NONE'] }
+      ]
+    };
+    const ROADS = [[-5, 22, 105, 30, 0.13], [-5, 58, 105, 50, 0.16], [-5, 86, 105, 90, 0.11], [18, -5, 24, 105, 0.13],
+                   [52, -5, 47, 105, 0.16], [80, -5, 87, 105, 0.11], [-5, 96, 62, -5, 0.08], [36, -5, 105, 70, 0.08]];
+
+    const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    // White that turns warm (the page's glow colour) as h goes from 0 to 1.
+    const warm = (h, a) => 'rgba(255,' + Math.round(255 - 38 * h) + ',' + Math.round(255 - 95 * h) + ',' + a.toFixed(3) + ')';
+    const padTo = (s, n) => { while (s.length < n) s += ' '; return s; };
+
+    let cfg = null, tags = [], turn = 0, clock = 0;
+    function choose() {
+      const next = S.w < 360 ? PHONE : DESKTOP;
+      if (next === cfg) return;
+      cfg = next; turn = 0; clock = cfg.every - 0.4;
+      tags = cfg.tags.map((t, i) => ({
+        x: t.x, y: t.y, label: t.label, vals: t.vals, i: 0, prev: t.vals[0], cur: t.vals[0],
+        flip: 9, age: 7 + i * 6, n: Math.max.apply(null, t.vals.map(v => v.length))
+      }));
     }
-    function mutate() {
-      for (let k = 0; k < 3; k++) {
-        const c = cells[Math.floor(Math.random() * cells.length)];
-        if (!c.on) c.on = 1;                          // appear
-        else if (Math.random() < 0.45) c.on = 0;      // disappear
-        else c.pulse = 1;                             // update
+    function step(sec) {
+      clock += sec;
+      tags.forEach(t => { t.flip += sec; if (t.flip >= 0) t.age += sec; });
+      if (clock >= cfg.every) {
+        clock = 0;
+        cfg.script[turn++ % cfg.script.length].forEach((idx, j) => {
+          const t = tags[idx];
+          t.prev = t.cur; t.i = (t.i + 1) % t.vals.length; t.cur = t.vals[t.i];
+          t.flip = -j * 0.1; t.age = 0;              // tags in one group start 0.1s apart
+        });
       }
     }
     function draw(dt) {
-      const c = S.ctx;
-      clock += dt;
-      if (clock >= 1000) { clock = 0; mutate(); }
+      const c = S.ctx, w = S.w, u = w / 100;
+      if (dt > 0) step(dt / 1000);
       c.clearRect(0, 0, S.w, S.h);
-      for (let i = 0; i < cells.length; i++) {
-        const cell = cells[i];
-        const x = ox + (i % cols) * step, y = oy + Math.floor(i / cols) * step;
-        cell.p += (cell.on - cell.p) * Math.min(1, dt / 200);
-        cell.pulse = Math.max(0, cell.pulse - dt / 1100);
-        c.fillStyle = 'rgba(255,255,255,0.14)';
-        c.beginPath(); c.arc(x, y, 1.1, 0, 6.2832); c.fill();
-        if (cell.p > 0.02) {
-          const r = step * 0.12 * cell.p;
-          c.fillStyle = cell.pulse > 0
-            ? 'rgba(255,' + Math.round(255 - 38 * cell.pulse) + ',' + Math.round(255 - 95 * cell.pulse) + ',' + (0.9 * cell.p) + ')'
-            : 'rgba(255,255,255,' + (0.88 * cell.p) + ')';
-          c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
-        }
-        if (cell.pulse > 0) {
-          c.strokeStyle = 'rgba(255,217,160,' + (0.8 * cell.pulse) + ')';
-          c.lineWidth = 1.2;
-          c.beginPath(); c.arc(x, y, step * 0.12 + step * 0.3 * (1 - cell.pulse), 0, 6.2832); c.stroke();
-        }
+      if (videoPlaying) {
+        c.fillStyle = DIM; c.fillRect(0, 0, S.w, S.h);
+      } else {
+        c.lineWidth = 1;
+        ROADS.forEach(r => {
+          c.strokeStyle = 'rgba(255,255,255,' + r[4] + ')';
+          c.beginPath(); c.moveTo(r[0] * u, r[1] * u); c.lineTo(r[2] * u, r[3] * u); c.stroke();
+        });
       }
+      const fs = Math.max(cfg.minFs, cfg.fs * u), ls = Math.max(cfg.minLs, cfg.ls * u);
+      const pad = cfg.pad * u, gap = cfg.gap * u;
+      tags.forEach(t => {
+        const x = t.x * w, y = t.y * w, waiting = t.flip < 0, fl = Math.max(0, t.flip);
+        c.font = '500 ' + fs.toFixed(1) + 'px ' + MONO;
+        const cw = c.measureText('0').width;
+        c.font = '400 ' + ls.toFixed(1) + 'px ' + MONO;
+        const lw = c.measureText(t.label + (cfg.age ? ' · 00s' : '')).width;
+        const bw = Math.max(t.n * cw, lw) + pad * 2, bh = ls + gap + fs + pad * 2;
+        const bx = x + cfg.dx * u, by = y - bh - cfg.dy * u;
+        const heat = waiting ? 0 : clamp(1 - (fl - 0.9) / 1.6);
+        // anchor and leader
+        c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(bx, by + bh); c.stroke();
+        if (videoPlaying) { c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.arc(x, y, 2 * u, 0, 6.2832); c.fill(); }
+        c.fillStyle = warm(heat, 1); c.beginPath(); c.arc(x, y, u, 0, 6.2832); c.fill();
+        if (!waiting && fl < 1.2) {
+          c.strokeStyle = 'rgba(255,217,160,' + (0.9 * (1 - fl / 1.2)).toFixed(3) + ')';
+          c.lineWidth = Math.max(1, 0.28 * u);
+          c.beginPath(); c.arc(x, y, (1.4 + 5 * fl / 1.2) * u, 0, 6.2832); c.stroke();
+        }
+        // tag
+        c.beginPath();
+        if (c.roundRect) c.roundRect(bx, by, bw, bh, 1.6 * u); else c.rect(bx, by, bw, bh);
+        c.fillStyle = 'rgba(5,5,5,.78)'; c.fill();
+        c.strokeStyle = warm(heat, 0.26 + 0.5 * heat); c.lineWidth = 1; c.stroke();
+        c.textAlign = 'left'; c.textBaseline = 'top';
+        c.fillStyle = 'rgba(255,255,255,.62)';
+        c.fillText(t.label + (cfg.age ? ' · ' + (t.age < 1 ? 'now' : Math.floor(t.age) + 's') : ''), bx + pad, by + pad);
+        // value: each character squashes flat, swaps and opens again, left to right
+        const a = padTo(t.prev, t.n), b = padTo(t.cur, t.n), cy = by + pad + ls + gap + fs / 2;
+        c.font = '500 ' + fs.toFixed(1) + 'px ' + MONO;
+        c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = warm(heat, 1);
+        for (let i = 0; i < t.n; i++) {
+          const k = a[i] === b[i] ? 1 : clamp((t.flip - i * 0.07) / 0.34);
+          const ch = k < 0.5 ? a[i] : b[i], sy = k < 0.5 ? 1 - 2 * k : 2 * k - 1;
+          if (ch === ' ') continue;
+          c.save(); c.translate(bx + pad + (i + 0.5) * cw, cy); c.scale(1, Math.max(0.03, sy)); c.fillText(ch, 0, 0); c.restore();
+        }
+      });
     }
-    const S = fit(canvas, () => { build(); draw(0); });
+
+    // Footage: loaded only once the block is near the screen, paused while it is away.
+    let videoPlaying = false, sourceSet = false, near = !('IntersectionObserver' in window);
+    video.addEventListener('playing', () => { videoPlaying = true; host.classList.add('has-video'); });
+    video.addEventListener('error', () => { videoPlaying = false; host.classList.remove('has-video'); draw(0); });
+    function syncVideo() {
+      if (reduced || !near || !VISUAL3_VIDEO_URL) { video.pause(); return; }   // reduced motion: footage stays paused
+      if (!sourceSet) { video.src = VISUAL3_VIDEO_URL; sourceSet = true; }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: black block stays */ });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; syncVideo(); }, { rootMargin: '50% 0px' }).observe(host);
+    }
+    motionListeners.push(syncVideo);
+
+    const S = fit(canvas, () => { choose(); draw(0); });
     S.resize();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw(0));
     makeLoop(host, draw);
+    syncVideo();
   })();
 
   /* ==========================================================================
