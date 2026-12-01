@@ -201,7 +201,7 @@ a { color: inherit; text-decoration: none; }
    .pinned (added by script when every section fits one screen): the stage stays fixed
    on screen and the three sections replace each other in place, with no movement. */
 .dark-band .story { opacity: var(--o, 1); }
-.dark-band.pinned { height: 333vh; }             /* fallback; initStage() sets the real height from its step sizes */
+.dark-band.pinned { height: 608vh; }             /* fallback; initStage() sets the real height from its step sizes */
 .dark-band.pinned .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .dark-band.pinned .story {
   position: absolute; inset: 0;
@@ -997,7 +997,7 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
        hero, section 2, section 3, section 4. `shown` is the point of that timeline now on screen. */
     const REST = [0, 1.3 + 1.1 * 0.3, 1.3 + 1.1 * 1.5, 1.3 + 1.1 * 2.5];
     const HERO_STEP = 0.08;    // scroll, in screen heights, before the hero gives way to section 2
-    const STEP = 0.75;         // scroll, in screen heights, that each of sections 2 to 4 holds for
+    const HOLD = [1.9, 1.5, 1.6];   // scroll, in screen heights, that sections 2, 3 and 4 each hold for
     const STEP_MS = 1100;      // time one change of step takes to play
     let shown = 0, current = 0, raf = 0;
 
@@ -1044,7 +1044,7 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
         const a = stage.getBoundingClientRect();
         rects = visuals.map(v => { const b = v.getBoundingClientRect(); return { l: b.left - a.left, t: b.top - a.top, w: b.width, h: b.height }; });
         T = rects[0];
-        band.style.height = ((HERO_STEP + STEP * (REST.length - 1)) * 100 + 100) + 'vh';
+        band.style.height = ((HERO_STEP + HOLD.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
         cancelAnimationFrame(raf); raf = 0;
         current = stepAt(); shown = REST[current];
       } else {
@@ -1120,7 +1120,9 @@ const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake
     // Which step the scroll position asks for.
     function stepAt() {
       const y = -band.getBoundingClientRect().top / window.innerHeight;
-      return y < HERO_STEP ? 0 : Math.min(REST.length - 1, 1 + Math.floor((y - HERO_STEP) / STEP));
+      let k = 0, edge = HERO_STEP;
+      while (k < HOLD.length && y >= edge) { edge += HOLD[k]; k++; }
+      return k;
     }
     // Play from what is on screen now to a step. A new call replaces the one in flight, so a fast
     // scroll through several steps plays one short move to the last of them.
