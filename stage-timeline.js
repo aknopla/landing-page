@@ -24,8 +24,17 @@
   const REST_AT = [0.3, 1.5, 2.5];
   const REST = [0].concat(REST_AT.map(u => LEAD + UNIT * u));   // hero, section 2, section 3, section 4
   const HERO_STEP = 0.08;    // scroll, in screen heights, before the hero gives way to section 2
-  const HOLD = [1.9, 1.5, 1.6];   // scroll, in screen heights, that sections 2, 3 and 4 each hold for
-  const SWAP = 0.9;          // scroll, in screen heights, that one change of section is spread over
+  /* Scroll, in screen heights, that sections 2, 3 and 4 each hold for. Section 2 holds longest:
+     it has to absorb the scroll that carried the visitor out of the hero, or one flick passes
+     it. Section 3 must hold for more than SWAP, or it gets no rest between its two changes.
+     Section 4 keeps the stage pinned until its change has played out. */
+  const HOLD = [1.5, 1.0, 1.6];
+  const SWAP = 0.7;          // scroll, in screen heights, that one change of section is spread over
+  /* Section 4's hold when changes are stepped (touch and small screens). Shorter than HOLD[2]:
+     a stepped change starts at the end of section 3's hold, not half a SWAP before it, and plays
+     in about a second, so less scroll is needed to keep the stage pinned while it lands. */
+  const STEP_LAST_HOLD = 0.9;
+  const STEP_SLACK = 0.05;   // scroll, in screen heights, a stepped change needs past its edge before it turns back
 
   // Hero transition, 0 to 1, at a point of the timeline.
   const heroProgress = shown => clamp(shown / LEAD);
@@ -65,6 +74,32 @@
           if (m < 1) return lerp(REST[k + 1], REST[k + 2], m);
         }
         return REST[REST.length - 1];
+      }
+    };
+  }
+
+  /* The same question answered in whole steps, for touch and small screens: the goal is always
+     a resting point, never part-way, so a change once begun plays to its end whatever the finger
+     does. A change is asked for when the scroll passes the position where one section's hold
+     ends; STEP_SLACK either side of that keeps a finger resting on the line from flipping it. */
+  function createStepGoal() {
+    let at = null;             // index into REST of the step last asked for
+    return {
+      reset: function () { at = null; },
+      at: function (y) {
+        let n = 0;
+        if (y >= HERO_STEP) {
+          n = 1;
+          let edge = HERO_STEP;
+          for (let k = 0; k < HOLD.length - 1; k++) {
+            edge += HOLD[k];
+            const slack = at === null ? 0 : (at >= k + 2 ? -STEP_SLACK : STEP_SLACK);
+            if (y < edge + slack) break;
+            n = k + 2;
+          }
+        }
+        at = n;
+        return REST[n];
       }
     };
   }
@@ -110,10 +145,10 @@
   }
 
   return {
-    LEAD: LEAD, UNIT: UNIT, REST_AT: REST_AT, REST: REST, HERO_STEP: HERO_STEP, HOLD: HOLD, SWAP: SWAP,
+    LEAD: LEAD, UNIT: UNIT, REST_AT: REST_AT, REST: REST, HERO_STEP: HERO_STEP, HOLD: HOLD, SWAP: SWAP, STEP_SLACK: STEP_SLACK, STEP_LAST_HOLD: STEP_LAST_HOLD,
     clamp: clamp, lerp: lerp, smooth: smooth,
     heroProgress: heroProgress, sectionProgress: sectionProgress, swaps: swaps,
-    createScrollGoal: createScrollGoal, chaseStep: chaseStep,
+    createScrollGoal: createScrollGoal, createStepGoal: createStepGoal, chaseStep: chaseStep,
     arrive: arrive, leave: leave, topSheets: topSheets
   };
 });
