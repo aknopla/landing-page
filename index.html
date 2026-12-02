@@ -42,6 +42,15 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
+/* Touch screens: the page scrolls inside <body>, not the document. A mobile browser slides its
+   bars away only when the document itself scrolls, so here they stay put and the screen keeps
+   one height for the whole visit. The pinned sequence depends on that: with the bars coming
+   and going (Chrome on Android) the stage is resized while it plays. The script reads the
+   scroll through pageY() and onPageScroll(), which cover both cases. */
+@media (pointer: coarse) {
+  html { height: 100%; overflow: hidden; }
+  body { height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+}
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
@@ -217,7 +226,7 @@ a { color: inherit; text-decoration: none; }
    .pinned (added by script when every section fits one screen): the stage stays fixed
    on screen and the three sections replace each other in place, with no movement. */
 .dark-band .story { opacity: var(--o, 1); }
-.dark-band.pinned { height: 608vh; }             /* fallback; initStage() sets the real height from its step sizes */
+.dark-band.pinned { height: 518vh; }             /* fallback; initStage() sets the real height from its step sizes */
 .dark-band.pinned .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .dark-band.pinned .story {
   position: absolute; inset: 0;
@@ -765,6 +774,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
+  // The page scrolls in the document, or inside <body> on touch screens (see the CSS note).
+  const pageY = () => window.scrollY || document.body.scrollTop;
+  const onPageScroll = fn => {
+    window.addEventListener('scroll', fn, { passive: true });
+    document.body.addEventListener('scroll', fn, { passive: true });
+  };
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const rand = (a, b) => a + Math.random() * (b - a);
   // True while the pinned sequence runs (set by initStage()). The visuals of sections 3 and 4
@@ -1085,6 +1100,9 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
        scrolls. When they stop part-way, the change finishes by itself to the nearer section,
        and holds there until the scroll clearly heads for the other one. What is on screen eases toward the scroll
        position at a limited speed, so a fast flick plays the change through instead of skipping it.
+       On touch and small screens the changes do not follow the scroll: a finger stops and starts
+       too often, and a change left waiting half done shows. There each change is asked for once,
+       when the scroll passes the end of a section's hold, and plays to its end by itself.
        1. The hero box shrinks (zooms out) and lands where the section 2 visual sits, while the
           headline fades. It then opens into three sheets seen at a slight angle: the video
           (the box itself), the dark shade lifted off it, and the section 2 visual dropping in
@@ -1111,8 +1129,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     /* Steps (pinned mode): hero, section 2, section 3, section 4. Where each rests on the played
        timeline, and how much scroll each holds for, is set in stage-timeline.js. `shown` is the
        point of that timeline now on screen. */
-    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal();
+    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal(), stepGoal = TL.createStepGoal();
     const small = window.matchMedia('(max-width: 899px)');
+    const touch = window.matchMedia('(pointer: coarse)');
+    const stepped = () => small.matches || touch.matches;   // changes play whole instead of following the scroll
     const svh = document.createElement('div');   // measures the screen height with the browser's bars showing
     svh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
     document.body.appendChild(svh);
@@ -1178,9 +1198,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
           const off = r.l + r.w / 2 - a.width / 2;
           return Math.abs(off) < a.width * 0.08 ? 0 : (off > 0 ? -SWING : SWING);
         });
-        band.style.height = ((HERO_STEP + HOLD.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
+        const holds = stepped() ? HOLD.slice(0, -1).concat(TL.STEP_LAST_HOLD) : HOLD;
+        band.style.height = ((HERO_STEP + holds.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
         cancelAnimationFrame(raf); raf = 0;
-        scrollGoal.reset(); shown = goal = goalAt(true); vel = 0;
+        scrollGoal.reset(); stepGoal.reset(); shown = goal = goalAt(true); vel = 0;
       } else {
         band.style.removeProperty('height'); delete band.dataset.dark;
         box.removeAttribute('style'); hero.removeAttribute('style'); media.removeAttribute('style'); stage.removeAttribute('style');
@@ -1276,7 +1297,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 
     // Where on the timeline the scroll position asks to be. settle: the scroll has stopped, so a
     // change caught part-way finishes to the nearer section (see createScrollGoal).
-    const goalAt = settle => scrollGoal.at(-band.getBoundingClientRect().top / window.innerHeight, settle);
+    const goalAt = settle => (stepped() ? stepGoal : scrollGoal).at(-band.getBoundingClientRect().top / window.innerHeight, settle);
     // Ease what is on screen toward the goal, one frame at a time (see chaseStep).
     function chase(now) {
       const s = TL.chaseStep(shown, vel, goal, (now - lastT) / 1000, speed());
@@ -1286,7 +1307,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     }
 
     let resizeTimer = 0, idleTimer = 0;
-    window.addEventListener('scroll', () => {
+    onPageScroll(() => {
       if (!pinned || reduced) { request(); return; }
       const go = settle => {
         goal = goalAt(settle);
@@ -1296,10 +1317,9 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
       // A change never stays half done: shortly after the scroll stops it finishes to whichever
       // section is nearer, without moving the page.
       clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (pinned && !reduced) go(true); }, 180);
-    }, { passive: true });
+    });
     // On touch screens the browser's bars slide away while scrolling, which changes the height
     // only. The layout is sized to the smaller height already, so that is not a reason to rebuild.
-    const touch = window.matchMedia('(pointer: coarse)');
     let lastWidth = window.innerWidth;
     window.addEventListener('resize', () => {
       if (touch.matches && window.innerWidth === lastWidth) { if (pinned) apply(); else request(); return; }
@@ -1319,12 +1339,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     const hero = $('#hero');
     // White bar over the hero, black bar once the page has turned black, white again below the sequence.
     const onScroll = () => {
-      const y = window.scrollY;
+      const y = pageY();
       const pinned = band.classList.contains('pinned');
       const on = pinned ? band.dataset.dark === '1' : y >= hero.offsetHeight - 64;
       bar.classList.toggle('on-band', on && y < band.offsetTop + band.offsetHeight - 64);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    onPageScroll(onScroll);
     window.addEventListener('resize', onScroll);
     window.addEventListener('stage:tone', onScroll);
     onScroll();
