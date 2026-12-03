@@ -45,10 +45,10 @@ branch → `main`, `/ (root)`), so a push to `main` is a release. The address is
 <https://aknopla.github.io/landing-page/>.
 
 The site lives under `/landing-page/`, so links between pages and to assets
-must be relative (`technology.html`, `logos/aws.svg`), never `/technology.html`.
+must be relative (`technology.html`, `logos/aws.png`), never `/technology.html`.
 
 ## Placeholders
 
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
-logo, the hero video, the footage under the tags in section 3, the partner
-logos and the code-drawn visuals.
+logo, the hero video, the footage under the tags in section 3 and the
+code-drawn visuals.

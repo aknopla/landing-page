@@ -386,17 +386,36 @@ a { color: inherit; text-decoration: none; }
 .card h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.2; margin-top: clamp(40px, 5vw, 64px); }
 .card p { font-size: 1rem; line-height: 1.5; color: var(--muted); margin-top: auto; padding-top: 24px; max-width: 26em; }
 
-/* ---------- 6. Partners ---------- */
-.partners { padding-block: clamp(56px, 9vh, 110px) clamp(140px, 24vh, 280px); }
-.partners h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
-.partner-row {
-  list-style: none; margin: 40px 0 0; padding: 32px 0 0;
-  border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 32px;
+/* ---------- 6. Partners ----------
+   A light block as wide as the page, the pair of the black closing block under it. Every other
+   section has a big shape and a section-sized heading; this one needs both to register in a fast scroll. */
+.partners { padding-bottom: clamp(16px, 2vw, 24px); }
+.partners-block {
+  background: var(--wash); border-radius: var(--radius-block);
+  padding-block: clamp(56px, 9vw, 128px);
+  display: flex; flex-direction: column; gap: clamp(48px, 7vw, 96px);
 }
-.partner-row li { color: var(--quiet); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; display: flex; align-items: center; }
-/* Monotone logos: flatten each file to solid black, then lighten to the same grey as the text. */
-.partner-row img { display: block; height: clamp(22px, 2.4vw, 32px); width: auto; max-width: 160px; filter: brightness(0) opacity(.45); }
+.partners-block h2 { max-width: 14em; padding-inline: clamp(24px, 6vw, 96px); }   /* same inset as the closing block */
+/* The logos run the full width of the block, fading out at its edges. */
+.partner-carousel { --fade: 96px; overflow: hidden; }
+.partner-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 72px; width: max-content; }
+/* Every logo is fitted inside the same 180x44 box, then the row spaces them with one equal gap.
+   The files are flat #8c8c8c; brightness(.68) takes them to #5f5f5f (the body-text grey) to hold on the wash. */
+.partner-row li { flex: none; display: flex; align-items: center; }
+.partner-row img { display: block; width: auto; height: auto; max-width: 180px; max-height: 44px; filter: brightness(.68); }
+/* Fits on the page: a still row, centred, every logo whole. Too wide: initPartners() adds .is-moving,
+   the row scrolls and the edges fade. With reduced motion it adds .is-swipe instead: a still strip to swipe. */
+.partner-carousel:not(.is-moving):not(.is-swipe) .partner-row { margin-inline: auto; }
+.partner-carousel.is-moving {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.partner-carousel.is-moving .partner-row { animation: partners-scroll var(--loop, 40s) linear infinite; }
+/* Pause under a mouse only: on a touch screen :hover sticks after a tap and would freeze the row. */
+@media (hover: hover) { .partner-carousel.is-moving:hover .partner-row { animation-play-state: paused; } }
+@keyframes partners-scroll { to { transform: translateX(calc(-1 * var(--shift, 50%))); } }
+.partner-carousel.is-swipe { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.partner-carousel.is-swipe::-webkit-scrollbar { display: none; }
 
 /* ---------- 7. Closing ---------- */
 .closing { padding-bottom: clamp(40px, 6vh, 72px); }
@@ -462,7 +481,11 @@ a { color: inherit; text-decoration: none; }
   .card-icon { width: 40px; height: 40px; border-radius: 10px; }
   .card-icon svg { width: 20px; height: 20px; }
   .card h3 { margin-top: 24px; }
-  .partner-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Taller on phones: the heading at the top, the logos at the foot, the room between them stretches. */
+  .partners-block { padding-block: 72px 64px; gap: 56px; justify-content: space-between; min-height: min(62vh, 540px); min-height: min(62svh, 540px); }
+  .partner-carousel { --fade: 32px; }
+  .partner-row { gap: 40px; }
+  .partner-row img { max-width: 120px; max-height: 32px; }
 
   /* Story on small screens: the visual sits in the upper part of the screen with the text
      centred below it, so the three sections share one layout and replace each other in place. */
@@ -669,20 +692,25 @@ a { color: inherit; text-decoration: none; }
 <!-- 6. Partners -->
 <section class="partners" id="section-6">
   <div class="wrap">
-    <h2 class="display" data-reveal>Helping power map data used by</h2>
-    <!-- PLACEHOLDER WORDMARKS: plain text until the approved logo files arrive.
-         To swap one in, replace the text inside its <li> with
-           <img src="logos/aws.svg" alt="AWS">
-         Any logo file with a transparent background works: the CSS below (#partners img)
-         renders every logo in the same single grey, whatever its original colours. -->
-    <ul class="partner-row" id="partners" data-reveal style="--d:.08s">
-      <li>AWS</li>
-      <li>Microsoft</li>
-      <li>TomTom</li>
-      <li>BrightQuery</li>
-      <li>Esri</li>
-      <li>Meta</li>
-    </ul>
+    <div class="partners-block" data-reveal>
+      <h2 class="display h2">Helping power map data used by</h2>
+      <!-- Logos are flat grey PNGs (#8c8c8c; the CSS darkens them to #5f5f5f), each fitted into the same slot.
+           To add one: put a transparent PNG in logos/ and add an <li>. If the row is wider than
+           the page it scrolls on its own as a carousel (initPartners). -->
+      <div class="partner-carousel" id="partners">
+        <ul class="partner-row">
+          <li><img src="logos/aws.png" alt="AWS" decoding="async"></li>
+          <li><img src="logos/microsoft.png" alt="Microsoft" decoding="async"></li>
+          <li><img src="logos/tomtom.png" alt="TomTom" decoding="async"></li>
+          <li><img src="logos/brightquery.png" alt="BrightQuery" decoding="async"></li>
+          <li><img src="logos/meta.png" alt="Meta" decoding="async"></li>
+          <li><img src="logos/uber.png" alt="Uber" decoding="async"></li>
+          <li><img src="logos/hyundai.png" alt="Hyundai Motor Group" decoding="async"></li>
+          <li><img src="logos/neusoft.png" alt="Neusoft" decoding="async"></li>
+          <li><img src="logos/tripadvisor.png" alt="Tripadvisor" decoding="async"></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1350,6 +1378,48 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
         setMenu(false);
       }
     });
+  })();
+  // Partner logos: a still row when they all fit, an endless carousel when they do not.
+  // Measured again whenever a logo finishes loading or the box changes width, so the
+  // answer never rests on images that have not arrived yet.
+  (function initPartners() {
+    const box = document.getElementById('partners');
+    const row = box && box.querySelector('.partner-row');
+    if (!row) return;
+    const originals = Array.from(row.children);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let clones = [], measured = '', queued = false;
+    function layout() {
+      queued = false;
+      const key = [box.clientWidth, still.matches, ...originals.map(li => li.offsetWidth)].join();
+      if (key === measured) return;                             // nothing that matters has changed
+      measured = key;
+      clones.forEach(c => c.remove()); clones = [];
+      box.classList.remove('is-moving', 'is-swipe');
+      box.scrollLeft = 0;
+      if (row.scrollWidth <= box.clientWidth) return;
+      if (still.matches) { box.classList.add('is-swipe'); return; }
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      const unit = row.scrollWidth + gap;                       // one full set plus the gap after it
+      const sets = Math.ceil(box.clientWidth / unit) + 1;
+      for (let i = 0; i < sets; i++) originals.forEach(li => {
+        const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+        c.firstElementChild.alt = ''; row.appendChild(c); clones.push(c);
+      });
+      row.style.setProperty('--shift', unit + 'px');
+      row.style.setProperty('--loop', Math.max(20, unit / 50) + 's');   // about 50px a second
+      box.classList.add('is-moving');
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(layout); } };
+    if ('ResizeObserver' in window) {
+      const watch = new ResizeObserver(queue);
+      watch.observe(box); originals.forEach(li => watch.observe(li));
+    } else {
+      window.addEventListener('resize', queue);
+      row.querySelectorAll('img').forEach(img => img.addEventListener('load', queue));
+    }
+    if (still.addEventListener) still.addEventListener('change', queue);
+    queue();
   })();
 })();
 </script>
