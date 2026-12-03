@@ -399,17 +399,23 @@ a { color: inherit; text-decoration: none; }
 .card p { font-size: 1rem; line-height: 1.5; color: var(--muted); margin-top: auto; padding-top: 24px; max-width: 26em; }
 
 /* ---------- 6. Partners ----------
-   A light block as wide as the page, the pair of the black closing block under it. Every other
-   section has a big shape and a section-sized heading; this one needs both to register in a fast scroll. */
-.partners { padding-bottom: clamp(16px, 2vw, 24px); }
-.partners-block {
-  background: var(--wash); border-radius: var(--radius-block);
-  padding-block: clamp(56px, 9vw, 128px);
+   A full-width band that looks like a layer below the page: sections 5 and 7 are white sheets
+   laid over it, rounded where they meet it and casting a soft shadow onto it. The band reaches
+   --tuck under each sheet so its grey fills their rounded corners; only the look is layered. */
+.partners {
+  --tuck: var(--radius-block);
+  position: relative; z-index: 0;
+  margin-block: calc(-1 * var(--tuck));
+  padding-block: calc(var(--tuck) + clamp(88px, 11vw, 168px));
+  background: var(--wash);
   display: flex; flex-direction: column; gap: clamp(48px, 7vw, 96px);
 }
-.partners-block h2 { max-width: 14em; padding-inline: clamp(24px, 6vw, 96px); }   /* same inset as the closing block */
-/* The logos run the full width of the block, fading out at its edges. */
-.partner-carousel { --fade: 96px; overflow: hidden; }
+.partners h2 { max-width: 14em; }
+.props, .closing { position: relative; z-index: 1; background: var(--paper); }
+.props    { border-radius: 0 0 var(--radius-block) var(--radius-block); box-shadow: 0 22px 44px -30px rgba(5,5,5,.28); }
+.closing  { border-radius: var(--radius-block) var(--radius-block) 0 0; box-shadow: 0 -22px 44px -30px rgba(5,5,5,.28); }
+/* The logos run the full width of the screen, fading out at its edges. */
+.partner-carousel { --fade: clamp(48px, 9vw, 160px); overflow: hidden; }
 .partner-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 72px; width: max-content; }
 /* Every logo is fitted inside the same 180x44 box, then the row spaces them with one equal gap.
    The files are flat #8c8c8c; brightness(.68) takes them to #5f5f5f (the body-text grey) to hold on the wash. */
@@ -430,7 +436,7 @@ a { color: inherit; text-decoration: none; }
 .partner-carousel.is-swipe::-webkit-scrollbar { display: none; }
 
 /* ---------- 7. Closing ---------- */
-.closing { padding-bottom: clamp(40px, 6vh, 72px); }
+.closing { padding-block: clamp(48px, 6vw, 88px) clamp(40px, 6vh, 72px); }
 .closing-block {
   position: relative; overflow: hidden;
   background: var(--ink); color: #fff; border-radius: var(--radius-block);
@@ -493,8 +499,6 @@ a { color: inherit; text-decoration: none; }
   .card-icon { width: 40px; height: 40px; border-radius: 10px; }
   .card-icon svg { width: 20px; height: 20px; }
   .card h3 { margin-top: 24px; }
-  /* Taller on phones: the heading at the top, the logos at the foot, the room between them stretches. */
-  .partners-block { padding-block: 72px 64px; gap: 56px; justify-content: space-between; min-height: min(62vh, 540px); min-height: min(62svh, 540px); }
   .partner-carousel { --fade: 32px; }
   .partner-row { gap: 40px; }
   .partner-row img { max-width: 120px; max-height: 32px; }
@@ -531,6 +535,33 @@ a { color: inherit; text-decoration: none; }
     transition-delay: calc(.14s + var(--i, 0) * .05s);
   }
   .dark-band.pinned .story[data-state="in"] .story-text .tip-host { transition: opacity .57s ease-out .8s; }
+}
+
+/* ---------- Partners on phones ----------
+   The white sheets hug their content, so the edge seen above the band is the end of the cards and
+   the edge below frames the closing block, never an empty strip. The band holds all nine logos as a
+   still 3x3 wall with hairlines between the cells, which tells it apart from the stacked grey cards. */
+@media (max-width: 760px) {
+  .props { padding-bottom: 40px; }
+  .closing { padding-top: var(--gutter); }
+  .partners { padding-block: calc(var(--tuck) + 72px); gap: 48px; }
+  .partner-carousel { padding-inline: var(--gutter); }
+  /* As wide as the screen, so initPartners() finds it fits and leaves it still. */
+  .partner-row { width: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .partner-row li { justify-content: center; height: 104px; padding-inline: 12px; }
+  .partner-row li:nth-child(n+4) { border-top: 1px solid rgba(5,5,5,.09); }
+  .partner-row li:not(:nth-child(3n+1)) { border-left: 1px solid rgba(5,5,5,.09); }
+  .partner-row img { max-width: 100%; max-height: 28px; }
+  /* More than nine logos: initPartnerFlap() adds .is-flap. The wall keeps nine cells; the logos past
+     nine wait off the wall (still in the list for screen readers) and come in by a flip, the same
+     turn as the section 3 tags. */
+  .partner-row { position: relative; }
+  .partner-row li { perspective: 300px; }
+  .partner-row li.flip img { animation: tag-flip .5s ease-in-out; }
+  .partner-carousel.is-flap .partner-row li:nth-child(n+10) {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
 }
 
 /* ---------- Reduced motion: no movement anywhere ---------- */
@@ -704,25 +735,27 @@ a { color: inherit; text-decoration: none; }
 <!-- 6. Partners -->
 <section class="partners" id="section-6">
   <div class="wrap">
-    <div class="partners-block" data-reveal>
-      <h2 class="display h2">Helping power map data used by</h2>
-      <!-- Logos are flat grey PNGs (#8c8c8c; the CSS darkens them to #5f5f5f), each fitted into the same slot.
-           To add one: put a transparent PNG in logos/ and add an <li>. If the row is wider than
-           the page it scrolls on its own as a carousel (initPartners). -->
-      <div class="partner-carousel" id="partners">
-        <ul class="partner-row">
-          <li><img src="logos/aws.png" alt="AWS" decoding="async"></li>
-          <li><img src="logos/microsoft.png" alt="Microsoft" decoding="async"></li>
-          <li><img src="logos/tomtom.png" alt="TomTom" decoding="async"></li>
-          <li><img src="logos/brightquery.png" alt="BrightQuery" decoding="async"></li>
-          <li><img src="logos/meta.png" alt="Meta" decoding="async"></li>
-          <li><img src="logos/uber.png" alt="Uber" decoding="async"></li>
-          <li><img src="logos/hyundai.png" alt="Hyundai Motor Group" decoding="async"></li>
-          <li><img src="logos/neusoft.png" alt="Neusoft" decoding="async"></li>
-          <li><img src="logos/tripadvisor.png" alt="Tripadvisor" decoding="async"></li>
-        </ul>
-      </div>
-    </div>
+    <h2 class="display h2" data-reveal>Helping power map data used by</h2>
+  </div>
+  <!-- Logos are flat grey PNGs (#8c8c8c; the CSS darkens them to #5f5f5f), each fitted into the same slot.
+       To add one: put a transparent PNG in logos/ and add an <li>. If the row is wider than
+       the screen it scrolls on its own as a carousel (initPartners). Phones show a wall of the
+       first nine; any more take turns flipping in (initPartnerFlap), so list the key ones first. -->
+  <div class="partner-carousel" id="partners" data-reveal style="--d:.08s">
+    <ul class="partner-row">
+      <li><img src="logos/aws.png" alt="AWS" decoding="async"></li>
+      <li><img src="logos/microsoft.png" alt="Microsoft" decoding="async"></li>
+      <li><img src="logos/tomtom.png" alt="TomTom" decoding="async"></li>
+      <li><img src="logos/brightquery.png" alt="BrightQuery" decoding="async"></li>
+      <li><img src="logos/meta.png" alt="Meta" decoding="async"></li>
+      <li><img src="logos/uber.png" alt="Uber" decoding="async"></li>
+      <li><img src="logos/hyundai.png" alt="Hyundai Motor Group" decoding="async"></li>
+      <li><img src="logos/neusoft.png" alt="Neusoft" decoding="async"></li>
+      <li><img src="logos/niantic.png" alt="Niantic Spatial" decoding="async"></li>
+      <li><img src="logos/vantor.png" alt="Vantor" decoding="async"></li>
+      <li><img src="logos/precisely.png" alt="Precisely" decoding="async"></li>
+      <li><img src="logos/globallogic.png" alt="GlobalLogic" decoding="async"></li>
+    </ul>
   </div>
 </section>
 
@@ -1448,6 +1481,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     const box = document.getElementById('partners');
     const row = box && box.querySelector('.partner-row');
     if (!row) return;
+    // A logo listed twice (same file) is shown once, on the carousel and on the phone wall alike.
+    const files = new Set();
+    Array.from(row.children).forEach(li => {
+      const img = li.querySelector('img'), file = img && img.getAttribute('src');
+      if (files.has(file)) li.remove(); else files.add(file);
+    });
     const originals = Array.from(row.children);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let clones = [], measured = '', queued = false;
@@ -1482,6 +1521,48 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     }
     if (still.addEventListener) still.addEventListener('change', queue);
     queue();
+  })();
+  // Partner logos on phones: a wall of nine. With more than nine, every second and a half or so one
+  // cell (never one of the last two turned) flips to the next logo waiting, and the logo it replaces
+  // goes to the back of the line. Every partner comes round, and as initPartners() has already
+  // dropped any file listed twice, no logo is ever on the wall twice. Only while the wall is on
+  // screen; with reduced motion the wall simply shows them all.
+  (function initPartnerFlap() {
+    const SHOWN = 9;
+    const box = document.getElementById('partners');
+    const cells = box ? Array.from(box.querySelectorAll('.partner-row > li')) : [];
+    if (cells.length <= SHOWN) return;
+    const imgs = cells.map(li => li.querySelector('img'));
+    const phone = window.matchMedia('(max-width: 760px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const active = () => phone.matches && !still.matches;
+    let onScreen = false, recent = [], timer = 0;
+    const logoOf = img => [img.getAttribute('src'), img.alt];
+    const put = (img, l) => { img.src = l[0]; img.alt = l[1]; };
+    function flip() {
+      let i; do { i = Math.floor(Math.random() * SHOWN); } while (recent.includes(i));
+      recent = [i].concat(recent).slice(0, 2);
+      const li = cells[i];
+      li.classList.remove('flip'); void li.offsetWidth; li.classList.add('flip');
+      setTimeout(() => {                                         // swap while the logo is edge-on
+        const line = imgs.slice(SHOWN).map(logoOf);
+        line.push(logoOf(imgs[i]));
+        put(imgs[i], line.shift());
+        line.forEach((l, k) => put(imgs[SHOWN + k], l));
+      }, 250);
+      run();
+    }
+    function run() {
+      clearTimeout(timer);
+      box.classList.toggle('is-flap', active());
+      if (active() && onScreen && !document.hidden) timer = setTimeout(flip, 1200 + Math.random() * 600);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; run(); }).observe(box);
+    } else onScreen = true;
+    document.addEventListener('visibilitychange', run);
+    [phone, still].forEach(m => m.addEventListener && m.addEventListener('change', run));
+    run();
   })();
 })();
 </script>
