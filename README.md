@@ -50,5 +50,17 @@ must be relative (`technology.html`, `logos/aws.png`), never `/technology.html`.
 ## Placeholders
 
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
-logo, the hero video, the footage under the tags in section 3 and the
-code-drawn visuals.
+logo, the footage under the tags in section 3 and the code-drawn visuals.
+
+## Hero video
+
+Export the edit from Resolve as a 4K master (3840×2160, no audio: QuickTime
+ProRes 422, or a high-bitrate H.264 MP4) somewhere outside this folder, then run:
+
+```
+tools/encode-hero.sh ~/Movies/hero-master.mp4
+```
+
+It writes the web versions into `media/`: AV1 and H.264 files for wide and for
+upright screens, plus a poster image for each. The script explains the sizes,
+the 7.49 fps frame rate and the phone framing. Needs `ffmpeg` (`brew install ffmpeg`).

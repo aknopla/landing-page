@@ -11,6 +11,8 @@ function inSwap(k, m) {
   for (let i = 0; i <= k; i++) edge += TL.HOLD[i];
   return edge - TL.SWAP / 2 + TL.SWAP * m;
 }
+// A scroll position where section 2 rests: just before its change to section 3 begins.
+const REST2_Y = inSwap(0, 0) - 0.1;
 
 test('resting points line up with the section progress they are defined by', () => {
   assert.equal(HERO, 0);
@@ -27,7 +29,7 @@ test('the hero holds until the short scroll threshold, then section 2 is asked f
 
 test('a section rests outside its change zones', () => {
   const goal = TL.createScrollGoal();
-  assert.equal(goal.at(1.0, false), S2);
+  assert.equal(goal.at(REST2_Y, false), S2);
   assert.equal(goal.at(inSwap(0, 0), false), S2);
   assert.equal(goal.at(inSwap(0, 1) + 0.01, false), S3);
   assert.equal(goal.at(inSwap(1, 0), false), S3);
@@ -51,12 +53,12 @@ test('a scroll that stops part-way finishes to the nearer section', () => {
   assert.equal(TL.createScrollGoal().at(inSwap(0, 0.30), true), S2);
   assert.equal(TL.createScrollGoal().at(inSwap(0, 0.63), true), S3);
   assert.equal(TL.createScrollGoal().at(inSwap(1, 0.49), true), S3);
-  assert.equal(TL.createScrollGoal().at(inSwap(1, 0.50), true), S4);
+  assert.equal(TL.createScrollGoal().at(inSwap(1, 0.51), true), S4);   // not 0.50: the exact midpoint depends on rounding
 });
 
 test('stopping outside a change zone changes nothing', () => {
   const goal = TL.createScrollGoal();
-  assert.equal(goal.at(1.0, true), S2);
+  assert.equal(goal.at(REST2_Y, true), S2);
   assert.ok(near(goal.at(inSwap(0, 0.5), false), (S2 + S3) / 2));
 });
 
@@ -79,12 +81,43 @@ test('after finishing early, a small nudge does not pull the change back into th
 test('the hold ends once the scroll leaves the change zone, and reset() clears it', () => {
   const goal = TL.createScrollGoal();
   goal.at(inSwap(0, 0.30), true);
-  goal.at(1.0, false);                                 // out of the zone
+  goal.at(REST2_Y, false);                                 // out of the zone
   assert.ok(goal.at(inSwap(0, 0.41), false) > S2);     // follows the scroll again
 
   goal.at(inSwap(0, 0.30), true);
   goal.reset();
   assert.ok(goal.at(inSwap(0, 0.41), false) > S2);
+});
+
+test('stepped: the goal is always a resting point, and each change is asked for at the end of a hold', () => {
+  const goal = TL.createStepGoal();
+  const e1 = TL.HERO_STEP + TL.HOLD[0], e2 = e1 + TL.HOLD[1], pad = TL.STEP_SLACK + 0.01;
+  for (let y = 0; y <= 6; y += 0.01) assert.ok(TL.REST.includes(goal.at(y)), 'part-way goal at scroll ' + y.toFixed(2));
+  goal.reset();
+  assert.equal(goal.at(0), HERO);
+  assert.equal(goal.at(TL.HERO_STEP), S2);
+  assert.equal(goal.at(e1 - pad), S2);
+  assert.equal(goal.at(e1 + pad), S3);
+  assert.equal(goal.at(e2 - pad), S3);
+  assert.equal(goal.at(e2 + pad), S4);
+  assert.equal(goal.at(99), S4);
+  assert.equal(goal.at(e2 - pad), S3);
+  assert.equal(goal.at(e1 - pad), S2);
+  assert.equal(goal.at(0), HERO);
+});
+
+test('stepped: a scroll resting on the line between two sections does not flip back and forth', () => {
+  const goal = TL.createStepGoal();
+  const e1 = TL.HERO_STEP + TL.HOLD[0], nudge = TL.STEP_SLACK / 2;
+  goal.at(e1 - 0.3);
+  assert.equal(goal.at(e1 + nudge), S2);               // not yet clearly past
+  assert.equal(goal.at(e1 + TL.STEP_SLACK + 0.01), S3);
+  assert.equal(goal.at(e1 - nudge), S3);               // not yet clearly back
+  assert.equal(goal.at(e1 - TL.STEP_SLACK - 0.01), S2);
+});
+
+test('section 3 rests between its two changes when they follow the scroll', () => {
+  assert.ok(TL.HOLD[1] - TL.SWAP >= 0.25);
 });
 
 test('the chase starts gently, never exceeds its top speed, never overshoots, and arrives', () => {

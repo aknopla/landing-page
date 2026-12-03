@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Hero poster (first frame of the video) for this screen's shape. Same query as HERO_VIDEO in the script. -->
+<link rel="preload" as="image" href="media/hero-landscape.jpg" media="(orientation: landscape)">
+<link rel="preload" as="image" href="media/hero-portrait.jpg" media="(orientation: portrait)">
 <style>
 /* Layout idea: white page, near-black type, near-black rounded blocks carry every visual.
    Single light theme by choice. */
@@ -41,6 +44,15 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+/* Touch screens: the page scrolls inside <body>, not the document. A mobile browser slides its
+   bars away only when the document itself scrolls, so here they stay put and the screen keeps
+   one height for the whole visit. The pinned sequence depends on that: with the bars coming
+   and going (Chrome on Android) the stage is resized while it plays. The script reads the
+   scroll through pageY() and onPageScroll(), which cover both cases. */
+@media (pointer: coarse) {
+  html { height: 100%; overflow: hidden; }
+  body { height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -157,9 +169,9 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-media canvas, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-media video { object-fit: cover; opacity: 0; transition: opacity 1.2s; }
-.hero.has-video .hero-media video { opacity: 1; }
+.hero.has-poster .hero-media video, .hero.has-video .hero-media video { opacity: 1; }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(5,5,5,.5), rgba(5,5,5,.38) 45%, rgba(5,5,5,.66)); }
-.hero.has-video .hero-overlay { background: rgba(5,5,5,.58); }
+.hero.has-poster .hero-overlay, .hero.has-video .hero-overlay { background: rgba(5,5,5,.58); }
 .hero h1 {
   position: relative; z-index: 2;
   max-width: 13em; padding-inline: var(--gutter);
@@ -217,7 +229,7 @@ a { color: inherit; text-decoration: none; }
    .pinned (added by script when every section fits one screen): the stage stays fixed
    on screen and the three sections replace each other in place, with no movement. */
 .dark-band .story { opacity: var(--o, 1); }
-.dark-band.pinned { height: 608vh; }             /* fallback; initStage() sets the real height from its step sizes */
+.dark-band.pinned { height: 518vh; }             /* fallback; initStage() sets the real height from its step sizes */
 .dark-band.pinned .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .dark-band.pinned .story {
   position: absolute; inset: 0;
@@ -585,9 +597,9 @@ a { color: inherit; text-decoration: none; }
 <section class="hero" id="hero">
   <div class="hero-box" id="hero-box">
     <div class="hero-media" id="hero-media">
-      <!-- PLACEHOLDER MEDIA (fallback): animated canvas, shown whenever the video is not playing. -->
+      <!-- Fallback: animated canvas, shown until the poster or the video covers it. -->
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <!-- PLACEHOLDER MEDIA: hero video. Its source is HERO_VIDEO_URL at the top of the script. -->
+      <!-- Hero video and its poster. The files are listed in HERO_VIDEO at the top of the script. -->
       <video id="hero-video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero-overlay"></div>
@@ -765,18 +777,36 @@ a { color: inherit; text-decoration: none; }
 <script src="stage-timeline.js"></script>
 <script>
 /* ==========================================================================
-   PLACEHOLDER — hero background video. Replace this URL with the final file.
-   Current file: "Lake Shore Drive Traffic" from Wikimedia Commons,
-   licensed CC BY-SA 4.0 (attribution required while it is in use):
-   https://commons.wikimedia.org/wiki/File:Lake_Shore_Drive_Traffic.webm
-   If the video cannot load or play, the animated canvas behind it stays visible.
+   Hero background video. The files in media/ are made by tools/encode-hero.sh.
+   Upright screens (orientation: portrait, as in the poster preloads in <head>) get
+   the upright cut, all others the wide one. Browsers that can decode AV1 get the
+   AV1 file; the rest get H.264.
+   The poster (the first frame) shows while the video loads, and stays as a still
+   with reduced motion or when the browser asks to save data (the video is then
+   not loaded). If neither loads, the animated canvas behind them stays visible.
    ========================================================================== */
-const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Shore_Drive_Traffic.webm';
+const HERO_VIDEO = {
+  landscape: {
+    av1: 'media/hero-landscape-1440-av1.mp4', av1Codec: 'av01.0.12M.08',   // 2560x1440, AV1 level 5.0
+    h264: 'media/hero-landscape-1080.mp4',                                   // 1920x1080
+    poster: 'media/hero-landscape.jpg'
+  },
+  portrait: {
+    av1: 'media/hero-portrait-1080-av1.mp4', av1Codec: 'av01.0.08M.08',     // 1080x1920, AV1 level 4.0
+    h264: 'media/hero-portrait-720.mp4',                                     // 720x1280
+    poster: 'media/hero-portrait.jpg'
+  }
+};
+// The set for this screen's shape, and the file from it this browser can play.
+const heroSet = () => HERO_VIDEO[window.matchMedia('(orientation: portrait)').matches ? 'portrait' : 'landscape'];
+const heroFile = set => document.createElement('video').canPlayType('video/mp4; codecs="' + set.av1Codec + '"') ? set.av1 : set.h264;
+// The hero file chosen at load. The section visuals below reuse it, so it is downloaded once.
+const HERO_VIDEO_URL = heroFile(heroSet());
 
 /* ==========================================================================
    PLACEHOLDER — footage under the tags in section 3. Replace this URL with the
    final file: a fixed-camera shot, cropped to a square by the page, that loops
-   cleanly. For now it reuses the hero file, so the same attribution applies.
+   cleanly. For now it reuses the hero footage.
    Set it to '' to show the tags on the black block with no footage.
    ========================================================================== */
 const VISUAL3_VIDEO_URL = HERO_VIDEO_URL;
@@ -793,6 +823,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
+  // The page scrolls in the document, or inside <body> on touch screens (see the CSS note).
+  const pageY = () => window.scrollY || document.body.scrollTop;
+  const onPageScroll = fn => {
+    window.addEventListener('scroll', fn, { passive: true });
+    document.body.addEventListener('scroll', fn, { passive: true });
+  };
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const rand = (a, b) => a + Math.random() * (b - a);
   // True while the pinned sequence runs (set by initStage()). The visuals of sections 3 and 4
@@ -904,23 +940,44 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     return makeLoop(canvas, draw, allowed);
   }
 
-  /* ---------- 1. Hero: video with canvas fallback ---------- */
+  /* ---------- 1. Hero: poster and video over the canvas fallback ---------- */
   (function initHero() {
     const hero = $('#hero'), video = $('#hero-video');
-    let videoPlaying = false, sourceSet = false;
-    const heroLoop = initCityCanvas($('#hero-canvas'), { gap: 56, density: 1.5 }, () => !videoPlaying);
+    const shape = window.matchMedia('(orientation: portrait)');
+    const conn = navigator.connection;
+    const saveData = !!(conn && (conn.saveData || /2g$/.test(conn.effectiveType || '')));
+    const covered = () => hero.classList.contains('has-poster') || hero.classList.contains('has-video');
+    const heroLoop = initCityCanvas($('#hero-canvas'), { gap: 56, density: 1.5 }, () => !covered());
+    let set = null, file = null;
 
-    video.addEventListener('playing', () => { videoPlaying = true; hero.classList.add('has-video'); heroLoop.update(); });
-    video.addEventListener('error', () => { videoPlaying = false; hero.classList.remove('has-video'); heroLoop.update(); });
-    function syncVideo() {
-      if (reduced) { video.pause(); return; }       // reduced motion: video stays paused
-      if (!HERO_VIDEO_URL) return;
-      if (!sourceSet) { video.src = HERO_VIDEO_URL; sourceSet = true; }
-      const p = video.play();
-      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: canvas stays */ });
+    video.addEventListener('playing', () => { hero.classList.add('has-video'); heroLoop.update(); });
+    video.addEventListener('error', () => { hero.classList.remove('has-video'); heroLoop.update(); });
+
+    // The poster is shown only once it has loaded, so the video fades in on a real picture.
+    function showPoster(url) {
+      video.poster = url;
+      const img = new Image();
+      img.onload = () => { if (set && set.poster === url) { hero.classList.add('has-poster'); heroLoop.update(); } };
+      img.src = url;
     }
+    function syncVideo() {
+      if (reduced || saveData) { video.pause(); return; }    // the poster stays as a still
+      const next = heroFile(set);
+      if (next !== file) { file = next; hero.classList.remove('has-video'); video.src = next; }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: the poster stays */ });
+    }
+    function choose() {                                       // on load, and when the screen turns
+      const next = heroSet();
+      if (next === set) return;
+      set = next;
+      showPoster(set.poster);
+      syncVideo();
+    }
+    if (shape.addEventListener) shape.addEventListener('change', choose);
+    else if (shape.addListener) shape.addListener(choose);
     motionListeners.push(syncVideo);
-    syncVideo();
+    choose();
   })();
 
   /* ==========================================================================
@@ -1113,6 +1170,9 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
        scrolls. When they stop part-way, the change finishes by itself to the nearer section,
        and holds there until the scroll clearly heads for the other one. What is on screen eases toward the scroll
        position at a limited speed, so a fast flick plays the change through instead of skipping it.
+       On touch and small screens the changes do not follow the scroll: a finger stops and starts
+       too often, and a change left waiting half done shows. There each change is asked for once,
+       when the scroll passes the end of a section's hold, and plays to its end by itself.
        1. The hero box shrinks (zooms out) and lands where the section 2 visual sits, while the
           headline fades. It then opens into three sheets seen at a slight angle: the video
           (the box itself), the dark shade lifted off it, and the section 2 visual dropping in
@@ -1139,8 +1199,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     /* Steps (pinned mode): hero, section 2, section 3, section 4. Where each rests on the played
        timeline, and how much scroll each holds for, is set in stage-timeline.js. `shown` is the
        point of that timeline now on screen. */
-    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal();
+    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal(), stepGoal = TL.createStepGoal();
     const small = window.matchMedia('(max-width: 899px)');
+    const touch = window.matchMedia('(pointer: coarse)');
+    const stepped = () => small.matches || touch.matches;   // changes play whole instead of following the scroll
     const svh = document.createElement('div');   // measures the screen height with the browser's bars showing
     svh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
     document.body.appendChild(svh);
@@ -1206,9 +1268,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
           const off = r.l + r.w / 2 - a.width / 2;
           return Math.abs(off) < a.width * 0.08 ? 0 : (off > 0 ? -SWING : SWING);
         });
-        band.style.height = ((HERO_STEP + HOLD.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
+        const holds = stepped() ? HOLD.slice(0, -1).concat(TL.STEP_LAST_HOLD) : HOLD;
+        band.style.height = ((HERO_STEP + holds.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
         cancelAnimationFrame(raf); raf = 0;
-        scrollGoal.reset(); shown = goal = goalAt(true); vel = 0;
+        scrollGoal.reset(); stepGoal.reset(); shown = goal = goalAt(true); vel = 0;
       } else {
         band.style.removeProperty('height'); delete band.dataset.dark;
         box.removeAttribute('style'); hero.removeAttribute('style'); media.removeAttribute('style'); stage.removeAttribute('style');
@@ -1304,7 +1367,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 
     // Where on the timeline the scroll position asks to be. settle: the scroll has stopped, so a
     // change caught part-way finishes to the nearer section (see createScrollGoal).
-    const goalAt = settle => scrollGoal.at(-band.getBoundingClientRect().top / window.innerHeight, settle);
+    const goalAt = settle => (stepped() ? stepGoal : scrollGoal).at(-band.getBoundingClientRect().top / window.innerHeight, settle);
     // Ease what is on screen toward the goal, one frame at a time (see chaseStep).
     function chase(now) {
       const s = TL.chaseStep(shown, vel, goal, (now - lastT) / 1000, speed());
@@ -1314,7 +1377,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     }
 
     let resizeTimer = 0, idleTimer = 0;
-    window.addEventListener('scroll', () => {
+    onPageScroll(() => {
       if (!pinned || reduced) { request(); return; }
       const go = settle => {
         goal = goalAt(settle);
@@ -1324,10 +1387,9 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
       // A change never stays half done: shortly after the scroll stops it finishes to whichever
       // section is nearer, without moving the page.
       clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (pinned && !reduced) go(true); }, 180);
-    }, { passive: true });
+    });
     // On touch screens the browser's bars slide away while scrolling, which changes the height
     // only. The layout is sized to the smaller height already, so that is not a reason to rebuild.
-    const touch = window.matchMedia('(pointer: coarse)');
     let lastWidth = window.innerWidth;
     window.addEventListener('resize', () => {
       if (touch.matches && window.innerWidth === lastWidth) { if (pinned) apply(); else request(); return; }
@@ -1347,12 +1409,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     const hero = $('#hero');
     // White bar over the hero, black bar once the page has turned black, white again below the sequence.
     const onScroll = () => {
-      const y = window.scrollY;
+      const y = pageY();
       const pinned = band.classList.contains('pinned');
       const on = pinned ? band.dataset.dark === '1' : y >= hero.offsetHeight - 64;
       bar.classList.toggle('on-band', on && y < band.offsetTop + band.offsetHeight - 64);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    onPageScroll(onScroll);
     window.addEventListener('resize', onScroll);
     window.addEventListener('stage:tone', onScroll);
     onScroll();
