@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aknopla | Place data for cities and urban planning</title>
+<meta name="description" content="Current, field-level data on how places in urban areas are used, for city models and planning. Every value is traced to its source.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Styles and script are shared by the four industry pages: industry.css, industry.js. -->
+<link rel="stylesheet" href="industry.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <!-- PLACEHOLDER LOGO: replace the contents of #logo with the final logo. -->
+    <a href="index.html" class="logo" id="logo">Aknopla</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Products</a>
+        <div class="dropdown"><div class="dropdown-inner">
+          <a href="#"><span class="dd-title">I know a place</span></a>
+          <a href="#"><span class="dd-title">Lantern Rise</span></a>
+        </div></div>
+      </div>
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Solutions</a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label" aria-hidden="true"></p>
+            <a href="#"><span class="dd-title">Location discovery</span></a>
+            <a href="#"><span class="dd-title">Place owners</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">By industry</p>
+            <a href="artificial-intelligence.html"><span class="dd-title">Artificial intelligence</span></a>
+            <a href="consumer-apps.html"><span class="dd-title">Consumer apps</span></a>
+            <a href="location-analytics.html"><span class="dd-title">Location analytics</span></a>
+            <a href="cities-urban-planning.html" aria-current="page"><span class="dd-title">Cities &amp; urban planning</span></a>
+          </div>
+        </div></div>
+      </div>
+      <a href="technology.html" class="nav-link">Technology</a>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
+<section class="hero">
+  <div class="hero-box">
+    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>04</b> / 04</span></p>
+    <div class="hero-main">
+      <h1 class="hero-name">Cities &amp;<br>urban planning</h1>
+      <div class="hero-foot">
+        <p class="hero-claim">See how the city is used, not only how it is built.</p>
+        <div class="hero-side">
+          <p>Current data on what each place in an urban area is used for, for city models and the people who plan with them.</p>
+          <!-- Destination not decided yet: points to "#" for now. -->
+          <a class="btn light" href="#">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. One floor, two records: the centre of the page -->
+<section class="row">
+  <div class="wrap">
+    <div class="dark" data-reveal>
+      <p class="label eyebrow">01 &nbsp;The gap</p>
+      <h2 class="display h2">One floor, two records</h2>
+      <!-- PLACEHOLDER VISUAL: the same floor plan drawn twice in CSS. The three uses are examples. -->
+      <div class="floors" data-reveal>
+        <article class="floor">
+          <h3>On the land-use record</h3>
+          <div class="plan one"><span>Retail.</span></div>
+        </article>
+        <article class="floor">
+          <h3>Today</h3>
+          <div class="plan three">
+            <div class="unit" style="--i:0"><span class="label">Sit</span><p>A café where people stay for two hours</p></div>
+            <div class="unit" style="--i:1"><span class="label">Learn</span><p>A pottery studio that takes walk-ups</p></div>
+            <div class="unit" style="--i:2"><span class="label">Play</span><p>A badminton court, booked by the hour</p></div>
+          </div>
+        </article>
+      </div>
+      <div class="pace">
+        <div><span class="ticks slow" aria-hidden="true"></span><p>Surveys are repeated over years.</p></div>
+        <div><span class="ticks" aria-hidden="true"></span><p>Uses change within months.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Questions, each with its own view of one map (initMap in industry.js) -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>02 &nbsp;Questions</p>
+    <h2 class="display h2" data-reveal>Questions you can answer</h2>
+    <div class="ask below" data-reveal>
+      <div class="ask-list" id="ask-list">
+        <button type="button" aria-pressed="true"><span class="label">1</span><span>What does this district offer the people who live in it: where to sit, play, learn and meet?</span></button>
+        <button type="button" aria-pressed="false"><span class="label">2</span><span>At what price, and on what terms?</span></button>
+        <button type="button" aria-pressed="false"><span class="label">3</span><span>What is on the upper floors and the side streets?</span></button>
+        <button type="button" aria-pressed="false"><span class="label">4</span><span>Which uses arrived this year, and which left?</span></button>
+        <button type="button" aria-pressed="false"><span class="label">5</span><span>Where has a kind of place appeared that no official category describes?</span></button>
+      </div>
+      <!-- PLACEHOLDER MAP: an example district drawn in code. Swap for real map views. -->
+      <div class="map" id="map" data-view="0" role="img" aria-label="An example district. The places shown change with the question selected.">
+        <div class="streets"></div>
+        <p class="caption label"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. For city models -->
+<section class="row">
+  <div class="wrap split even rule">
+    <div class="split-text">
+      <p class="label eyebrow" data-reveal style="margin-bottom:0">03 &nbsp;For city models</p>
+      <h2 class="display h2" data-reveal>The layer a city model lacks</h2>
+      <p class="lead" data-reveal style="--d:.08s">A city model holds the buildings, the streets and the networks.</p>
+      <p class="body" data-reveal style="--d:.16s">We add what each place is used for today, described field by field and updated as changes are observed.</p>
+    </div>
+    <!-- PLACEHOLDER VISUAL: four layers, drawn in CSS. -->
+    <div>
+      <div class="layers" data-reveal aria-hidden="true">
+        <div class="layer lit" style="--z:4"></div>
+        <div class="layer" style="--z:3"></div>
+        <div class="layer" style="--z:2"></div>
+        <div class="layer" style="--z:1"></div>
+      </div>
+      <ul class="layer-keys" data-reveal>
+        <li><span class="lit">What each place is used for today</span><span class="label">Aknopla</span></li>
+        <li><span>Buildings</span><span class="label">City model</span></li>
+        <li><span>Streets</span><span class="label">City model</span></li>
+        <li><span>Networks</span><span class="label">City model</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Two assurances -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>04 &nbsp;Two assurances</p>
+    <div class="assure">
+      <article data-reveal>
+        <h2 class="display">Evidence a public decision can rest on</h2>
+        <p>Every value has a date and a trail of evidence behind it. Any value can be traced back to its source and checked again.</p>
+      </article>
+      <article data-reveal style="--d:.08s">
+        <h2 class="display">Places, not people</h2>
+        <p>We describe places. Contributions are anonymised, and the data is about how a place is used, not about where any person goes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Where it comes from -->
+<section class="row">
+  <div class="wrap split rule">
+    <div>
+      <p class="label eyebrow" data-reveal>05 &nbsp;Where it comes from</p>
+      <h2 class="display h2" data-reveal>From the people who use the city</h2>
+    </div>
+    <div class="split-text">
+      <p class="lead" data-reveal style="--d:.08s">The information comes from the people who visit places and the people who run them.</p>
+      <p class="body" data-reveal style="--d:.16s">Anyone can contribute, and each contribution is weighed on the evidence it carries.</p>
+      <a class="more" href="technology.html" data-reveal style="--d:.2s">How it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-block" data-reveal>
+      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
+      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <h2 class="display h2">Plan with the city as it is today</h2>
+      <p>If you model or plan urban areas, we would like to hear from you.</p>
+      <!-- Destination not decided yet: points to "#" for now. -->
+      <a class="btn light" href="#">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- The other three industries -->
+<section class="others">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>By industry</p>
+    <ul class="others-list" data-reveal>
+      <li><a href="artificial-intelligence.html"><span class="n label">01</span><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
+      <li><a href="consumer-apps.html"><span class="n label">02</span><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
+      <li><a href="location-analytics.html"><span class="n label">03</span><span class="t">Location analytics</span><span class="c">The reason behind the footfall.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <!-- PLACEHOLDER LOGO (footer copy) -->
+      <a href="index.html" class="logo">Aknopla</a>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <p class="label">Products</p>
+          <a href="#">I know a place</a>
+          <a href="#">Lantern Rise</a>
+        </div>
+        <div class="footer-col">
+          <p class="label">Solutions</p>
+          <a href="#">Location discovery</a>
+          <a href="#">Place owners</a>
+          <a href="artificial-intelligence.html">Artificial intelligence</a>
+          <a href="consumer-apps.html">Consumer apps</a>
+          <a href="location-analytics.html">Location analytics</a>
+          <a href="cities-urban-planning.html" aria-current="page">Cities &amp; urban planning</a>
+        </div>
+        <div class="footer-col">
+          <p class="label" aria-hidden="true"></p>
+          <a href="technology.html">Technology</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-note">Aknopla. Understanding human interactions with every place, in real time.</p>
+  </div>
+</footer>
+
+<script src="industry.js"></script>
+</body>
+</html>

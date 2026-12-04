@@ -1,12 +1,14 @@
 # landing-page
 
-The Aknopla landing page: static HTML and one script file, with no build step and no
+The Aknopla landing page: static HTML with a few script and style files, with no build step and no
 dependencies to install.
 
 | File | Page |
 |---|---|
 | `index.html` | Home |
 | `technology.html` | Our technology |
+| `artificial-intelligence.html`, `consumer-apps.html`, `location-analytics.html`, `cities-urban-planning.html` | The four pages under Solutions, By industry |
+| `industry.css`, `industry.js` | Styles and script shared by the four industry pages |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

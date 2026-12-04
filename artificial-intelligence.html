@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aknopla | Place data for AI models and assistants</title>
+<meta name="description" content="Structured, current place data for urban areas, with provenance behind every value. For training AI models and for assistants that answer on a user's behalf.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Styles and script are shared by the four industry pages: industry.css, industry.js. -->
+<link rel="stylesheet" href="industry.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <!-- PLACEHOLDER LOGO: replace the contents of #logo with the final logo. -->
+    <a href="index.html" class="logo" id="logo">Aknopla</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Products</a>
+        <div class="dropdown"><div class="dropdown-inner">
+          <a href="#"><span class="dd-title">I know a place</span></a>
+          <a href="#"><span class="dd-title">Lantern Rise</span></a>
+        </div></div>
+      </div>
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Solutions</a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label" aria-hidden="true"></p>
+            <a href="#"><span class="dd-title">Location discovery</span></a>
+            <a href="#"><span class="dd-title">Place owners</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">By industry</p>
+            <a href="artificial-intelligence.html" aria-current="page"><span class="dd-title">Artificial intelligence</span></a>
+            <a href="consumer-apps.html"><span class="dd-title">Consumer apps</span></a>
+            <a href="location-analytics.html"><span class="dd-title">Location analytics</span></a>
+            <a href="cities-urban-planning.html"><span class="dd-title">Cities &amp; urban planning</span></a>
+          </div>
+        </div></div>
+      </div>
+      <a href="technology.html" class="nav-link">Technology</a>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
+<section class="hero">
+  <div class="hero-box">
+    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>01</b> / 04</span></p>
+    <div class="hero-main">
+      <h1 class="hero-name">Artificial intelligence</h1>
+      <div class="hero-foot">
+        <p class="hero-claim">Place data your model can stand behind.</p>
+        <div class="hero-side">
+          <p>Structured, current and traced to its source. For training models, and for AI that answers on a user's behalf.</p>
+          <!-- Destination not decided yet: points to "#" for now. -->
+          <a class="btn light" href="#">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The test: one prompt, typed as if into an assistant (initPrompt in industry.js) -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>01 &nbsp;The test</p>
+    <h2 class="display h2" data-reveal>Try this on your assistant</h2>
+    <div class="prompt-stage below" id="prompt-stage" data-reveal>
+      <div class="prompt">
+        <blockquote>Find me somewhere <span class="need">quiet</span> to sit and talk for <span class="need">two hours</span>, <span class="need">open now</span>.</blockquote>
+        <span class="send" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></span>
+      </div>
+      <ul class="needs">
+        <li class="need-card"><p class="label">The prompt says</p><p class="q"><mark>quiet</mark></p><p class="ans"><span>Needs the noise</span><span class="chip ghost">Guessed</span></p></li>
+        <li class="need-card" style="--d:.12s"><p class="label">The prompt says</p><p class="q"><mark>two hours</mark></p><p class="ans"><span>Needs the time limit</span><span class="chip ghost">Guessed</span></p></li>
+        <li class="need-card" style="--d:.24s"><p class="label">The prompt says</p><p class="q"><mark>open now</mark></p><p class="ans"><span>Needs to know it is still open today</span><span class="chip ghost">Guessed</span></p></li>
+      </ul>
+    </div>
+    <div class="verdict">
+      <p class="lead" data-reveal>To answer, a model needs the time limit, the noise, and whether the place is still open today.</p>
+      <p class="body" data-reveal style="--d:.08s">Standard place data gives it a name, an address and opening hours. The rest is guessed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The record: the centre of the page -->
+<section class="row">
+  <div class="wrap">
+    <div class="dark" data-reveal>
+      <p class="label eyebrow">02 &nbsp;The record</p>
+      <div class="head">
+        <h2 class="display h2">What your model gets instead</h2>
+        <p class="body">One place, described field by field. Every value has a date and the evidence it rests on.</p>
+      </div>
+      <!-- PLACEHOLDER RECORD: illustrative fields, values, dates and evidence. Replace with a real
+           record, in the form a customer would receive, before publishing. -->
+      <div class="record">
+        <p class="record-top label"><span><b>Place record</b></span><span>Schema: somewhere to sit and talk</span></p>
+        <table>
+          <thead><tr><th scope="col">Field</th><th scope="col">Current value</th><th scope="col">Last evidence</th><th scope="col">Rests on</th></tr></thead>
+          <tbody>
+            <tr><td class="f">status</td><td class="v">Open</td><td class="d" data-h="Last evidence"><i class="age"></i>2 days ago</td><td class="e" data-h="Rests on">Visitor contributions; owner update</td></tr>
+            <tr><td class="f">time_limit</td><td class="v">2 hours at weekends, none on weekdays</td><td class="d" data-h="Last evidence"><i class="age" style="--o:.8"></i>5 days ago</td><td class="e" data-h="Rests on">Photo taken at the place</td></tr>
+            <tr><td class="f">noise</td><td class="v">Quiet in the afternoon</td><td class="d" data-h="Last evidence"><i class="age" style="--o:.62"></i>1 week ago</td><td class="e" data-h="Rests on">Independent visitor contributions</td></tr>
+            <tr><td class="f">power_sockets</td><td class="v">At the window seats</td><td class="d" data-h="Last evidence"><i class="age" style="--o:.36"></i>3 weeks ago</td><td class="e" data-h="Rests on">Owner update</td></tr>
+          </tbody>
+        </table>
+        <p class="record-foot note">Illustrative record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. What you need, and what we provide -->
+<section class="row">
+  <div class="wrap split">
+    <div>
+      <p class="label eyebrow" data-reveal>03 &nbsp;The match</p>
+      <h2 class="display h2" data-reveal>Matched to what a model needs</h2>
+    </div>
+    <div data-reveal style="--d:.08s">
+      <p class="pairs-head label"><span>You need</span><span>We provide</span></p>
+      <dl class="pairs">
+        <div class="pair"><dt>Inputs a model can parse</dt><dd>A schema for each kind of place, so every value is a comparable data point, with no free text to interpret.</dd></div>
+        <div class="pair"><dt>To tell current from stale</dt><dd>A date on every value, set by the evidence behind it and revised as new evidence arrives.</dd></div>
+        <div class="pair"><dt>Answers you can attribute</dt><dd>Provenance on every value: when the information was shared, and the evidence behind it.</dd></div>
+        <div class="pair"><dt>The places and details other data leaves out</dt><dd>Coverage from everyone who visits and runs places, including the kinds of place no fixed category describes.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Use cases -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>04 &nbsp;Use cases</p>
+    <h2 class="display h2" data-reveal>Two ways to use it</h2>
+    <div class="blocks two below">
+      <article class="block" data-reveal>
+        <h3 class="h3">Training and evaluation</h3>
+        <p>Field-level records across many kinds of place. Select what enters a training or evaluation set by how recent a value is and what it rests on.</p>
+      </article>
+      <article class="block" data-reveal style="--d:.08s">
+        <h3 class="h3">Answering for a user</h3>
+        <p>When an assistant recommends a place, or acts for its user, it can show what the answer rests on and when it was last confirmed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Questions: one open at a time (the shared name on <details> does this without script) -->
+<section class="row">
+  <div class="wrap split rule">
+    <div class="split-text">
+      <p class="label eyebrow" data-reveal style="margin-bottom:0">05 &nbsp;Questions</p>
+      <h2 class="display h2" data-reveal>Questions we expect</h2>
+      <a class="more" href="technology.html" data-reveal style="--d:.08s">How it works</a>
+    </div>
+    <div class="faq" data-reveal style="--d:.08s">
+      <details name="faq" open>
+        <summary>How can contributions from anyone be accurate?</summary>
+        <p>We do not approve contributors in advance. Every contribution carries a record of its origin and how it was made, and we weigh it on that record, whoever the contributor says they are. The method is provenance-based truth discovery.</p>
+      </details>
+      <details name="faq">
+        <summary>What happens when a place changes?</summary>
+        <p>Every value is a current estimate. Recent evidence from the place itself can replace a long-standing answer.</p>
+      </details>
+      <details name="faq">
+        <summary>Can someone flood the data with false answers?</summary>
+        <p>Influence follows provenance, so adding accounts adds none. Agreement counts only when it comes from independent sources.</p>
+      </details>
+      <details name="faq">
+        <summary>Does the data describe people?</summary>
+        <p>No. It describes places. Contributions are anonymised.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-block" data-reveal>
+      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
+      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <h2 class="display h2">Give your model a basis for trusting each value</h2>
+      <p>If you are building AI that reasons about places, we would like to hear from you.</p>
+      <!-- Destination not decided yet: points to "#" for now. -->
+      <a class="btn light" href="#">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- The other three industries -->
+<section class="others">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>By industry</p>
+    <ul class="others-list" data-reveal>
+      <li><a href="consumer-apps.html"><span class="n label">02</span><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
+      <li><a href="location-analytics.html"><span class="n label">03</span><span class="t">Location analytics</span><span class="c">The reason behind the footfall.</span></a></li>
+      <li><a href="cities-urban-planning.html"><span class="n label">04</span><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <!-- PLACEHOLDER LOGO (footer copy) -->
+      <a href="index.html" class="logo">Aknopla</a>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <p class="label">Products</p>
+          <a href="#">I know a place</a>
+          <a href="#">Lantern Rise</a>
+        </div>
+        <div class="footer-col">
+          <p class="label">Solutions</p>
+          <a href="#">Location discovery</a>
+          <a href="#">Place owners</a>
+          <a href="artificial-intelligence.html" aria-current="page">Artificial intelligence</a>
+          <a href="consumer-apps.html">Consumer apps</a>
+          <a href="location-analytics.html">Location analytics</a>
+          <a href="cities-urban-planning.html">Cities &amp; urban planning</a>
+        </div>
+        <div class="footer-col">
+          <p class="label" aria-hidden="true"></p>
+          <a href="technology.html">Technology</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-note">Aknopla. Understanding human interactions with every place, in real time.</p>
+  </div>
+</footer>
+
+<script src="industry.js"></script>
+</body>
+</html>

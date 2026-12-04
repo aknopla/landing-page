@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aknopla | Place data for location analytics</title>
+<meta name="description" content="Place data for footfall and location analytics in urban areas: what each place offers, described field by field and updated as changes are observed, with provenance behind every value.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Styles and script are shared by the four industry pages: industry.css, industry.js. -->
+<link rel="stylesheet" href="industry.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <!-- PLACEHOLDER LOGO: replace the contents of #logo with the final logo. -->
+    <a href="index.html" class="logo" id="logo">Aknopla</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Products</a>
+        <div class="dropdown"><div class="dropdown-inner">
+          <a href="#"><span class="dd-title">I know a place</span></a>
+          <a href="#"><span class="dd-title">Lantern Rise</span></a>
+        </div></div>
+      </div>
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Solutions</a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label" aria-hidden="true"></p>
+            <a href="#"><span class="dd-title">Location discovery</span></a>
+            <a href="#"><span class="dd-title">Place owners</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">By industry</p>
+            <a href="artificial-intelligence.html"><span class="dd-title">Artificial intelligence</span></a>
+            <a href="consumer-apps.html"><span class="dd-title">Consumer apps</span></a>
+            <a href="location-analytics.html" aria-current="page"><span class="dd-title">Location analytics</span></a>
+            <a href="cities-urban-planning.html"><span class="dd-title">Cities &amp; urban planning</span></a>
+          </div>
+        </div></div>
+      </div>
+      <a href="technology.html" class="nav-link">Technology</a>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
+<section class="hero">
+  <div class="hero-box">
+    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>03</b> / 04</span></p>
+    <div class="hero-main">
+      <h1 class="hero-name">Location analytics</h1>
+      <div class="hero-foot">
+        <p class="hero-claim">The reason behind the footfall.</p>
+        <div class="hero-side">
+          <p>Your counts show how many people came. We describe the places they came to, and what changed there.</p>
+          <!-- Destination not decided yet: points to "#" for now. -->
+          <a class="btn light" href="#">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The scenario: the centre of the page -->
+<section class="row">
+  <div class="wrap">
+    <div class="dark" data-reveal>
+      <p class="label eyebrow">01 &nbsp;The scenario</p>
+      <div class="head">
+        <h2 class="display h2">Your client asks why visits fell</h2>
+        <p class="body">Visits to one block dropped within a month. The count shows the drop. The cause sits in the places themselves.</p>
+      </div>
+      <!-- PLACEHOLDER SCENARIO: illustrative. The chart is a drawn shape with no figures behind it.
+           Replace with a real case when one can be shared. -->
+      <div class="scenario">
+        <figure class="chart" data-reveal>
+          <svg viewBox="0 0 520 290" role="img" aria-label="A line of visits to one block: steady, then falling for a month. Three changes at places on the block are marked along the fall.">
+            <defs><linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><line x1="20" y1="62" x2="500" y2="62"/><line x1="20" y1="112" x2="500" y2="112"/><line x1="20" y1="162" x2="500" y2="162"/><line x1="20" y1="212" x2="500" y2="212"/><line x1="20" y1="262" x2="500" y2="262"/></g>
+            <text class="ax" x="20" y="40">Visits to the block</text>
+            <path class="area" d="M20 92 L60 80 L100 88 L140 74 L180 84 L220 76 L260 82 L300 78 L340 104 L380 128 L400 149 L420 170 L460 196 L500 226 L500 262 L20 262 Z"/>
+            <path class="line" pathLength="1" d="M20 92 L60 80 L100 88 L140 74 L180 84 L220 76 L260 82 L300 78 L340 104 L380 128 L400 149 L420 170 L460 196 L500 226"/>
+            <g class="pin" style="--i:0"><line x1="340" y1="104" x2="340" y2="262"/><circle cx="340" cy="104" r="10"/><text x="340" y="108">1</text></g><g class="pin" style="--i:1"><line x1="400" y1="149" x2="400" y2="262"/><circle cx="400" cy="149" r="10"/><text x="400" y="153">2</text></g><g class="pin" style="--i:2"><line x1="460" y1="196" x2="460" y2="262"/><circle cx="460" cy="196" r="10"/><text x="460" y="200">3</text></g>
+            <path class="month" d="M300 272v6h200v-6"/>
+            <text class="ax" x="400" y="290" text-anchor="middle">One month</text>
+          </svg>
+        </figure>
+        <div>
+          <p class="label" style="color:rgba(255,255,255,.55)">What changed on the block</p>
+          <ol class="causes">
+            <li>The café on the corner cut its time limit to one hour.</li>
+            <li>The court upstairs moved to advance booking only.</li>
+            <li>The studio next door closed.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="verdict">
+        <p class="lead">None of this appears in standard place data, which stops at a name, an address and opening hours.</p>
+        <p class="note" style="color:rgba(255,255,255,.45)">Illustrative scenario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. What changes in your answer -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>02 &nbsp;Your answer</p>
+    <h2 class="display h2" data-reveal>What you can tell the client</h2>
+    <table class="compare below" data-reveal>
+      <thead><tr><th scope="col">The client asks</th><th scope="col">With counts alone</th><th scope="col" class="with">With Aknopla beside them</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Why did visits change?</th><td class="alone" data-h="With counts alone">That they changed, and by how much</td><td class="with" data-h="With Aknopla beside them">What changed at each place and around it, with the date of each change</td></tr>
+        <tr><th scope="row">How do we compare with the next street?</th><td class="alone" data-h="With counts alone">Totals for each street</td><td class="with" data-h="With Aknopla beside them">Places compared like with like, field by field: price, time limit, how to book</td></tr>
+        <tr><th scope="row">What is on the upper floors?</th><td class="alone" data-h="With counts alone">Little or nothing</td><td class="with" data-h="With Aknopla beside them">Each place described by what it offers</td></tr>
+        <tr><th scope="row">Is this still true?</th><td class="alone" data-h="With counts alone">As of the last release</td><td class="with" data-h="With Aknopla beside them">Each value dated by its latest evidence</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. How it fits your work -->
+<section class="row">
+  <div class="wrap split even rule">
+    <div class="split-text">
+      <p class="label eyebrow" data-reveal style="margin-bottom:0">03 &nbsp;How it fits</p>
+      <h2 class="display h2" data-reveal>Beside the data you already use</h2>
+      <p class="lead" data-reveal style="--d:.08s">We provide the place layer that sits next to your footfall data.</p>
+      <p class="body" data-reveal style="--d:.16s">Each kind of place has its own schema, so every place of that kind carries the same fields and joins cleanly to your analysis.</p>
+    </div>
+    <!-- PLACEHOLDER VISUAL: two layers, drawn in CSS. -->
+    <div>
+      <div class="layers" data-reveal aria-hidden="true">
+        <div class="layer lit" style="--z:2"></div>
+        <div class="layer" style="--z:1"></div>
+      </div>
+      <ul class="layer-keys" data-reveal>
+        <li><span class="lit">The place layer</span><span class="label">Aknopla</span></li>
+        <li><span>Footfall counts</span><span class="label">Yours</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Three properties, in an analyst's terms -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>04 &nbsp;The data</p>
+    <h2 class="display h2" data-reveal>Coverage, granularity, latency</h2>
+    <ul class="props3 below" data-reveal>
+      <li><h3 class="h3">Coverage</h3><p>More places and more kinds of place, including side streets and upper floors.</p></li>
+      <li><h3 class="h3">Attribute granularity</h3><p>A place described field by field, well beyond a name, a category and a rating.</p></li>
+      <li><h3 class="h3">Latency</h3><p>A change enters the data when it is observed, with no wait for the next release.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Two assurances -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>05 &nbsp;Two assurances</p>
+    <div class="assure">
+      <article data-reveal>
+        <h2 class="display">Places, not people</h2>
+        <p>We describe places. Contributions are anonymised, and the data is about how a place is used, not about where any person goes.</p>
+      </article>
+      <article data-reveal style="--d:.08s">
+        <h2 class="display">Traced to its evidence</h2>
+        <p>Every value has a date and a trail of evidence, so a figure in your report can be traced back to its source.</p>
+      </article>
+    </div>
+    <p class="below" data-reveal><a class="more" href="technology.html">How it works</a></p>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-block" data-reveal>
+      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
+      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <h2 class="display h2">Add the place to the picture</h2>
+      <p>If you advise clients on footfall and locations in urban areas, we would like to hear from you.</p>
+      <!-- Destination not decided yet: points to "#" for now. -->
+      <a class="btn light" href="#">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- The other three industries -->
+<section class="others">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>By industry</p>
+    <ul class="others-list" data-reveal>
+      <li><a href="artificial-intelligence.html"><span class="n label">01</span><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
+      <li><a href="consumer-apps.html"><span class="n label">02</span><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
+      <li><a href="cities-urban-planning.html"><span class="n label">04</span><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <!-- PLACEHOLDER LOGO (footer copy) -->
+      <a href="index.html" class="logo">Aknopla</a>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <p class="label">Products</p>
+          <a href="#">I know a place</a>
+          <a href="#">Lantern Rise</a>
+        </div>
+        <div class="footer-col">
+          <p class="label">Solutions</p>
+          <a href="#">Location discovery</a>
+          <a href="#">Place owners</a>
+          <a href="artificial-intelligence.html">Artificial intelligence</a>
+          <a href="consumer-apps.html">Consumer apps</a>
+          <a href="location-analytics.html" aria-current="page">Location analytics</a>
+          <a href="cities-urban-planning.html">Cities &amp; urban planning</a>
+        </div>
+        <div class="footer-col">
+          <p class="label" aria-hidden="true"></p>
+          <a href="technology.html">Technology</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-note">Aknopla. Understanding human interactions with every place, in real time.</p>
+  </div>
+</footer>
+
+<script src="industry.js"></script>
+</body>
+</html>
