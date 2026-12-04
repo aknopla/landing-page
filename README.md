@@ -7,8 +7,15 @@ dependencies to install.
 |---|---|
 | `index.html` | Home |
 | `technology.html` | Our technology |
+| `i-know-a-place.html` | Product: I know a place |
+| `lantern-rise.html` | Product: Lantern Rise |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+The two product pages are one layout with different copy: a hero with the app's name and one
+short description. A change to the layout of one is made to the other too;
+`diff i-know-a-place.html lantern-rise.html` should show copy and nothing else. Neither
+links to the app's own site or to a download, because those are not ready.
 
 ## Preview
 

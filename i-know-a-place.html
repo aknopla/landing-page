@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aknopla | I know a place</title>
+<meta name="description" content="I know a place is a map app you open to decide where to go today, built around community maps called beats.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Product page. Same system as the home page: white page, near-black type, near-black rounded
+   blocks. The two product pages (i-know-a-place.html, lantern-rise.html) share this layout and
+   differ only in their copy: a boxed hero with the name set inside it, then one heading-left /
+   text-right row holding a short description. Keep them in step. */
+:root {
+  color-scheme: light;
+  --ink: #050505;
+  --paper: #ffffff;
+  --muted: #5f5f5f;
+  --quiet: #8c8c8c;
+  --line: #e6e6e3;
+  --wash: #f4f4f2;
+  --glow: #ffd9a0;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1320px;
+  --bar: 64px;
+  --radius-block: 28px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: 1.0625rem; line-height: 1.5; font-weight: 400;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.display { font-weight: 400; letter-spacing: -0.025em; line-height: 1; text-wrap: balance; }
+.h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.body { color: var(--muted); max-width: 36em; }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Scroll reveal */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal].in { opacity: 1; transform: none; }
+
+/* ---------- Top bar (same as home page) ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--bar);
+  background: var(--paper); color: var(--ink); border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.topbar.scrolled { border-bottom-color: var(--line); }
+.topbar .wrap { height: 100%; display: flex; align-items: center; gap: clamp(20px, 4vw, 48px); }
+.logo { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
+.nav { display: flex; align-items: stretch; align-self: stretch; gap: 4px; }
+.nav-group { display: flex; align-items: center; }
+.nav-trigger, .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 0.875rem; border-radius: 8px; }
+.nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.nav-trigger::after {
+  content: ""; width: 6px; height: 6px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: .7; transition: transform .25s;
+}
+.nav-group:hover .nav-trigger::after, .nav-group.open .nav-trigger::after { transform: rotate(225deg); margin-top: 3px; }
+.dropdown {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--paper); color: var(--ink);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 30px 60px rgba(5,5,5,.10);
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s;
+}
+.dropdown-inner {
+  max-width: var(--max); margin-inline: auto; padding: 48px var(--gutter) 48px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  transform: translateY(-8px); transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.nav-group:hover .dropdown, .nav-group:focus-within .dropdown, .nav-group.open .dropdown { opacity: 1; visibility: visible; }
+.nav-group:hover .dropdown-inner, .nav-group:focus-within .dropdown-inner, .nav-group.open .dropdown-inner { transform: none; }
+.dropdown a { display: block; padding: 4px 0; transition: color .2s; }
+.dropdown a:hover, .dropdown a:focus-visible { color: var(--muted); }
+.dd-title { display: block; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.375; }
+/* Columns (Solutions): side by side, each topped by a small label. The unnamed column keeps an
+   empty label so its first link lines up with the other column's. */
+.dd-cols { flex-direction: row; gap: clamp(48px, 8vw, 128px); }
+.dd-col { display: flex; flex-direction: column; align-items: flex-start; }
+.dd-label { color: var(--quiet); min-height: 1.5em; margin-bottom: 12px; }
+.menu-button {
+  display: none; margin-left: auto; margin-right: -8px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; padding: 0;
+  color: inherit; background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+/* Three bars; they fold into a cross while the menu is open. */
+.menu-button span { display: block; width: 20px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
+.menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ---------- 1. Hero: rounded box with the title set inside, bottom left ---------- */
+.hero { padding: var(--bar) 12px 0; }
+.hero-box {
+  position: relative; overflow: hidden;
+  min-height: min(72vh, 680px);
+  background: var(--ink); color: #fff; border-radius: var(--radius-block);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 24px;
+  padding: clamp(28px, 5vw, 72px) calc(var(--gutter) - 12px);
+  padding-top: clamp(120px, 22vh, 220px);
+}
+.hero-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(5,5,5,.2), rgba(5,5,5,.72)); }
+.hero-box > :not(canvas) { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 5.25rem); max-width: 12em; }
+.hero .kicker { color: rgba(255,255,255,.7); }
+.hero .lede { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.4; color: rgba(255,255,255,.82); max-width: 34em; }
+
+/* ---------- Row: heading left, text right ---------- */
+.row { padding-block: clamp(72px, 11vh, 140px); }
+.row + .row { padding-top: 0; }
+.split { display: grid; grid-template-columns: 1fr; gap: 28px clamp(32px, 6vw, 104px); align-items: start; }
+.split-text { display: flex; flex-direction: column; gap: 20px; }
+.split-text .lead { font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.3; letter-spacing: -0.015em; max-width: 26em; }
+.rule { border-top: 1px solid var(--line); padding-top: clamp(40px, 6vh, 72px); }
+@media (min-width: 900px) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+
+
+/* ---------- Footer: link columns and one small line, on white ---------- */
+.footer { background: var(--paper); color: var(--ink); border-top: 1px solid var(--line); padding-block: clamp(72px, 12vh, 160px) 32px; }
+.footer .wrap { display: flex; flex-direction: column; gap: clamp(56px, 9vh, 96px); }
+.footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+.footer .logo { font-size: 1.25rem; }
+.footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.footer-col { display: flex; flex-direction: column; gap: 0; }
+.footer-col .label { color: var(--quiet); margin-bottom: 16px; min-height: 1.5em; }
+.footer-col a { font-size: 0.875rem; line-height: 1.5; padding: 2px 0; align-self: flex-start; }
+.footer-col a:hover, .footer-col a:focus-visible { color: var(--muted); }
+.footer-note { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
+@media (min-width: 760px) {
+  .footer-top { grid-template-columns: minmax(120px, 1fr) minmax(0, 5fr); }
+  .footer-cols { grid-template-columns: repeat(3, minmax(0, 200px)); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .menu-button { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; top: var(--bar); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 8px;
+    padding: 12px var(--gutter) 24px; background: var(--paper); color: var(--ink);
+    border-bottom: 1px solid var(--line); max-height: calc(100vh - var(--bar)); overflow-y: auto;
+  }
+  .nav.open { display: flex; }
+  .nav-group { display: block; }
+  .nav-trigger { padding: 10px 0; color: var(--muted); }
+  .nav-trigger::after { display: none; }
+  .nav-link { padding: 10px 0; font-size: 1.125rem; }
+  .dropdown { position: static; border: 0; box-shadow: none; opacity: 1; visibility: visible; }
+  .dropdown-inner { padding: 0; transform: none; gap: 0; }
+  .dd-title { font-size: 1.125rem; }
+  .dropdown a { padding: 10px 0; }
+  .dd-cols { flex-direction: column; }
+  .dd-label { min-height: 0; margin: 14px 0 4px; }
+  .dd-label:empty { display: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .menu-button span { transition: none; }
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .dropdown, .dropdown-inner { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <!-- PLACEHOLDER LOGO: replace the contents of #logo with the final logo. -->
+    <a href="index.html" class="logo" id="logo">Aknopla</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Products</a>
+        <div class="dropdown"><div class="dropdown-inner">
+          <a href="i-know-a-place.html" aria-current="page"><span class="dd-title">I know a place</span></a>
+          <a href="lantern-rise.html"><span class="dd-title">Lantern Rise</span></a>
+        </div></div>
+      </div>
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Solutions</a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label" aria-hidden="true"></p>
+            <a href="#"><span class="dd-title">Location discovery</span></a>
+            <a href="#"><span class="dd-title">Place owners</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">By industry</p>
+            <a href="#"><span class="dd-title">Artificial intelligence</span></a>
+            <a href="#"><span class="dd-title">Consumer apps</span></a>
+            <a href="#"><span class="dd-title">Location analytics</span></a>
+            <a href="#"><span class="dd-title">Cities &amp; urban planning</span></a>
+          </div>
+        </div></div>
+      </div>
+      <a href="technology.html" class="nav-link">Technology</a>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero -->
+<section class="hero">
+  <div class="hero-box">
+    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="kicker label">Product</p>
+    <h1 class="display">I know a place</h1>
+    <p class="lede">The map app you open to decide where to go today.</p>
+  </div>
+</section>
+
+<!-- 2. What it is: one short paragraph.
+     No link to the app's own site or to a download yet: neither is ready. Add it here when it is. -->
+<section class="row">
+  <div class="wrap split">
+    <h2 class="display h2" data-reveal>What it is</h2>
+    <div class="split-text">
+      <p class="lead" data-reveal style="--d:.08s">A star rating is the same for everyone. It cannot tell you whether a place is good for what you want to do there.</p>
+      <p class="body" data-reveal style="--d:.16s">I know a place is built around beats. A beat is a community map for one interest: somewhere to sit and talk for two hours, a badminton court for tonight, a wall to climb. Each beat sets the questions it asks of every place, such as the time limit, the price or how to book. Every place on a beat answers the same questions, so you can compare them directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <!-- PLACEHOLDER LOGO (footer copy) -->
+      <a href="index.html" class="logo">Aknopla</a>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <p class="label">Products</p>
+          <a href="i-know-a-place.html" aria-current="page">I know a place</a>
+          <a href="lantern-rise.html">Lantern Rise</a>
+        </div>
+        <div class="footer-col">
+          <p class="label">Solutions</p>
+          <a href="#">Location discovery</a>
+          <a href="#">Place owners</a>
+          <a href="#">Artificial intelligence</a>
+          <a href="#">Consumer apps</a>
+          <a href="#">Location analytics</a>
+          <a href="#">Cities &amp; urban planning</a>
+        </div>
+        <div class="footer-col">
+          <p class="label" aria-hidden="true"></p>
+          <a href="technology.html">Technology</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-note">Aknopla. Understanding human interactions with every place, in real time.</p>
+    <!-- Copyright line, legal links and social links can join this bottom line once the wording exists. -->
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  /* ---------- Reduced motion ---------- */
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = motionQuery.matches;
+  const motionListeners = [];
+  const onMotionChange = () => { reduced = motionQuery.matches; motionListeners.forEach(fn => fn()); };
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+  else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+
+  /* ---------- Canvas helpers (same as the home page) ---------- */
+  function fit(canvas, onResize) {
+    const S = { w: 1, h: 1, ctx: canvas.getContext('2d') };
+    S.resize = function () {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      S.w = Math.max(1, canvas.clientWidth); S.h = Math.max(1, canvas.clientHeight);
+      canvas.width = Math.round(S.w * dpr); canvas.height = Math.round(S.h * dpr);
+      S.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (onResize) onResize();
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(S.resize).observe(canvas);
+    else window.addEventListener('resize', S.resize);
+    return S;
+  }
+  // Runs draw(dtMs) each frame while on screen and motion is allowed; otherwise one still frame.
+  function makeLoop(el, draw) {
+    let raf = 0, last = 0, visible = !('IntersectionObserver' in window);
+    function frame(t) { const dt = last ? Math.min(50, t - last) : 16; last = t; draw(dt); raf = requestAnimationFrame(frame); }
+    function update() {
+      const run = visible && !reduced;
+      if (run && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (!run) draw(0);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; update(); }).observe(el);
+    motionListeners.push(update);
+    update();
+  }
+
+  /* PLACEHOLDER — city-grid canvas: slow-moving points of light on a dark grid. */
+  function initCityCanvas(canvas, opts) {
+    const gap = opts.gap;
+    let pts = [];
+    function newPoint() {
+      const horizontal = Math.random() < 0.5, span = horizontal ? S.h : S.w;
+      return { horizontal: horizontal, line: Math.floor(Math.random() * (span / gap + 1)) * gap,
+        pos: Math.random() * (horizontal ? S.w : S.h), speed: rand(6, 26) * (Math.random() < 0.5 ? -1 : 1),
+        size: rand(0.9, 2.2), warm: Math.random() < 0.6 };
+    }
+    function seed() { const n = Math.round((S.w + S.h) / gap * opts.density); pts = []; for (let i = 0; i < n; i++) pts.push(newPoint()); }
+    function draw(dt) {
+      const c = S.ctx, w = S.w, h = S.h;
+      c.clearRect(0, 0, w, h); c.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += gap, i++) {
+        c.strokeStyle = i % 4 === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.045)';
+        c.beginPath(); c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, h); c.stroke();
+      }
+      for (let y = 0, j = 0; y <= h; y += gap, j++) {
+        c.strokeStyle = j % 4 === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.045)';
+        c.beginPath(); c.moveTo(0, y + 0.5); c.lineTo(w, y + 0.5); c.stroke();
+      }
+      for (const p of pts) {
+        const len = p.horizontal ? w : h;
+        p.pos += p.speed * dt / 1000;
+        if (p.pos > len + 40) p.pos = -40; else if (p.pos < -40) p.pos = len + 40;
+        const x = p.horizontal ? p.pos : p.line, y = p.horizontal ? p.line : p.pos;
+        const tail = 34 * Math.sign(p.speed);
+        const tx = p.horizontal ? x - tail : x, ty = p.horizontal ? y : y - tail;
+        const rgb = p.warm ? '255,217,160' : '255,255,255';
+        const g = c.createLinearGradient(x, y, tx, ty);
+        g.addColorStop(0, 'rgba(' + rgb + ',0.55)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+        c.strokeStyle = g; c.lineWidth = p.size;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke();
+        const halo = c.createRadialGradient(x, y, 0, x, y, p.size * 7);
+        halo.addColorStop(0, 'rgba(' + rgb + ',0.35)'); halo.addColorStop(1, 'rgba(' + rgb + ',0)');
+        c.fillStyle = halo; c.beginPath(); c.arc(x, y, p.size * 7, 0, 6.2832); c.fill();
+        c.fillStyle = 'rgba(' + rgb + ',0.95)'; c.beginPath(); c.arc(x, y, p.size, 0, 6.2832); c.fill();
+      }
+    }
+    const S = fit(canvas, () => { seed(); draw(0); });
+    S.resize();
+    makeLoop(canvas, draw);
+  }
+  initCityCanvas($('#hero-canvas'), { gap: 56, density: 1.3 });
+
+  /* ---------- Scroll-triggered reveal ---------- */
+  (function initReveal() {
+    const items = $$('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(el => io.observe(el));
+  })();
+
+  /* ---------- Top bar ---------- */
+  (function initTopbar() {
+    const bar = $('#topbar'), nav = $('#site-nav'), button = $('#menu-button');
+    const groups = $$('.nav-group', nav);
+    const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    function setMenu(open) { nav.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); }
+    button.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    // Links that still point to "#" keep the page where it is.
+    document.addEventListener('click', e => {
+      const link = e.target.closest ? e.target.closest('a[href="#"]') : null;
+      if (link) e.preventDefault();
+      const group = link && link.classList.contains('nav-trigger') ? link.parentElement : null;
+      groups.forEach(g => g.classList.toggle('open', g === group && !g.classList.contains('open')));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        groups.forEach(g => g.classList.remove('open'));
+        if (document.activeElement && nav.contains(document.activeElement)) document.activeElement.blur();
+        setMenu(false);
+      }
+    });
+  })();
+})();
+</script>
+</body>
+</html>
