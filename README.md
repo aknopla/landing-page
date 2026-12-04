@@ -6,7 +6,7 @@ dependencies to install.
 | File | Page |
 |---|---|
 | `index.html` | Home |
-| `technology.html` | Our technology |
+| `technology.html` | Data Provenance |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
