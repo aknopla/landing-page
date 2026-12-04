@@ -6,9 +6,25 @@
 <title>Aknopla | Real-time location intelligence for urban areas</title>
 <meta name="description" content="Aknopla understands human interactions with every place in urban areas, in real time. A map shows where a place is; we understand how people use it, from what visitors and owners share. Every answer is traced to its source.">
 <script>document.documentElement.classList.add('js');</script>
+<!-- Favicons, from the design file (Favicons page). The SVG follows the browser's light or dark
+     theme; the PNGs serve browsers without SVG favicons (16 px is pixel-tuned). -->
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon-16.png" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-48.png" type="image/png" sizes="48x48" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-dark-16.png" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon-dark-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon-dark-48.png" type="image/png" sizes="48x48" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Hero poster (first frame of the video) for this screen's shape. Same query as HERO_VIDEO in the script. -->
+<link rel="preload" as="image" href="media/hero-landscape.jpg" media="(orientation: landscape)">
+<link rel="preload" as="image" href="media/hero-portrait.jpg" media="(orientation: portrait)">
 <style>
 /* Layout idea: white page, near-black type, near-black rounded blocks carry every visual.
    Single light theme by choice. */
@@ -41,6 +57,15 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+/* Touch screens: the page scrolls inside <body>, not the document. A mobile browser slides its
+   bars away only when the document itself scrolls, so here they stay put and the screen keeps
+   one height for the whole visit. The pinned sequence depends on that: with the bars coming
+   and going (Chrome on Android) the stage is resized while it plays. The script reads the
+   scroll through pageY() and onPageScroll(), which cover both cases. */
+@media (pointer: coarse) {
+  html { height: 100%; overflow: hidden; }
+  body { height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -82,10 +107,19 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar.on-band:not(.menu-open) { background: #000; color: #fff; border-bottom-color: transparent; }
 .topbar .wrap { height: 100%; display: flex; align-items: center; gap: clamp(20px, 4vw, 48px); }
-.logo { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
+/* The logo takes the bar's colour: the mark's container and the wordmark are filled with currentColor
+   and the "a." is cut out of the container, so the bar shows through it. On the white bar that is the
+   Positive lockup, on the black bar the Reversed one, and it fades with the bar's own colour change.
+   The SVG's box is the mark, which the design centres on the capitals of the wordmark; the descender of
+   the "p" hangs below it. At 16.4px tall the capitals are 14.2px, as they were when the logo was the word
+   in Geist 500 at 20px. The bar centres the mark, and so those capitals, at 31.5px; the capitals of the
+   menu words (Geist at 14px, which sits a little high in its line box) are centred 0.46px higher, so the
+   logo is raised by that much to centre its capitals on theirs. */
+.topbar .logo { flex-shrink: 0; }
+.topbar .logo svg { display: block; height: 16.4px; width: auto; overflow: visible; position: relative; top: -0.46px; }
 .nav { display: flex; align-items: stretch; align-self: stretch; gap: 4px; }
 .nav-group { display: flex; align-items: center; }   /* full bar height, so the pointer never leaves it on the way down */
-.nav-trigger, .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 0.875rem; border-radius: 8px; }
+.nav-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 0.875rem; border-radius: 8px; }
 .nav-trigger::after {
   content: ""; width: 6px; height: 6px; margin-top: -3px;
   border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
@@ -115,7 +149,7 @@ a { color: inherit; text-decoration: none; }
 .dropdown a { display: block; padding: 4px 0; transition: color .2s; }
 .dropdown a:hover, .dropdown a:focus-visible { color: var(--muted); }
 .dd-title { display: block; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.375; }
-/* Columns (Solutions): side by side, each topped by a small label. The unnamed column keeps an
+/* Columns (Products, Solutions): side by side, each topped by a small label. The unnamed column keeps an
    empty label so its first link lines up with the other column's. */
 .dd-cols { flex-direction: row; gap: clamp(48px, 8vw, 128px); }
 .dd-col { display: flex; flex-direction: column; align-items: flex-start; }
@@ -157,9 +191,9 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-media canvas, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-media video { object-fit: cover; opacity: 0; transition: opacity 1.2s; }
-.hero.has-video .hero-media video { opacity: 1; }
+.hero.has-poster .hero-media video, .hero.has-video .hero-media video { opacity: 1; }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(5,5,5,.5), rgba(5,5,5,.38) 45%, rgba(5,5,5,.66)); }
-.hero.has-video .hero-overlay { background: rgba(5,5,5,.58); }
+.hero.has-poster .hero-overlay, .hero.has-video .hero-overlay { background: rgba(5,5,5,.58); }
 .hero h1 {
   position: relative; z-index: 2;
   max-width: 13em; padding-inline: var(--gutter);
@@ -217,7 +251,7 @@ a { color: inherit; text-decoration: none; }
    .pinned (added by script when every section fits one screen): the stage stays fixed
    on screen and the three sections replace each other in place, with no movement. */
 .dark-band .story { opacity: var(--o, 1); }
-.dark-band.pinned { height: 608vh; }             /* fallback; initStage() sets the real height from its step sizes */
+.dark-band.pinned { height: 518vh; }             /* fallback; initStage() sets the real height from its step sizes */
 .dark-band.pinned .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .dark-band.pinned .story {
   position: absolute; inset: 0;
@@ -386,20 +420,45 @@ a { color: inherit; text-decoration: none; }
 .card h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.2; margin-top: clamp(40px, 5vw, 64px); }
 .card p { font-size: 1rem; line-height: 1.5; color: var(--muted); margin-top: auto; padding-top: 24px; max-width: 26em; }
 
-/* ---------- 6. Partners ---------- */
-.partners { padding-block: clamp(56px, 9vh, 110px) clamp(140px, 24vh, 280px); }
-.partners h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
-.partner-row {
-  list-style: none; margin: 40px 0 0; padding: 32px 0 0;
-  border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 32px;
+/* ---------- 6. Partners ----------
+   A full-width band that looks like a layer below the page: sections 5 and 7 are white sheets
+   laid over it, rounded where they meet it and casting a soft shadow onto it. The band reaches
+   --tuck under each sheet so its grey fills their rounded corners; only the look is layered. */
+.partners {
+  --tuck: var(--radius-block);
+  position: relative; z-index: 0;
+  margin-block: calc(-1 * var(--tuck));
+  padding-block: calc(var(--tuck) + clamp(88px, 11vw, 168px));
+  background: var(--wash);
+  display: flex; flex-direction: column; gap: clamp(48px, 7vw, 96px);
 }
-.partner-row li { color: var(--quiet); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; display: flex; align-items: center; }
-/* Monotone logos: flatten each file to solid black, then lighten to the same grey as the text. */
-.partner-row img { display: block; height: clamp(22px, 2.4vw, 32px); width: auto; max-width: 160px; filter: brightness(0) opacity(.45); }
+.partners h2 { max-width: 14em; }
+.props, .closing { position: relative; z-index: 1; background: var(--paper); }
+.props    { border-radius: 0 0 var(--radius-block) var(--radius-block); box-shadow: 0 22px 44px -30px rgba(5,5,5,.28); }
+.closing  { border-radius: var(--radius-block) var(--radius-block) 0 0; box-shadow: 0 -22px 44px -30px rgba(5,5,5,.28); }
+/* The logos run the full width of the screen, fading out at its edges. */
+.partner-carousel { --fade: clamp(48px, 9vw, 160px); overflow: hidden; }
+.partner-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 72px; width: max-content; }
+/* Every logo is fitted inside the same 180x44 box, then the row spaces them with one equal gap.
+   The files are flat #8c8c8c; brightness(.68) takes them to #5f5f5f (the body-text grey) to hold on the wash. */
+.partner-row li { flex: none; display: flex; align-items: center; }
+.partner-row img { display: block; width: auto; height: auto; max-width: 180px; max-height: 44px; filter: brightness(.68); }
+/* Fits on the page: a still row, centred, every logo whole. Too wide: initPartners() adds .is-moving,
+   the row scrolls and the edges fade. With reduced motion it adds .is-swipe instead: a still strip to swipe. */
+.partner-carousel:not(.is-moving):not(.is-swipe) .partner-row { margin-inline: auto; }
+.partner-carousel.is-moving {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.partner-carousel.is-moving .partner-row { animation: partners-scroll var(--loop, 40s) linear infinite; }
+/* Pause under a mouse only: on a touch screen :hover sticks after a tap and would freeze the row. */
+@media (hover: hover) { .partner-carousel.is-moving:hover .partner-row { animation-play-state: paused; } }
+@keyframes partners-scroll { to { transform: translateX(calc(-1 * var(--shift, 50%))); } }
+.partner-carousel.is-swipe { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.partner-carousel.is-swipe::-webkit-scrollbar { display: none; }
 
 /* ---------- 7. Closing ---------- */
-.closing { padding-bottom: clamp(40px, 6vh, 72px); }
+.closing { padding-block: clamp(48px, 6vw, 88px) clamp(40px, 6vh, 72px); }
 .closing-block {
   position: relative; overflow: hidden;
   background: var(--ink); color: #fff; border-radius: var(--radius-block);
@@ -416,7 +475,7 @@ a { color: inherit; text-decoration: none; }
 .footer { background: var(--paper); color: var(--ink); border-top: 1px solid var(--line); padding-block: clamp(72px, 12vh, 160px) 32px; }
 .footer .wrap { display: flex; flex-direction: column; gap: clamp(56px, 9vh, 96px); }
 .footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
-.footer .logo { font-size: 1.25rem; }
+.footer .logo { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
 .footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
 .footer-col { display: flex; flex-direction: column; gap: 0; }
 .footer-col .label { color: var(--quiet); margin-bottom: 16px; min-height: 1.5em; }
@@ -425,7 +484,7 @@ a { color: inherit; text-decoration: none; }
 .footer-note { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
 @media (min-width: 760px) {
   .footer-top { grid-template-columns: minmax(120px, 1fr) minmax(0, 5fr); }
-  .footer-cols { grid-template-columns: repeat(3, minmax(0, 200px)); }
+  .footer-cols { grid-template-columns: repeat(2, minmax(0, 200px)); }
 }
 
 /* ---------- Mobile ---------- */
@@ -444,7 +503,6 @@ a { color: inherit; text-decoration: none; }
   .nav-trigger { padding: 10px 0; color: var(--muted); }
   .nav-trigger::after { display: none; }
   .nav-group { display: block; }
-  .nav-link { padding: 10px 0; font-size: 1.125rem; }
   .dropdown {
     position: static; border: 0; box-shadow: none;
     opacity: 1; visibility: visible;
@@ -462,7 +520,9 @@ a { color: inherit; text-decoration: none; }
   .card-icon { width: 40px; height: 40px; border-radius: 10px; }
   .card-icon svg { width: 20px; height: 20px; }
   .card h3 { margin-top: 24px; }
-  .partner-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partner-carousel { --fade: 32px; }
+  .partner-row { gap: 40px; }
+  .partner-row img { max-width: 120px; max-height: 32px; }
 
   /* Story on small screens: the visual sits in the upper part of the screen with the text
      centred below it, so the three sections share one layout and replace each other in place. */
@@ -498,6 +558,33 @@ a { color: inherit; text-decoration: none; }
   .dark-band.pinned .story[data-state="in"] .story-text .tip-host { transition: opacity .57s ease-out .8s; }
 }
 
+/* ---------- Partners on phones ----------
+   The white sheets hug their content, so the edge seen above the band is the end of the cards and
+   the edge below frames the closing block, never an empty strip. The band holds all nine logos as a
+   still 3x3 wall with hairlines between the cells, which tells it apart from the stacked grey cards. */
+@media (max-width: 760px) {
+  .props { padding-bottom: 40px; }
+  .closing { padding-top: var(--gutter); }
+  .partners { padding-block: calc(var(--tuck) + 72px); gap: 48px; }
+  .partner-carousel { padding-inline: var(--gutter); }
+  /* As wide as the screen, so initPartners() finds it fits and leaves it still. */
+  .partner-row { width: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .partner-row li { justify-content: center; height: 104px; padding-inline: 12px; }
+  .partner-row li:nth-child(n+4) { border-top: 1px solid rgba(5,5,5,.09); }
+  .partner-row li:not(:nth-child(3n+1)) { border-left: 1px solid rgba(5,5,5,.09); }
+  .partner-row img { max-width: 100%; max-height: 28px; }
+  /* More than nine logos: initPartnerFlap() adds .is-flap. The wall keeps nine cells; the logos past
+     nine wait off the wall (still in the list for screen readers) and come in by a flip, the same
+     turn as the section 3 tags. */
+  .partner-row { position: relative; }
+  .partner-row li { perspective: 300px; }
+  .partner-row li.flip img { animation: tag-flip .5s ease-in-out; }
+  .partner-carousel.is-flap .partner-row li:nth-child(n+10) {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+
 /* ---------- Reduced motion: no movement anywhere ---------- */
 @media (prefers-reduced-motion: reduce) {
   .menu-button span { transition: none; }
@@ -516,15 +603,23 @@ a { color: inherit; text-decoration: none; }
 <!-- 0. Top bar -->
 <header class="topbar" id="topbar">
   <div class="wrap">
-    <!-- PLACEHOLDER LOGO: replace the contents of #logo with the final logo. -->
-    <a href="index.html" class="logo" id="logo">Aknopla</a>
+    <!-- Logo/Horizontal from the design file (Aknopla Branding, Logo page), in one colour: see .topbar .logo. -->
+    <a href="index.html" class="logo" id="logo" aria-label="Aknopla"><svg viewBox="0 0 4080.6 698.2" overflow="visible" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M139.6 0H581.8C612.7 0 642.3 12.3 664.1 34.1C685.9 55.9 698.2 85.5 698.2 116.4V558.5L558.5 698.2H116.4C85.5 698.2 55.9 685.9 34.1 664.1C12.3 642.3 0 612.7 0 581.8L0 139.6L139.6 0ZM235.7 517.2C217.9 517.2 202.1 514.2 188.3 508.3C174.6 502.2 163.7 493.1 155.7 481C147.8 468.8 143.9 453.4 143.9 435C143.9 419.5 146.6 406.4 152.1 395.7C157.5 385.1 165.1 376.4 174.6 369.7C184.2 363.1 195.2 358 207.7 354.7C220.2 351.1 233.5 348.8 247.7 347.6C263.6 346.1 276.4 344.6 286.1 343C295.8 341.3 302.8 339 307.2 335.9C311.7 332.8 313.9 328.4 313.9 322.7V321.7C313.9 312.4 310.7 305.2 304.3 300.1C297.8 295 289.2 292.5 278.3 292.5C266.5 292.5 257.1 295 249.9 300.1C242.7 305.2 238.2 312.2 236.3 321.2L154.3 318.3C156.7 301.3 162.9 286.2 173 272.8C183.2 259.4 197.1 248.8 214.8 241.2C232.6 233.4 254 229.6 279 229.6C296.8 229.6 313.2 231.7 328.3 235.9C343.3 240.1 356.4 246.1 367.5 254.1C378.7 262 387.3 271.7 393.4 283.2C399.5 294.7 402.6 307.9 402.6 322.7V512.5H319V473.6H316.8C311.8 483 305.5 491 297.7 497.6C290.1 504.1 281.1 509 270.6 512.3C260.3 515.6 248.7 517.2 235.7 517.2ZM263.2 459C272.7 459 281.4 457.1 289 453.2C296.7 449.3 302.9 444 307.5 437.2C312.1 430.3 314.4 422.3 314.4 413.2V386.7C311.9 388 308.8 389.2 305.2 390.3C301.7 391.4 297.8 392.4 293.5 393.4C289.3 394.3 284.9 395.2 280.4 395.9C276 396.7 271.7 397.3 267.5 397.9C259.2 399.3 252 401.3 246.1 404.1C240.3 406.9 235.8 410.5 232.6 415C229.6 419.4 228.1 424.6 228.1 430.6C228.1 439.9 231.4 446.9 237.9 451.7C244.6 456.6 253 459 263.2 459ZM507 517.7C493.9 517.7 482.7 513.1 473.3 503.9C464.1 494.7 459.6 483.6 459.7 470.5C459.6 457.6 464.1 446.6 473.3 437.6C482.7 428.3 493.9 423.7 507 423.7C519.3 423.7 530.3 428.3 539.7 437.6C549.3 446.6 554.1 457.6 554.3 470.5C554.1 479.2 551.8 487.1 547.3 494.3C543 501.4 537.2 507.1 530.1 511.4C523 515.6 515.3 517.7 507 517.7Z"/><path d="M902.5 651.3L1120.6 46.4H1237.3L1455.4 651.3H1357.4L1302 493.7H1055L1000.4 651.3H902.5ZM1083.9 410.2H1273.9L1178.5 134.2L1083.9 410.2ZM1507.8 651.3V46.4H1598.1V422.1L1801.7 198.1H1915.8L1738.7 388.9L1922.7 651.3H1818.7L1678.2 445.1L1598.1 530.3V651.3H1507.8ZM1980.5 651.3V198.1H2063.1L2066.6 319L2055.5 313.1C2060.6 283.5 2070.2 259.7 2084.4 241.5C2098.6 223.3 2116 210 2136.4 201.5C2156.9 192.4 2179 187.8 2202.9 187.8C2236.9 187.8 2265.1 195.5 2287.2 210.8C2309.9 225.6 2327 246.1 2338.3 272.2C2350.3 297.7 2356.2 327 2356.2 359.9V651.3H2265.9V387.2C2265.9 360.5 2263.1 338.1 2257.4 319.9C2251.7 301.7 2242.3 287.8 2229.3 278.1C2216.2 268.5 2199.2 263.7 2178.2 263.7C2146.3 263.7 2120.5 274.2 2100.6 295.2C2080.8 316.2 2070.8 346.9 2070.8 387.2V651.3H1980.5ZM2649.8 661.5C2606.6 661.5 2568.9 651.9 2536.5 632.6C2504.1 613.3 2479.1 585.7 2461.5 549.9C2443.9 514.1 2435.1 472.4 2435.1 424.7C2435.1 376.4 2443.9 334.7 2461.5 299.4C2479.1 264.2 2504.1 237 2536.5 217.7C2568.9 197.8 2606.6 187.8 2649.8 187.8C2693 187.8 2730.8 197.8 2763.1 217.7C2795.5 237 2820.5 264.2 2838.1 299.4C2855.7 334.7 2864.5 376.4 2864.5 424.7C2864.5 472.4 2855.7 514.1 2838.1 549.9C2820.5 585.7 2795.5 613.3 2763.1 632.6C2730.8 651.9 2693 661.5 2649.8 661.5ZM2649.8 583.2C2688.4 583.2 2718.2 569.2 2739.3 541.4C2760.3 513 2770.8 474.1 2770.8 424.7C2770.8 375.3 2760.3 336.7 2739.3 308.8C2718.2 280.4 2688.4 266.2 2649.8 266.2C2611.8 266.2 2581.9 280.4 2560.3 308.8C2539.3 336.7 2528.8 375.3 2528.8 424.7C2528.8 474.1 2539.3 513 2560.3 541.4C2581.9 569.2 2611.8 583.2 2649.8 583.2ZM2945.1 779.1V198.1H3030.3L3032.9 295.2L3022.7 290.1C3034 256.6 3052.8 231.3 3078.9 214.3C3105 196.6 3135.1 187.8 3169.2 187.8C3213.5 187.8 3249.8 198.9 3278.2 221.1C3307.2 242.7 3328.5 271.3 3342.1 307.1C3356.3 342.9 3363.4 382.1 3363.4 424.7C3363.4 467.3 3356.3 506.5 3342.1 542.3C3328.5 578 3307.2 607 3278.2 629.2C3249.8 650.7 3213.5 661.5 3169.2 661.5C3146.5 661.5 3125.2 657.6 3105.3 649.6C3085.4 641.7 3068.4 630.6 3054.2 616.4C3040.5 601.6 3030.9 584.3 3025.2 564.4L3035.4 554.2V779.1H2945.1ZM3153 583.2C3189.3 583.2 3217.8 569.2 3238.2 541.4C3259.2 513.6 3269.7 474.7 3269.7 424.7C3269.7 374.7 3259.2 335.8 3238.2 308C3217.8 280.1 3189.3 266.2 3153 266.2C3129.2 266.2 3108.4 272.2 3090.8 284.1C3073.2 295.5 3059.6 313.1 3049.9 336.9C3040.3 360.8 3035.4 390 3035.4 424.7C3035.4 459.3 3040 488.6 3049.1 512.4C3058.7 536.3 3072.3 554.2 3090 566.1C3108.1 577.5 3129.2 583.2 3153 583.2ZM3547.5 651.3C3517.9 651.3 3494.1 643.6 3475.9 628.3C3457.7 613 3448.7 588.5 3448.7 555V46.4H3539V546.5C3539 556.7 3541.5 564.4 3546.6 569.5C3552.3 574.6 3560.3 577.2 3570.5 577.2H3606.3V651.3H3547.5ZM3804.6 661.5C3757.4 661.5 3719.7 650.7 3691.2 629.2C3663.4 607.6 3649.5 577.2 3649.5 538C3649.5 498.8 3661.1 468.4 3684.4 446.8C3708.3 424.7 3744.9 408.8 3794.3 399.1L3950.2 369.3C3950.2 334.1 3942 308 3925.5 290.9C3909.1 273.3 3884.6 264.5 3852.3 264.5C3823.3 264.5 3800.6 271.1 3784.1 284.1C3767.6 296.6 3756.3 315.4 3750 340.3L3657.2 334.4C3665.7 288.9 3686.7 253.2 3720.2 227C3754.3 200.9 3798.3 187.8 3852.3 187.8C3913.6 187.8 3960.2 204.3 3992 237.3C4024.4 269.6 4040.6 315.4 4040.6 374.4V550.8C4040.6 561.6 4042.3 569.2 4045.7 573.8C4049.6 577.8 4055.9 579.7 4064.4 579.7H4080.6V651.3C4077.8 651.9 4073.2 652.4 4067 653C4060.7 653.6 4054.2 653.9 4047.4 653.9C4028.1 653.9 4011.3 650.7 3997.1 644.5C3983.5 638.2 3973.2 628 3966.4 613.8C3959.6 599.1 3956.2 579.5 3956.2 555L3965.6 559.3C3961 579.2 3951.1 596.8 3935.8 612.1C3921 627.5 3902 639.7 3878.7 648.8C3856 657.3 3831.2 661.5 3804.6 661.5ZM3819 590C3846.3 590 3869.6 584.9 3888.9 574.6C3908.2 563.8 3923.3 549.1 3934.1 530.3C3944.8 511.6 3950.2 490.3 3950.2 466.4V437.5L3817.3 463C3790.1 468.1 3770.8 476.4 3759.4 487.7C3748.6 498.5 3743.2 512.4 3743.2 529.5C3743.2 548.8 3749.8 563.8 3762.8 574.6C3776.4 584.9 3795.2 590 3819 590Z"/></svg></a>
 
     <nav class="nav" id="site-nav" aria-label="Main">
       <div class="nav-group">
         <a href="#" class="nav-trigger" aria-haspopup="true">Products</a>
-        <div class="dropdown"><div class="dropdown-inner">
-          <a href="i-know-a-place.html"><span class="dd-title">I know a place</span></a>
-          <a href="lantern-rise.html"><span class="dd-title">Lantern Rise</span></a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label">Applications</p>
+            <a href="i-know-a-place.html"><span class="dd-title">I know a place</span></a>
+            <a href="lantern-rise.html"><span class="dd-title">Lantern Rise</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">Features</p>
+            <a href="#"><span class="dd-title">Privacy</span></a>
+            <a href="technology.html"><span class="dd-title">Data Provenance</span></a>
+          </div>
         </div></div>
       </div>
       <div class="nav-group">
@@ -544,7 +639,6 @@ a { color: inherit; text-decoration: none; }
           </div>
         </div></div>
       </div>
-      <a href="technology.html" class="nav-link">Technology</a>
     </nav>
 
     <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
@@ -562,9 +656,9 @@ a { color: inherit; text-decoration: none; }
 <section class="hero" id="hero">
   <div class="hero-box" id="hero-box">
     <div class="hero-media" id="hero-media">
-      <!-- PLACEHOLDER MEDIA (fallback): animated canvas, shown whenever the video is not playing. -->
+      <!-- Fallback: animated canvas, shown until the poster or the video covers it. -->
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <!-- PLACEHOLDER MEDIA: hero video. Its source is HERO_VIDEO_URL at the top of the script. -->
+      <!-- Hero video and its poster. The files are listed in HERO_VIDEO at the top of the script. -->
       <video id="hero-video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero-overlay"></div>
@@ -669,19 +763,26 @@ a { color: inherit; text-decoration: none; }
 <!-- 6. Partners -->
 <section class="partners" id="section-6">
   <div class="wrap">
-    <h2 class="display" data-reveal>Helping power map data used by</h2>
-    <!-- PLACEHOLDER WORDMARKS: plain text until the approved logo files arrive.
-         To swap one in, replace the text inside its <li> with
-           <img src="logos/aws.svg" alt="AWS">
-         Any logo file with a transparent background works: the CSS below (#partners img)
-         renders every logo in the same single grey, whatever its original colours. -->
-    <ul class="partner-row" id="partners" data-reveal style="--d:.08s">
-      <li>AWS</li>
-      <li>Microsoft</li>
-      <li>TomTom</li>
-      <li>BrightQuery</li>
-      <li>Esri</li>
-      <li>Meta</li>
+    <h2 class="display h2" data-reveal>Helping power map data used by</h2>
+  </div>
+  <!-- Logos are flat grey PNGs (#8c8c8c; the CSS darkens them to #5f5f5f), each fitted into the same slot.
+       To add one: put a transparent PNG in logos/ and add an <li>. If the row is wider than
+       the screen it scrolls on its own as a carousel (initPartners). Phones show a wall of the
+       first nine; any more take turns flipping in (initPartnerFlap), so list the key ones first. -->
+  <div class="partner-carousel" id="partners" data-reveal style="--d:.08s">
+    <ul class="partner-row">
+      <li><img src="logos/aws.png" alt="AWS" decoding="async"></li>
+      <li><img src="logos/microsoft.png" alt="Microsoft" decoding="async"></li>
+      <li><img src="logos/tomtom.png" alt="TomTom" decoding="async"></li>
+      <li><img src="logos/brightquery.png" alt="BrightQuery" decoding="async"></li>
+      <li><img src="logos/meta.png" alt="Meta" decoding="async"></li>
+      <li><img src="logos/uber.png" alt="Uber" decoding="async"></li>
+      <li><img src="logos/hyundai.png" alt="Hyundai Motor Group" decoding="async"></li>
+      <li><img src="logos/neusoft.png" alt="Neusoft" decoding="async"></li>
+      <li><img src="logos/niantic.png" alt="Niantic Spatial" decoding="async"></li>
+      <li><img src="logos/vantor.png" alt="Vantor" decoding="async"></li>
+      <li><img src="logos/precisely.png" alt="Precisely" decoding="async"></li>
+      <li><img src="logos/globallogic.png" alt="GlobalLogic" decoding="async"></li>
     </ul>
   </div>
 </section>
@@ -704,7 +805,6 @@ a { color: inherit; text-decoration: none; }
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">
-      <!-- PLACEHOLDER LOGO (footer copy) -->
       <a href="index.html" class="logo">Aknopla</a>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
@@ -721,10 +821,6 @@ a { color: inherit; text-decoration: none; }
           <a href="#">Location analytics</a>
           <a href="#">Cities &amp; urban planning</a>
         </div>
-        <div class="footer-col">
-          <p class="label" aria-hidden="true"></p>
-          <a href="technology.html">Technology</a>
-        </div>
       </nav>
     </div>
     <p class="footer-note">Aknopla. Understanding human interactions with every place, in real time.</p>
@@ -737,18 +833,36 @@ a { color: inherit; text-decoration: none; }
 <script src="stage-timeline.js"></script>
 <script>
 /* ==========================================================================
-   PLACEHOLDER — hero background video. Replace this URL with the final file.
-   Current file: "Lake Shore Drive Traffic" from Wikimedia Commons,
-   licensed CC BY-SA 4.0 (attribution required while it is in use):
-   https://commons.wikimedia.org/wiki/File:Lake_Shore_Drive_Traffic.webm
-   If the video cannot load or play, the animated canvas behind it stays visible.
+   Hero background video. The files in media/ are made by tools/encode-hero.sh.
+   Upright screens (orientation: portrait, as in the poster preloads in <head>) get
+   the upright cut, all others the wide one. Browsers that can decode AV1 get the
+   AV1 file; the rest get H.264.
+   The poster (the first frame) shows while the video loads, and stays as a still
+   with reduced motion or when the browser asks to save data (the video is then
+   not loaded). If neither loads, the animated canvas behind them stays visible.
    ========================================================================== */
-const HERO_VIDEO_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Shore_Drive_Traffic.webm';
+const HERO_VIDEO = {
+  landscape: {
+    av1: 'media/hero-landscape-1440-av1.mp4', av1Codec: 'av01.0.12M.08',   // 2560x1440, AV1 level 5.0
+    h264: 'media/hero-landscape-1080.mp4',                                   // 1920x1080
+    poster: 'media/hero-landscape.jpg'
+  },
+  portrait: {
+    av1: 'media/hero-portrait-1080-av1.mp4', av1Codec: 'av01.0.08M.08',     // 1080x1920, AV1 level 4.0
+    h264: 'media/hero-portrait-720.mp4',                                     // 720x1280
+    poster: 'media/hero-portrait.jpg'
+  }
+};
+// The set for this screen's shape, and the file from it this browser can play.
+const heroSet = () => HERO_VIDEO[window.matchMedia('(orientation: portrait)').matches ? 'portrait' : 'landscape'];
+const heroFile = set => document.createElement('video').canPlayType('video/mp4; codecs="' + set.av1Codec + '"') ? set.av1 : set.h264;
+// The hero file chosen at load. The section visuals below reuse it, so it is downloaded once.
+const HERO_VIDEO_URL = heroFile(heroSet());
 
 /* ==========================================================================
    PLACEHOLDER — footage under the tags in section 3. Replace this URL with the
    final file: a fixed-camera shot, cropped to a square by the page, that loops
-   cleanly. For now it reuses the hero file, so the same attribution applies.
+   cleanly. For now it reuses the hero footage.
    Set it to '' to show the tags on the black block with no footage.
    ========================================================================== */
 const VISUAL3_VIDEO_URL = HERO_VIDEO_URL;
@@ -765,6 +879,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
+  // The page scrolls in the document, or inside <body> on touch screens (see the CSS note).
+  const pageY = () => window.scrollY || document.body.scrollTop;
+  const onPageScroll = fn => {
+    window.addEventListener('scroll', fn, { passive: true });
+    document.body.addEventListener('scroll', fn, { passive: true });
+  };
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const rand = (a, b) => a + Math.random() * (b - a);
   // True while the pinned sequence runs (set by initStage()). The visuals of sections 3 and 4
@@ -876,23 +996,44 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     return makeLoop(canvas, draw, allowed);
   }
 
-  /* ---------- 1. Hero: video with canvas fallback ---------- */
+  /* ---------- 1. Hero: poster and video over the canvas fallback ---------- */
   (function initHero() {
     const hero = $('#hero'), video = $('#hero-video');
-    let videoPlaying = false, sourceSet = false;
-    const heroLoop = initCityCanvas($('#hero-canvas'), { gap: 56, density: 1.5 }, () => !videoPlaying);
+    const shape = window.matchMedia('(orientation: portrait)');
+    const conn = navigator.connection;
+    const saveData = !!(conn && (conn.saveData || /2g$/.test(conn.effectiveType || '')));
+    const covered = () => hero.classList.contains('has-poster') || hero.classList.contains('has-video');
+    const heroLoop = initCityCanvas($('#hero-canvas'), { gap: 56, density: 1.5 }, () => !covered());
+    let set = null, file = null;
 
-    video.addEventListener('playing', () => { videoPlaying = true; hero.classList.add('has-video'); heroLoop.update(); });
-    video.addEventListener('error', () => { videoPlaying = false; hero.classList.remove('has-video'); heroLoop.update(); });
-    function syncVideo() {
-      if (reduced) { video.pause(); return; }       // reduced motion: video stays paused
-      if (!HERO_VIDEO_URL) return;
-      if (!sourceSet) { video.src = HERO_VIDEO_URL; sourceSet = true; }
-      const p = video.play();
-      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: canvas stays */ });
+    video.addEventListener('playing', () => { hero.classList.add('has-video'); heroLoop.update(); });
+    video.addEventListener('error', () => { hero.classList.remove('has-video'); heroLoop.update(); });
+
+    // The poster is shown only once it has loaded, so the video fades in on a real picture.
+    function showPoster(url) {
+      video.poster = url;
+      const img = new Image();
+      img.onload = () => { if (set && set.poster === url) { hero.classList.add('has-poster'); heroLoop.update(); } };
+      img.src = url;
     }
+    function syncVideo() {
+      if (reduced || saveData) { video.pause(); return; }    // the poster stays as a still
+      const next = heroFile(set);
+      if (next !== file) { file = next; hero.classList.remove('has-video'); video.src = next; }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { /* autoplay refused or file blocked: the poster stays */ });
+    }
+    function choose() {                                       // on load, and when the screen turns
+      const next = heroSet();
+      if (next === set) return;
+      set = next;
+      showPoster(set.poster);
+      syncVideo();
+    }
+    if (shape.addEventListener) shape.addEventListener('change', choose);
+    else if (shape.addListener) shape.addListener(choose);
     motionListeners.push(syncVideo);
-    syncVideo();
+    choose();
   })();
 
   /* ==========================================================================
@@ -1085,6 +1226,9 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
        scrolls. When they stop part-way, the change finishes by itself to the nearer section,
        and holds there until the scroll clearly heads for the other one. What is on screen eases toward the scroll
        position at a limited speed, so a fast flick plays the change through instead of skipping it.
+       On touch and small screens the changes do not follow the scroll: a finger stops and starts
+       too often, and a change left waiting half done shows. There each change is asked for once,
+       when the scroll passes the end of a section's hold, and plays to its end by itself.
        1. The hero box shrinks (zooms out) and lands where the section 2 visual sits, while the
           headline fades. It then opens into three sheets seen at a slight angle: the video
           (the box itself), the dark shade lifted off it, and the section 2 visual dropping in
@@ -1111,8 +1255,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     /* Steps (pinned mode): hero, section 2, section 3, section 4. Where each rests on the played
        timeline, and how much scroll each holds for, is set in stage-timeline.js. `shown` is the
        point of that timeline now on screen. */
-    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal();
+    const HERO_STEP = TL.HERO_STEP, HOLD = TL.HOLD, scrollGoal = TL.createScrollGoal(), stepGoal = TL.createStepGoal();
     const small = window.matchMedia('(max-width: 899px)');
+    const touch = window.matchMedia('(pointer: coarse)');
+    const stepped = () => small.matches || touch.matches;   // changes play whole instead of following the scroll
     const svh = document.createElement('div');   // measures the screen height with the browser's bars showing
     svh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
     document.body.appendChild(svh);
@@ -1178,9 +1324,10 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
           const off = r.l + r.w / 2 - a.width / 2;
           return Math.abs(off) < a.width * 0.08 ? 0 : (off > 0 ? -SWING : SWING);
         });
-        band.style.height = ((HERO_STEP + HOLD.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
+        const holds = stepped() ? HOLD.slice(0, -1).concat(TL.STEP_LAST_HOLD) : HOLD;
+        band.style.height = ((HERO_STEP + holds.reduce((a, b) => a + b, 0)) * 100 + 100) + 'vh';
         cancelAnimationFrame(raf); raf = 0;
-        scrollGoal.reset(); shown = goal = goalAt(true); vel = 0;
+        scrollGoal.reset(); stepGoal.reset(); shown = goal = goalAt(true); vel = 0;
       } else {
         band.style.removeProperty('height'); delete band.dataset.dark;
         box.removeAttribute('style'); hero.removeAttribute('style'); media.removeAttribute('style'); stage.removeAttribute('style');
@@ -1276,7 +1423,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
 
     // Where on the timeline the scroll position asks to be. settle: the scroll has stopped, so a
     // change caught part-way finishes to the nearer section (see createScrollGoal).
-    const goalAt = settle => scrollGoal.at(-band.getBoundingClientRect().top / window.innerHeight, settle);
+    const goalAt = settle => (stepped() ? stepGoal : scrollGoal).at(-band.getBoundingClientRect().top / window.innerHeight, settle);
     // Ease what is on screen toward the goal, one frame at a time (see chaseStep).
     function chase(now) {
       const s = TL.chaseStep(shown, vel, goal, (now - lastT) / 1000, speed());
@@ -1286,7 +1433,7 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     }
 
     let resizeTimer = 0, idleTimer = 0;
-    window.addEventListener('scroll', () => {
+    onPageScroll(() => {
       if (!pinned || reduced) { request(); return; }
       const go = settle => {
         goal = goalAt(settle);
@@ -1296,10 +1443,9 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
       // A change never stays half done: shortly after the scroll stops it finishes to whichever
       // section is nearer, without moving the page.
       clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (pinned && !reduced) go(true); }, 180);
-    }, { passive: true });
+    });
     // On touch screens the browser's bars slide away while scrolling, which changes the height
     // only. The layout is sized to the smaller height already, so that is not a reason to rebuild.
-    const touch = window.matchMedia('(pointer: coarse)');
     let lastWidth = window.innerWidth;
     window.addEventListener('resize', () => {
       if (touch.matches && window.innerWidth === lastWidth) { if (pinned) apply(); else request(); return; }
@@ -1319,12 +1465,12 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
     const hero = $('#hero');
     // White bar over the hero, black bar once the page has turned black, white again below the sequence.
     const onScroll = () => {
-      const y = window.scrollY;
+      const y = pageY();
       const pinned = band.classList.contains('pinned');
       const on = pinned ? band.dataset.dark === '1' : y >= hero.offsetHeight - 64;
       bar.classList.toggle('on-band', on && y < band.offsetTop + band.offsetHeight - 64);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    onPageScroll(onScroll);
     window.addEventListener('resize', onScroll);
     window.addEventListener('stage:tone', onScroll);
     onScroll();
@@ -1350,6 +1496,96 @@ const CONTRIB_VIDEO_URL = HERO_VIDEO_URL;
         setMenu(false);
       }
     });
+  })();
+  // Partner logos: a still row when they all fit, an endless carousel when they do not.
+  // Measured again whenever a logo finishes loading or the box changes width, so the
+  // answer never rests on images that have not arrived yet.
+  (function initPartners() {
+    const box = document.getElementById('partners');
+    const row = box && box.querySelector('.partner-row');
+    if (!row) return;
+    // A logo listed twice (same file) is shown once, on the carousel and on the phone wall alike.
+    const files = new Set();
+    Array.from(row.children).forEach(li => {
+      const img = li.querySelector('img'), file = img && img.getAttribute('src');
+      if (files.has(file)) li.remove(); else files.add(file);
+    });
+    const originals = Array.from(row.children);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let clones = [], measured = '', queued = false;
+    function layout() {
+      queued = false;
+      const key = [box.clientWidth, still.matches, ...originals.map(li => li.offsetWidth)].join();
+      if (key === measured) return;                             // nothing that matters has changed
+      measured = key;
+      clones.forEach(c => c.remove()); clones = [];
+      box.classList.remove('is-moving', 'is-swipe');
+      box.scrollLeft = 0;
+      if (row.scrollWidth <= box.clientWidth) return;
+      if (still.matches) { box.classList.add('is-swipe'); return; }
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      const unit = row.scrollWidth + gap;                       // one full set plus the gap after it
+      const sets = Math.ceil(box.clientWidth / unit) + 1;
+      for (let i = 0; i < sets; i++) originals.forEach(li => {
+        const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+        c.firstElementChild.alt = ''; row.appendChild(c); clones.push(c);
+      });
+      row.style.setProperty('--shift', unit + 'px');
+      row.style.setProperty('--loop', Math.max(20, unit / 50) + 's');   // about 50px a second
+      box.classList.add('is-moving');
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(layout); } };
+    if ('ResizeObserver' in window) {
+      const watch = new ResizeObserver(queue);
+      watch.observe(box); originals.forEach(li => watch.observe(li));
+    } else {
+      window.addEventListener('resize', queue);
+      row.querySelectorAll('img').forEach(img => img.addEventListener('load', queue));
+    }
+    if (still.addEventListener) still.addEventListener('change', queue);
+    queue();
+  })();
+  // Partner logos on phones: a wall of nine. With more than nine, every second and a half or so one
+  // cell (never one of the last two turned) flips to the next logo waiting, and the logo it replaces
+  // goes to the back of the line. Every partner comes round, and as initPartners() has already
+  // dropped any file listed twice, no logo is ever on the wall twice. Only while the wall is on
+  // screen; with reduced motion the wall simply shows them all.
+  (function initPartnerFlap() {
+    const SHOWN = 9;
+    const box = document.getElementById('partners');
+    const cells = box ? Array.from(box.querySelectorAll('.partner-row > li')) : [];
+    if (cells.length <= SHOWN) return;
+    const imgs = cells.map(li => li.querySelector('img'));
+    const phone = window.matchMedia('(max-width: 760px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const active = () => phone.matches && !still.matches;
+    let onScreen = false, recent = [], timer = 0;
+    const logoOf = img => [img.getAttribute('src'), img.alt];
+    const put = (img, l) => { img.src = l[0]; img.alt = l[1]; };
+    function flip() {
+      let i; do { i = Math.floor(Math.random() * SHOWN); } while (recent.includes(i));
+      recent = [i].concat(recent).slice(0, 2);
+      const li = cells[i];
+      li.classList.remove('flip'); void li.offsetWidth; li.classList.add('flip');
+      setTimeout(() => {                                         // swap while the logo is edge-on
+        const line = imgs.slice(SHOWN).map(logoOf);
+        line.push(logoOf(imgs[i]));
+        put(imgs[i], line.shift());
+        line.forEach((l, k) => put(imgs[SHOWN + k], l));
+      }, 250);
+      run();
+    }
+    function run() {
+      clearTimeout(timer);
+      box.classList.toggle('is-flap', active());
+      if (active() && onScreen && !document.hidden) timer = setTimeout(flip, 1200 + Math.random() * 600);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; run(); }).observe(box);
+    } else onScreen = true;
+    document.addEventListener('visibilitychange', run);
+    [phone, still].forEach(m => m.addEventListener && m.addEventListener('change', run));
+    run();
   })();
 })();
 </script>
