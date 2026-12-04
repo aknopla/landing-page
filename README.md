@@ -51,7 +51,7 @@ must be relative (`technology.html`, `logos/aws.png`), never `/technology.html`.
 ## Placeholders
 
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
-logo, the footage under the tags in section 3 and the code-drawn visuals.
+footage under the tags in section 3 and the code-drawn visuals.
 
 ## Hero video
 
