@@ -8,6 +8,7 @@ dependencies to install.
 | `index.html` | Home |
 | `technology.html` | Data Provenance |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
+| `favicon.ico`, `icons/`, `site.webmanifest` | Favicons and app icons, exported from the Favicons page of the design file. The SVG and PNG favicons come in a light and a dark (`-dark`) version, picked by the browser's colour scheme |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Preview
@@ -45,10 +46,22 @@ branch → `main`, `/ (root)`), so a push to `main` is a release. The address is
 <https://aknopla.github.io/landing-page/>.
 
 The site lives under `/landing-page/`, so links between pages and to assets
-must be relative (`technology.html`, `logos/aws.svg`), never `/technology.html`.
+must be relative (`technology.html`, `logos/aws.png`), never `/technology.html`.
 
 ## Placeholders
 
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
-logo, the hero video, the footage under the tags in section 3, the partner
-logos and the code-drawn visuals.
+logo, the footage under the tags in section 3 and the code-drawn visuals.
+
+## Hero video
+
+Export the edit from Resolve as a 4K master (3840×2160, no audio: QuickTime
+ProRes 422, or a high-bitrate H.264 MP4) somewhere outside this folder, then run:
+
+```
+tools/encode-hero.sh ~/Movies/hero-master.mp4
+```
+
+It writes the web versions into `media/`: AV1 and H.264 files for wide and for
+upright screens, plus a poster image for each. The script explains the sizes,
+the 7.49 fps frame rate and the phone framing. Needs `ffmpeg` (`brew install ffmpeg`).
