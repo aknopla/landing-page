@@ -8,6 +8,7 @@ dependencies to install.
 | `index.html` | Home |
 | `technology.html` | Our technology |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
+| `favicon.ico`, `icons/`, `site.webmanifest` | Favicons and app icons, exported from the Favicons page of the design file. The SVG and PNG favicons come in a light and a dark (`-dark`) version, picked by the browser's colour scheme |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Preview
