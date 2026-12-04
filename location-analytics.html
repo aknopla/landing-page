@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aknopla | Place data for location analytics</title>
+<meta name="description" content="Place data for footfall and location analytics in urban areas: what each place offers, described field by field and updated as changes are observed, with provenance behind every value.">
+<script>document.documentElement.classList.add('js');</script>
+<!-- Favicons, from the design file (Favicons page). The SVG follows the browser's light or dark
+     theme; the PNGs serve browsers without SVG favicons (16 px is pixel-tuned). -->
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon-16.png" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-48.png" type="image/png" sizes="48x48" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-dark-16.png" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon-dark-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon-dark-48.png" type="image/png" sizes="48x48" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Styles and script are shared by the four industry pages: industry.css, industry.js. -->
+<link rel="stylesheet" href="industry.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <!-- Logo/Horizontal from the design file (Aknopla Branding, Logo page), in one colour: see .topbar .logo. -->
+    <a href="index.html" class="logo" id="logo" aria-label="Aknopla"><svg viewBox="0 0 4080.6 698.2" overflow="visible" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M139.6 0H581.8C612.7 0 642.3 12.3 664.1 34.1C685.9 55.9 698.2 85.5 698.2 116.4V558.5L558.5 698.2H116.4C85.5 698.2 55.9 685.9 34.1 664.1C12.3 642.3 0 612.7 0 581.8L0 139.6L139.6 0ZM235.7 517.2C217.9 517.2 202.1 514.2 188.3 508.3C174.6 502.2 163.7 493.1 155.7 481C147.8 468.8 143.9 453.4 143.9 435C143.9 419.5 146.6 406.4 152.1 395.7C157.5 385.1 165.1 376.4 174.6 369.7C184.2 363.1 195.2 358 207.7 354.7C220.2 351.1 233.5 348.8 247.7 347.6C263.6 346.1 276.4 344.6 286.1 343C295.8 341.3 302.8 339 307.2 335.9C311.7 332.8 313.9 328.4 313.9 322.7V321.7C313.9 312.4 310.7 305.2 304.3 300.1C297.8 295 289.2 292.5 278.3 292.5C266.5 292.5 257.1 295 249.9 300.1C242.7 305.2 238.2 312.2 236.3 321.2L154.3 318.3C156.7 301.3 162.9 286.2 173 272.8C183.2 259.4 197.1 248.8 214.8 241.2C232.6 233.4 254 229.6 279 229.6C296.8 229.6 313.2 231.7 328.3 235.9C343.3 240.1 356.4 246.1 367.5 254.1C378.7 262 387.3 271.7 393.4 283.2C399.5 294.7 402.6 307.9 402.6 322.7V512.5H319V473.6H316.8C311.8 483 305.5 491 297.7 497.6C290.1 504.1 281.1 509 270.6 512.3C260.3 515.6 248.7 517.2 235.7 517.2ZM263.2 459C272.7 459 281.4 457.1 289 453.2C296.7 449.3 302.9 444 307.5 437.2C312.1 430.3 314.4 422.3 314.4 413.2V386.7C311.9 388 308.8 389.2 305.2 390.3C301.7 391.4 297.8 392.4 293.5 393.4C289.3 394.3 284.9 395.2 280.4 395.9C276 396.7 271.7 397.3 267.5 397.9C259.2 399.3 252 401.3 246.1 404.1C240.3 406.9 235.8 410.5 232.6 415C229.6 419.4 228.1 424.6 228.1 430.6C228.1 439.9 231.4 446.9 237.9 451.7C244.6 456.6 253 459 263.2 459ZM507 517.7C493.9 517.7 482.7 513.1 473.3 503.9C464.1 494.7 459.6 483.6 459.7 470.5C459.6 457.6 464.1 446.6 473.3 437.6C482.7 428.3 493.9 423.7 507 423.7C519.3 423.7 530.3 428.3 539.7 437.6C549.3 446.6 554.1 457.6 554.3 470.5C554.1 479.2 551.8 487.1 547.3 494.3C543 501.4 537.2 507.1 530.1 511.4C523 515.6 515.3 517.7 507 517.7Z"/><path d="M902.5 651.3L1120.6 46.4H1237.3L1455.4 651.3H1357.4L1302 493.7H1055L1000.4 651.3H902.5ZM1083.9 410.2H1273.9L1178.5 134.2L1083.9 410.2ZM1507.8 651.3V46.4H1598.1V422.1L1801.7 198.1H1915.8L1738.7 388.9L1922.7 651.3H1818.7L1678.2 445.1L1598.1 530.3V651.3H1507.8ZM1980.5 651.3V198.1H2063.1L2066.6 319L2055.5 313.1C2060.6 283.5 2070.2 259.7 2084.4 241.5C2098.6 223.3 2116 210 2136.4 201.5C2156.9 192.4 2179 187.8 2202.9 187.8C2236.9 187.8 2265.1 195.5 2287.2 210.8C2309.9 225.6 2327 246.1 2338.3 272.2C2350.3 297.7 2356.2 327 2356.2 359.9V651.3H2265.9V387.2C2265.9 360.5 2263.1 338.1 2257.4 319.9C2251.7 301.7 2242.3 287.8 2229.3 278.1C2216.2 268.5 2199.2 263.7 2178.2 263.7C2146.3 263.7 2120.5 274.2 2100.6 295.2C2080.8 316.2 2070.8 346.9 2070.8 387.2V651.3H1980.5ZM2649.8 661.5C2606.6 661.5 2568.9 651.9 2536.5 632.6C2504.1 613.3 2479.1 585.7 2461.5 549.9C2443.9 514.1 2435.1 472.4 2435.1 424.7C2435.1 376.4 2443.9 334.7 2461.5 299.4C2479.1 264.2 2504.1 237 2536.5 217.7C2568.9 197.8 2606.6 187.8 2649.8 187.8C2693 187.8 2730.8 197.8 2763.1 217.7C2795.5 237 2820.5 264.2 2838.1 299.4C2855.7 334.7 2864.5 376.4 2864.5 424.7C2864.5 472.4 2855.7 514.1 2838.1 549.9C2820.5 585.7 2795.5 613.3 2763.1 632.6C2730.8 651.9 2693 661.5 2649.8 661.5ZM2649.8 583.2C2688.4 583.2 2718.2 569.2 2739.3 541.4C2760.3 513 2770.8 474.1 2770.8 424.7C2770.8 375.3 2760.3 336.7 2739.3 308.8C2718.2 280.4 2688.4 266.2 2649.8 266.2C2611.8 266.2 2581.9 280.4 2560.3 308.8C2539.3 336.7 2528.8 375.3 2528.8 424.7C2528.8 474.1 2539.3 513 2560.3 541.4C2581.9 569.2 2611.8 583.2 2649.8 583.2ZM2945.1 779.1V198.1H3030.3L3032.9 295.2L3022.7 290.1C3034 256.6 3052.8 231.3 3078.9 214.3C3105 196.6 3135.1 187.8 3169.2 187.8C3213.5 187.8 3249.8 198.9 3278.2 221.1C3307.2 242.7 3328.5 271.3 3342.1 307.1C3356.3 342.9 3363.4 382.1 3363.4 424.7C3363.4 467.3 3356.3 506.5 3342.1 542.3C3328.5 578 3307.2 607 3278.2 629.2C3249.8 650.7 3213.5 661.5 3169.2 661.5C3146.5 661.5 3125.2 657.6 3105.3 649.6C3085.4 641.7 3068.4 630.6 3054.2 616.4C3040.5 601.6 3030.9 584.3 3025.2 564.4L3035.4 554.2V779.1H2945.1ZM3153 583.2C3189.3 583.2 3217.8 569.2 3238.2 541.4C3259.2 513.6 3269.7 474.7 3269.7 424.7C3269.7 374.7 3259.2 335.8 3238.2 308C3217.8 280.1 3189.3 266.2 3153 266.2C3129.2 266.2 3108.4 272.2 3090.8 284.1C3073.2 295.5 3059.6 313.1 3049.9 336.9C3040.3 360.8 3035.4 390 3035.4 424.7C3035.4 459.3 3040 488.6 3049.1 512.4C3058.7 536.3 3072.3 554.2 3090 566.1C3108.1 577.5 3129.2 583.2 3153 583.2ZM3547.5 651.3C3517.9 651.3 3494.1 643.6 3475.9 628.3C3457.7 613 3448.7 588.5 3448.7 555V46.4H3539V546.5C3539 556.7 3541.5 564.4 3546.6 569.5C3552.3 574.6 3560.3 577.2 3570.5 577.2H3606.3V651.3H3547.5ZM3804.6 661.5C3757.4 661.5 3719.7 650.7 3691.2 629.2C3663.4 607.6 3649.5 577.2 3649.5 538C3649.5 498.8 3661.1 468.4 3684.4 446.8C3708.3 424.7 3744.9 408.8 3794.3 399.1L3950.2 369.3C3950.2 334.1 3942 308 3925.5 290.9C3909.1 273.3 3884.6 264.5 3852.3 264.5C3823.3 264.5 3800.6 271.1 3784.1 284.1C3767.6 296.6 3756.3 315.4 3750 340.3L3657.2 334.4C3665.7 288.9 3686.7 253.2 3720.2 227C3754.3 200.9 3798.3 187.8 3852.3 187.8C3913.6 187.8 3960.2 204.3 3992 237.3C4024.4 269.6 4040.6 315.4 4040.6 374.4V550.8C4040.6 561.6 4042.3 569.2 4045.7 573.8C4049.6 577.8 4055.9 579.7 4064.4 579.7H4080.6V651.3C4077.8 651.9 4073.2 652.4 4067 653C4060.7 653.6 4054.2 653.9 4047.4 653.9C4028.1 653.9 4011.3 650.7 3997.1 644.5C3983.5 638.2 3973.2 628 3966.4 613.8C3959.6 599.1 3956.2 579.5 3956.2 555L3965.6 559.3C3961 579.2 3951.1 596.8 3935.8 612.1C3921 627.5 3902 639.7 3878.7 648.8C3856 657.3 3831.2 661.5 3804.6 661.5ZM3819 590C3846.3 590 3869.6 584.9 3888.9 574.6C3908.2 563.8 3923.3 549.1 3934.1 530.3C3944.8 511.6 3950.2 490.3 3950.2 466.4V437.5L3817.3 463C3790.1 468.1 3770.8 476.4 3759.4 487.7C3748.6 498.5 3743.2 512.4 3743.2 529.5C3743.2 548.8 3749.8 563.8 3762.8 574.6C3776.4 584.9 3795.2 590 3819 590Z"/></svg></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Products</a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label">Applications</p>
+            <a href="i-know-a-place.html"><span class="dd-title">I know a place</span></a>
+            <a href="lantern-rise.html"><span class="dd-title">Lantern Rise</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">Features</p>
+            <a href="#"><span class="dd-title">Privacy</span></a>
+            <a href="technology.html"><span class="dd-title">Data Provenance</span></a>
+          </div>
+        </div></div>
+      </div>
+      <div class="nav-group">
+        <a href="#" class="nav-trigger" aria-haspopup="true">Solutions</a>
+        <div class="dropdown"><div class="dropdown-inner dd-cols">
+          <div class="dd-col">
+            <p class="label dd-label" aria-hidden="true"></p>
+            <a href="#"><span class="dd-title">Location discovery</span></a>
+            <a href="#"><span class="dd-title">Place owners</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="label dd-label">By industry</p>
+            <a href="artificial-intelligence.html"><span class="dd-title">Artificial intelligence</span></a>
+            <a href="consumer-apps.html"><span class="dd-title">Consumer apps</span></a>
+            <a href="location-analytics.html" aria-current="page"><span class="dd-title">Location analytics</span></a>
+            <a href="cities-urban-planning.html"><span class="dd-title">Cities &amp; urban planning</span></a>
+          </div>
+        </div></div>
+      </div>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
+<section class="hero">
+  <div class="hero-box">
+    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>03</b> / 04</span></p>
+    <div class="hero-main">
+      <h1 class="hero-name">Location analytics</h1>
+      <div class="hero-foot">
+        <p class="hero-claim">The reason behind the footfall.</p>
+        <div class="hero-side">
+          <p>Your counts show how many people came. We describe the places they came to, and what changed there.</p>
+          <!-- Destination not decided yet: points to "#" for now. -->
+          <a class="btn light" href="#">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The scenario: the centre of the page -->
+<section class="row">
+  <div class="wrap">
+    <div class="dark" data-reveal>
+      <p class="label eyebrow">01 &nbsp;The scenario</p>
+      <div class="head">
+        <h2 class="display h2">Your client asks why visits fell</h2>
+        <p class="body">Visits to one block dropped within a month. The count shows the drop. The cause sits in the places themselves.</p>
+      </div>
+      <!-- PLACEHOLDER SCENARIO: illustrative. The chart is a drawn shape with no figures behind it.
+           Replace with a real case when one can be shared. -->
+      <div class="scenario">
+        <figure class="chart" data-reveal>
+          <svg viewBox="0 0 520 290" role="img" aria-label="A line of visits to one block: steady, then falling for a month. Three changes at places on the block are marked along the fall.">
+            <defs><linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><line x1="20" y1="62" x2="500" y2="62"/><line x1="20" y1="112" x2="500" y2="112"/><line x1="20" y1="162" x2="500" y2="162"/><line x1="20" y1="212" x2="500" y2="212"/><line x1="20" y1="262" x2="500" y2="262"/></g>
+            <text class="ax" x="20" y="40">Visits to the block</text>
+            <path class="area" d="M20 92 L60 80 L100 88 L140 74 L180 84 L220 76 L260 82 L300 78 L340 104 L380 128 L400 149 L420 170 L460 196 L500 226 L500 262 L20 262 Z"/>
+            <path class="line" pathLength="1" d="M20 92 L60 80 L100 88 L140 74 L180 84 L220 76 L260 82 L300 78 L340 104 L380 128 L400 149 L420 170 L460 196 L500 226"/>
+            <g class="pin" style="--i:0"><line x1="340" y1="104" x2="340" y2="262"/><circle cx="340" cy="104" r="10"/><text x="340" y="108">1</text></g><g class="pin" style="--i:1"><line x1="400" y1="149" x2="400" y2="262"/><circle cx="400" cy="149" r="10"/><text x="400" y="153">2</text></g><g class="pin" style="--i:2"><line x1="460" y1="196" x2="460" y2="262"/><circle cx="460" cy="196" r="10"/><text x="460" y="200">3</text></g>
+            <path class="month" d="M300 272v6h200v-6"/>
+            <text class="ax" x="400" y="290" text-anchor="middle">One month</text>
+          </svg>
+        </figure>
+        <div>
+          <p class="label" style="color:rgba(255,255,255,.55)">What changed on the block</p>
+          <ol class="causes">
+            <li>The café on the corner cut its time limit to one hour.</li>
+            <li>The court upstairs moved to advance booking only.</li>
+            <li>The studio next door closed.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="verdict">
+        <p class="lead">None of this appears in standard place data, which stops at a name, an address and opening hours.</p>
+        <p class="note" style="color:rgba(255,255,255,.45)">Illustrative scenario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. What changes in your answer -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>02 &nbsp;Your answer</p>
+    <h2 class="display h2" data-reveal>What you can tell the client</h2>
+    <table class="compare below" data-reveal>
+      <thead><tr><th scope="col">The client asks</th><th scope="col">With counts alone</th><th scope="col" class="with">With Aknopla beside them</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Why did visits change?</th><td class="alone" data-h="With counts alone">That they changed, and by how much</td><td class="with" data-h="With Aknopla beside them">What changed at each place and around it, with the date of each change</td></tr>
+        <tr><th scope="row">How do we compare with the next street?</th><td class="alone" data-h="With counts alone">Totals for each street</td><td class="with" data-h="With Aknopla beside them">Places compared like with like, field by field: price, time limit, how to book</td></tr>
+        <tr><th scope="row">What is on the upper floors?</th><td class="alone" data-h="With counts alone">Little or nothing</td><td class="with" data-h="With Aknopla beside them">Each place described by what it offers</td></tr>
+        <tr><th scope="row">Is this still true?</th><td class="alone" data-h="With counts alone">As of the last release</td><td class="with" data-h="With Aknopla beside them">Each value dated by its latest evidence</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. How it fits your work -->
+<section class="row">
+  <div class="wrap split even rule">
+    <div class="split-text">
+      <p class="label eyebrow" data-reveal style="margin-bottom:0">03 &nbsp;How it fits</p>
+      <h2 class="display h2" data-reveal>Beside the data you already use</h2>
+      <p class="lead" data-reveal style="--d:.08s">We provide the place layer that sits next to your footfall data.</p>
+      <p class="body" data-reveal style="--d:.16s">Each kind of place has its own schema, so every place of that kind carries the same fields and joins cleanly to your analysis.</p>
+    </div>
+    <!-- PLACEHOLDER VISUAL: two layers, drawn in CSS. -->
+    <div>
+      <div class="layers" data-reveal aria-hidden="true">
+        <div class="layer lit" style="--z:2"></div>
+        <div class="layer" style="--z:1"></div>
+      </div>
+      <ul class="layer-keys" data-reveal>
+        <li><span class="lit">The place layer</span><span class="label">Aknopla</span></li>
+        <li><span>Footfall counts</span><span class="label">Yours</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Three properties, in an analyst's terms -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>04 &nbsp;The data</p>
+    <h2 class="display h2" data-reveal>Coverage, granularity, latency</h2>
+    <ul class="props3 below" data-reveal>
+      <li><h3 class="h3">Coverage</h3><p>More places and more kinds of place, including side streets and upper floors.</p></li>
+      <li><h3 class="h3">Attribute granularity</h3><p>A place described field by field, well beyond a name, a category and a rating.</p></li>
+      <li><h3 class="h3">Latency</h3><p>A change enters the data when it is observed, with no wait for the next release.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Two assurances -->
+<section class="row">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>05 &nbsp;Two assurances</p>
+    <div class="assure">
+      <article data-reveal>
+        <h2 class="display">Places, not people</h2>
+        <p>We describe places. Contributions are anonymised, and the data is about how a place is used, not about where any person goes.</p>
+      </article>
+      <article data-reveal style="--d:.08s">
+        <h2 class="display">Traced to its evidence</h2>
+        <p>Every value has a date and a trail of evidence, so a figure in your report can be traced back to its source.</p>
+      </article>
+    </div>
+    <p class="below" data-reveal><a class="more" href="technology.html">How it works</a></p>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-block" data-reveal>
+      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
+      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <h2 class="display h2">Add the place to the picture</h2>
+      <p>If you advise clients on footfall and locations in urban areas, we would like to hear from you.</p>
+      <!-- Destination not decided yet: points to "#" for now. -->
+      <a class="btn light" href="#">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- The other three industries -->
+<section class="others">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>By industry</p>
+    <ul class="others-list" data-reveal>
+      <li><a href="artificial-intelligence.html"><span class="n label">01</span><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
+      <li><a href="consumer-apps.html"><span class="n label">02</span><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
+      <li><a href="cities-urban-planning.html"><span class="n label">04</span><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="index.html" class="logo">Aknopla</a>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <p class="label">Products</p>
+          <a href="i-know-a-place.html">I know a place</a>
+          <a href="lantern-rise.html">Lantern Rise</a>
+        </div>
+        <div class="footer-col">
+          <p class="label">Solutions</p>
+          <a href="#">Location discovery</a>
+          <a href="#">Place owners</a>
+          <a href="artificial-intelligence.html">Artificial intelligence</a>
+          <a href="consumer-apps.html">Consumer apps</a>
+          <a href="location-analytics.html" aria-current="page">Location analytics</a>
+          <a href="cities-urban-planning.html">Cities &amp; urban planning</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-note">Aknopla. Understanding human interactions with every place, in real time.</p>
+  </div>
+</footer>
+
+<script src="industry.js"></script>
+</body>
+</html>
