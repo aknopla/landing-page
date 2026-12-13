@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="industry.css">
 </head>
 <body>
+<!-- Icons used by the visuals on this page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12 3v2.5"/></symbol><symbol id="i-court" viewBox="0 0 24 24"><path d="M6.5 4h11l-3.3 10.5H9.8L6.5 4zM10.2 4l1 10.5M13.8 4l-1 10.5M8 9h8"/><path d="M9.8 14.5v2.3a2.2 2.2 0 0 0 4.4 0v-2.3"/></symbol><symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6M10 3c0 3.2-4 5-4 10a6 6 0 0 0 12 0c0-5-4-6.8-4-10M6.6 11.5h10.8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10H4zM15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8zM12 16.5V21"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4V8z"/><circle cx="12" cy="13" r="3.3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5l1.6-5h12.8l1.6 5M5 9.5V20h14V9.5M4 9.5h16M10 20v-5.5h4V20"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3 8-7.5 9.5-4.5-1.5-7.5-4.9-7.5-9.5V6L12 3z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8-9-9z"/><circle cx="8" cy="9" r="1.3"/></symbol><symbol id="i-stairs" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M7 21V3.5h10V21M4 21h16"/><circle cx="14" cy="12.5" r=".6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3 2.6-4.5 5.5-4.5s5 1.5 5.5 4.5M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c1.7.6 2.7 2 3 4.2"/></symbol></svg>
 
 <!-- Top bar -->
 <header class="topbar" id="topbar">
@@ -75,9 +77,9 @@
 <!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
 <section class="hero">
   <div class="hero-box">
-    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>03</b> / 04</span></p>
+    <!-- Background photo, under a dark wash (see .photo in industry.css). With no file the box stays black. -->
+    <div class="photo" style="background-image:url(media/industry/location-analytics-hero.jpg)" aria-hidden="true"></div>
+    <p class="hero-meta label"><span>Solutions / By industry</span></p>
     <div class="hero-main">
       <h1 class="hero-name">Location analytics</h1>
       <div class="hero-foot">
@@ -92,24 +94,24 @@
   </div>
 </section>
 
-<!-- 2. The scenario: the centre of the page -->
+<!-- 2. The scenario: the centre of the page.
+     PLACEHOLDER SCENARIO: an example. The chart is a drawn shape with no figures behind it.
+     Replace with a real case when one can be shared. -->
 <section class="row">
   <div class="wrap">
     <div class="dark" data-reveal>
-      <p class="label eyebrow">01 &nbsp;The scenario</p>
       <div class="head">
         <h2 class="display h2">Your client asks why visits fell</h2>
         <p class="body">Visits to one block dropped within a month. The count shows the drop. The cause sits in the places themselves.</p>
       </div>
-      <!-- PLACEHOLDER SCENARIO: illustrative. The chart is a drawn shape with no figures behind it.
-           Replace with a real case when one can be shared. -->
       <div class="scenario">
-        <figure class="chart" data-reveal>
+        <figure class="chart" id="chart" data-reveal>
+          <p class="chart-top"><span class="label">Visits to the block, by week</span><span class="label">22 to 24 Marlow Street</span></p>
           <svg viewBox="0 0 520 290" role="img" aria-label="A line of visits to one block: steady, then falling for a month. Three changes at places on the block are marked along the fall.">
             <defs><linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
             <g class="grid"><line x1="20" y1="62" x2="500" y2="62"/><line x1="20" y1="112" x2="500" y2="112"/><line x1="20" y1="162" x2="500" y2="162"/><line x1="20" y1="212" x2="500" y2="212"/><line x1="20" y1="262" x2="500" y2="262"/></g>
-            <text class="ax" x="20" y="40">Visits to the block</text>
             <path class="area" d="M20 92 L60 80 L100 88 L140 74 L180 84 L220 76 L260 82 L300 78 L340 104 L380 128 L400 149 L420 170 L460 196 L500 226 L500 262 L20 262 Z"/>
+            <path class="was" d="M300 78 L500 78"/>
             <path class="line" pathLength="1" d="M20 92 L60 80 L100 88 L140 74 L180 84 L220 76 L260 82 L300 78 L340 104 L380 128 L400 149 L420 170 L460 196 L500 226"/>
             <g class="pin" style="--i:0"><line x1="340" y1="104" x2="340" y2="262"/><circle cx="340" cy="104" r="10"/><text x="340" y="108">1</text></g><g class="pin" style="--i:1"><line x1="400" y1="149" x2="400" y2="262"/><circle cx="400" cy="149" r="10"/><text x="400" y="153">2</text></g><g class="pin" style="--i:2"><line x1="460" y1="196" x2="460" y2="262"/><circle cx="460" cy="196" r="10"/><text x="460" y="200">3</text></g>
             <path class="month" d="M300 272v6h200v-6"/>
@@ -117,17 +119,17 @@
           </svg>
         </figure>
         <div>
-          <p class="label" style="color:rgba(255,255,255,.55)">What changed on the block</p>
-          <ol class="causes">
-            <li>The café on the corner cut its time limit to one hour.</li>
-            <li>The court upstairs moved to advance booking only.</li>
-            <li>The studio next door closed.</li>
+          <p class="label causes-top">What changed on the block</p>
+          <ol class="causes" id="causes">
+            <li><div><p class="s">The café on the corner cut its time limit to one hour.</p><p class="chg"><code>time_limit</code>2 hours <span>→</span> <b>1 hour</b></p></div></li>
+            <li><div><p class="s">The court upstairs moved to advance booking only.</p><p class="chg"><code>booking</code>Walk-ups <span>→</span> <b>Advance only</b></p></div></li>
+            <li><div><p class="s">The studio next door closed.</p><p class="chg"><code>status</code>Open <span>→</span> <b>Closed</b></p></div></li>
           </ol>
         </div>
       </div>
       <div class="verdict">
         <p class="lead">None of this appears in standard place data, which stops at a name, an address and opening hours.</p>
-        <p class="note" style="color:rgba(255,255,255,.45)">Illustrative scenario.</p>
+        <p class="example" style="margin-top:6px">Example scenario.</p>
       </div>
     </div>
   </div>
@@ -136,39 +138,43 @@
 <!-- 3. What changes in your answer -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>02 &nbsp;Your answer</p>
     <h2 class="display h2" data-reveal>What you can tell the client</h2>
     <table class="compare below" data-reveal>
       <thead><tr><th scope="col">The client asks</th><th scope="col">With counts alone</th><th scope="col" class="with">With Aknopla beside them</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Why did visits change?</th><td class="alone" data-h="With counts alone">That they changed, and by how much</td><td class="with" data-h="With Aknopla beside them">What changed at each place and around it, with the date of each change</td></tr>
-        <tr><th scope="row">How do we compare with the next street?</th><td class="alone" data-h="With counts alone">Totals for each street</td><td class="with" data-h="With Aknopla beside them">Places compared like with like, field by field: price, time limit, how to book</td></tr>
-        <tr><th scope="row">What is on the upper floors?</th><td class="alone" data-h="With counts alone">Little or nothing</td><td class="with" data-h="With Aknopla beside them">Each place described by what it offers</td></tr>
-        <tr><th scope="row">Is this still true?</th><td class="alone" data-h="With counts alone">As of the last release</td><td class="with" data-h="With Aknopla beside them">Each value dated by its latest evidence</td></tr>
+        <tr><th scope="row">Why did visits change?</th><td class="alone" data-h="With counts alone">That they changed, and by how much</td><td class="with" data-h="With Aknopla beside them"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>What changed at each place and around it, with the date of each change</span></span></td></tr>
+        <tr><th scope="row">How do we compare with the next street?</th><td class="alone" data-h="With counts alone">Totals for each street</td><td class="with" data-h="With Aknopla beside them"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Places compared like with like, field by field: price, time limit, how to book</span></span></td></tr>
+        <tr><th scope="row">What is on the upper floors?</th><td class="alone" data-h="With counts alone">Little or nothing</td><td class="with" data-h="With Aknopla beside them"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Each place described by what it offers</span></span></td></tr>
+        <tr><th scope="row">Is this still true?</th><td class="alone" data-h="With counts alone">As of the last release</td><td class="with" data-h="With Aknopla beside them"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Each value dated by its latest evidence</span></span></td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<!-- 4. How it fits your work -->
+<!-- 4. How it fits your work. PLACEHOLDER TABLE: the weeks, counts and changes are examples. -->
 <section class="row">
   <div class="wrap split even rule">
     <div class="split-text">
-      <p class="label eyebrow" data-reveal style="margin-bottom:0">03 &nbsp;How it fits</p>
       <h2 class="display h2" data-reveal>Beside the data you already use</h2>
       <p class="lead" data-reveal style="--d:.08s">We provide the place layer that sits next to your footfall data.</p>
       <p class="body" data-reveal style="--d:.16s">Each kind of place has its own schema, so every place of that kind carries the same fields and joins cleanly to your analysis.</p>
     </div>
-    <!-- PLACEHOLDER VISUAL: two layers, drawn in CSS. -->
-    <div>
-      <div class="layers" data-reveal aria-hidden="true">
-        <div class="layer lit" style="--z:2"></div>
-        <div class="layer" style="--z:1"></div>
+    <div class="join panel" data-reveal style="--d:.1s">
+      <div class="join-scroll">
+        <table>
+          <thead>
+            <tr class="grp"><th colspan="2" scope="colgroup">Your footfall data</th><th scope="colgroup" class="ours">The place layer</th></tr>
+            <tr><th scope="col">Week</th><th scope="col">Visits</th><th scope="col" class="ours">What changed on the block</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="wk">Week 4</td><td class="num"><span class="vbar"><i style="--v:100%"></i></span>3,120</td><td class="ours none">No change</td></tr>
+            <tr><td class="wk">Week 5</td><td class="num"><span class="vbar"><i style="--v:92%"></i></span>2,870</td><td class="ours"><span class="cell" style="--i:0"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><span><b>Corner Table</b><small>Time limit, 2 hours → 1 hour</small></span></span></td></tr>
+            <tr><td class="wk">Week 6</td><td class="num"><span class="vbar"><i style="--v:72%"></i></span>2,240</td><td class="ours"><span class="cell" style="--i:1"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><span><b>Upstairs Courts</b><small>Booking, walk-ups → advance only</small></span></span></td></tr>
+            <tr><td class="wk">Week 7</td><td class="num"><span class="vbar"><i style="--v:61%"></i></span>1,910</td><td class="ours"><span class="cell" style="--i:2"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-vase"/></svg></span><span><b>Kiln Room</b><small>Status, open → closed</small></span></span></td></tr>
+          </tbody>
+        </table>
       </div>
-      <ul class="layer-keys" data-reveal>
-        <li><span class="lit">The place layer</span><span class="label">Aknopla</span></li>
-        <li><span>Footfall counts</span><span class="label">Yours</span></li>
-      </ul>
+      <p class="example">Example data.</p>
     </div>
   </div>
 </section>
@@ -176,12 +182,36 @@
 <!-- 5. Three properties, in an analyst's terms -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>04 &nbsp;The data</p>
     <h2 class="display h2" data-reveal>Coverage, granularity, latency</h2>
-    <ul class="props3 below" data-reveal>
-      <li><h3 class="h3">Coverage</h3><p>More places and more kinds of place, including side streets and upper floors.</p></li>
-      <li><h3 class="h3">Attribute granularity</h3><p>A place described field by field, well beyond a name, a category and a rating.</p></li>
-      <li><h3 class="h3">Latency</h3><p>A change enters the data when it is observed, with no wait for the next release.</p></li>
+    <ul class="props3 below">
+      <li data-reveal>
+        <div class="pic panel" aria-hidden="true"><svg viewBox="0 0 240 90">
+          <path d="M10 45H230" stroke="#050505" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+          <path d="M60 8V82M130 8V82M195 8V82" stroke="#050505" stroke-opacity=".14" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#050505"><circle cx="28" cy="45" r="3.5"/><circle cx="95" cy="45" r="3.5"/><circle cx="162" cy="45" r="3.5"/><circle cx="218" cy="45" r="3.5"/></g>
+          <g fill="#ffd9a0" stroke="#050505" stroke-width=".8"><circle cx="60" cy="18" r="4.2"/><circle cx="60" cy="70" r="4.2"/><circle cx="130" cy="24" r="4.2"/><circle cx="130" cy="64" r="4.2"/><circle cx="130" cy="78" r="4.2"/><circle cx="195" cy="14" r="4.2"/><circle cx="195" cy="72" r="4.2"/></g>
+        </svg></div>
+        <div class="t"><h3 class="h3">Coverage</h3><p>More places and more kinds of place, including side streets and upper floors.</p></div>
+      </li>
+      <li data-reveal style="--d:.08s">
+        <div class="pic panel" aria-hidden="true"><svg viewBox="0 0 240 90">
+          <g fill="#d6d6d2"><rect x="12" y="24" width="50" height="9" rx="4.5"/><rect x="12" y="40.5" width="40" height="9" rx="4.5"/><rect x="12" y="57" width="30" height="9" rx="4.5"/></g>
+          <path d="M76 45H96M90 39l6 6-6 6" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#d6d6d2"><rect x="112" y="10" width="36" height="10" rx="5"/><rect x="154" y="10" width="36" height="10" rx="5"/><rect x="196" y="10" width="36" height="10" rx="5"/></g>
+          <g fill="#ffd9a0" stroke="#050505" stroke-width=".7"><rect x="112" y="30" width="36" height="10" rx="5"/><rect x="154" y="30" width="36" height="10" rx="5"/><rect x="196" y="30" width="36" height="10" rx="5"/><rect x="112" y="50" width="36" height="10" rx="5"/><rect x="154" y="50" width="36" height="10" rx="5"/><rect x="196" y="50" width="36" height="10" rx="5"/><rect x="112" y="70" width="36" height="10" rx="5"/><rect x="154" y="70" width="36" height="10" rx="5"/></g>
+        </svg></div>
+        <div class="t"><h3 class="h3">Attribute granularity</h3><p>A place described field by field, well beyond a name, a category and a rating.</p></div>
+      </li>
+      <li data-reveal style="--d:.16s">
+        <div class="pic panel" aria-hidden="true"><svg viewBox="0 0 240 90">
+          <path d="M12 44H228" stroke="#050505" stroke-opacity=".2" stroke-width="1.5"/>
+          <path d="M60 36Q131 -4 202 36" fill="none" stroke="#8c8c8c" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="40" cy="44" r="5.5" fill="#ffd9a0" stroke="#050505" stroke-width=".8"/><circle cx="60" cy="44" r="5.5" fill="#050505"/>
+          <circle cx="202" cy="44" r="5.5" fill="#fff" stroke="#8c8c8c" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+          <text x="40" y="28" text-anchor="middle">Observed</text><text x="52" y="66">In the data</text><text x="202" y="66" text-anchor="middle">Next release</text>
+        </svg></div>
+        <div class="t"><h3 class="h3">Latency</h3><p>A change enters the data when it is observed, with no wait for the next release.</p></div>
+      </li>
     </ul>
   </div>
 </section>
@@ -189,27 +219,28 @@
 <!-- 6. Two assurances -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>05 &nbsp;Two assurances</p>
     <div class="assure">
       <article data-reveal>
+        <span class="tile lg"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
         <h2 class="display">Places, not people</h2>
         <p>We describe places. Contributions are anonymised, and the data is about how a place is used, not about where any person goes.</p>
       </article>
-      <article data-reveal style="--d:.08s">
+      <article class="inked" data-reveal style="--d:.08s">
+        <span class="tile lg"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span>
         <h2 class="display">Traced to its evidence</h2>
         <p>Every value has a date and a trail of evidence, so a figure in your report can be traced back to its source.</p>
+        <ol class="chain" aria-hidden="true"><li><span class="chip warm">Figure in your report</span></li><li><span class="chip">Value</span></li><li><span class="chip">Evidence</span></li><li><span class="chip">Source</span></li></ol>
       </article>
     </div>
     <p class="below" data-reveal><a class="more" href="technology.html">How it works</a></p>
   </div>
 </section>
-
 <!-- Closing -->
 <section class="closing">
   <div class="wrap">
     <div class="closing-block" data-reveal>
-      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
-      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <!-- Background photo, under a dark wash. With no file the block stays black. -->
+      <div class="photo" style="background-image:url(media/industry/location-analytics-closing.jpg)" aria-hidden="true"></div>
       <h2 class="display h2">Add the place to the picture</h2>
       <p>If you advise clients on footfall and locations in urban areas, we would like to hear from you.</p>
       <!-- Destination not decided yet: points to "#" for now. -->
@@ -223,9 +254,9 @@
   <div class="wrap">
     <p class="label eyebrow" data-reveal>By industry</p>
     <ul class="others-list" data-reveal>
-      <li><a href="artificial-intelligence.html"><span class="n label">01</span><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
-      <li><a href="consumer-apps.html"><span class="n label">02</span><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
-      <li><a href="cities-urban-planning.html"><span class="n label">04</span><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
+      <li><a href="artificial-intelligence.html"><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
+      <li><a href="consumer-apps.html"><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
+      <li><a href="cities-urban-planning.html"><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
     </ul>
   </div>
 </section>

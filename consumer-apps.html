@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="industry.css">
 </head>
 <body>
+<!-- Icons used by the visuals on this page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12 3v2.5"/></symbol><symbol id="i-court" viewBox="0 0 24 24"><path d="M6.5 4h11l-3.3 10.5H9.8L6.5 4zM10.2 4l1 10.5M13.8 4l-1 10.5M8 9h8"/><path d="M9.8 14.5v2.3a2.2 2.2 0 0 0 4.4 0v-2.3"/></symbol><symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6M10 3c0 3.2-4 5-4 10a6 6 0 0 0 12 0c0-5-4-6.8-4-10M6.6 11.5h10.8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10H4zM15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8zM12 16.5V21"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4V8z"/><circle cx="12" cy="13" r="3.3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5l1.6-5h12.8l1.6 5M5 9.5V20h14V9.5M4 9.5h16M10 20v-5.5h4V20"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3 8-7.5 9.5-4.5-1.5-7.5-4.9-7.5-9.5V6L12 3z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8-9-9z"/><circle cx="8" cy="9" r="1.3"/></symbol><symbol id="i-stairs" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M7 21V3.5h10V21M4 21h16"/><circle cx="14" cy="12.5" r=".6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3 2.6-4.5 5.5-4.5s5 1.5 5.5 4.5M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c1.7.6 2.7 2 3 4.2"/></symbol></svg>
 
 <!-- Top bar -->
 <header class="topbar" id="topbar">
@@ -75,9 +77,9 @@
 <!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
 <section class="hero">
   <div class="hero-box">
-    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>02</b> / 04</span></p>
+    <!-- Background photo, under a dark wash (see .photo in industry.css). With no file the box stays black. -->
+    <div class="photo" style="background-image:url(media/industry/consumer-apps-hero.jpg)" aria-hidden="true"></div>
+    <p class="hero-meta label"><span>Solutions / By industry</span></p>
     <div class="hero-main">
       <h1 class="hero-name">Consumer apps</h1>
       <div class="hero-foot">
@@ -95,20 +97,19 @@
 <!-- 2. The searches -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>01 &nbsp;The searches</p>
     <h2 class="display h2" data-reveal>Three searches your app cannot answer today</h2>
     <ul class="searches below">
       <li class="search" data-reveal>
-        <p class="searchbar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M12 12l4 4"/></svg><span>Somewhere quiet to talk for two hours</span></p>
-        <div class="takes"><p class="label">What it takes to answer</p><p class="chips"><span class="chip">Time limit</span><span class="chip">Noise</span></p></div>
+        <p class="searchbar"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Somewhere quiet to talk for two hours</span></p>
+        <div class="takes panel"><p class="label">What it takes to answer</p><ul><li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><span>The time limit</span><span class="miss">Not held</span></li><li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span><span>The noise</span><span class="miss">Not held</span></li></ul></div>
       </li>
       <li class="search" data-reveal style="--d:.08s">
-        <p class="searchbar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M12 12l4 4"/></svg><span>A badminton court for tonight</span></p>
-        <div class="takes"><p class="label">What it takes to answer</p><p class="chips"><span class="chip">Price</span><span class="chip">How to book</span></p></div>
+        <p class="searchbar"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>A badminton court for tonight</span></p>
+        <div class="takes panel"><p class="label">What it takes to answer</p><ul><li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><span>The price</span><span class="miss">Not held</span></li><li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>How to book</span><span class="miss">Not held</span></li></ul></div>
       </li>
       <li class="search" data-reveal style="--d:.16s">
-        <p class="searchbar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M12 12l4 4"/></svg><span>A class I can walk into</span></p>
-        <div class="takes"><p class="label">What it takes to answer</p><p class="chips"><span class="chip">Takes walk-ups</span><span class="chip">Runs today</span></p></div>
+        <p class="searchbar"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>A class I can walk into</span></p>
+        <div class="takes panel"><p class="label">What it takes to answer</p><ul><li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-door"/></svg></span><span>Whether it takes walk-ups</span><span class="miss">Not held</span></li><li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Whether it runs today</span><span class="miss">Not held</span></li></ul></div>
       </li>
     </ul>
     <div class="verdict">
@@ -118,81 +119,96 @@
   </div>
 </section>
 
-<!-- 3. Before and after: the centre of the page -->
+<!-- 3. Before and after: the centre of the page.
+     PLACEHOLDER PLACE CARD: the place, fields and values are examples. Replace with a real record. -->
 <section class="row">
   <div class="wrap">
     <div class="dark" data-reveal>
-      <p class="label eyebrow">02 &nbsp;Before and after</p>
       <h2 class="display h2">The same place, described twice</h2>
-      <!-- PLACEHOLDER PLACE CARD: illustrative fields and values. Replace with a real record before
-           publishing. Name, address and hours are drawn as bars: they are the same on both cards. -->
       <div class="twice" data-reveal>
         <article class="place std">
           <h3>Standard place data</h3>
           <ul>
-          <li><span class="k">Name</span><span class="bar" style="--w:46%"></span></li>
-          <li><span class="k">Address</span><span class="bar" style="--w:78%"></span></li>
-          <li><span class="k">Opening hours</span><span class="bar" style="--w:58%"></span></li>
+          <li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></span><span><span class="k">Name</span><span class="v">Corner Table</span></span><span></span></li>
+          <li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="k">Address</span><span class="v">G/F, 22 Marlow Street</span></span><span></span></li>
+          <li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><span><span class="k">Opening hours</span><span class="v">8:00 to 19:00, every day</span></span><span></span></li>
           </ul>
-          <p class="empty label">End of record</p>
+          <p class="empty">End of record</p>
         </article>
         <article class="place akn">
           <h3>With Aknopla</h3>
           <ul>
-          <li><span class="k">Name</span><span class="bar" style="--w:46%"></span></li>
-          <li><span class="k">Address</span><span class="bar" style="--w:78%"></span></li>
-          <li><span class="k">Opening hours</span><span class="bar" style="--w:58%"></span></li>
-          <li class="new" style="--i:0"><span class="k">Time limit</span><span class="v">2 hours at weekends</span></li>
-          <li class="new" style="--i:1"><span class="k">Noise</span><span class="v">Quiet in the afternoon</span></li>
-          <li class="new" style="--i:2"><span class="k">Power sockets</span><span class="v">At the window seats</span></li>
+          <li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></span><span><span class="k">Name</span><span class="v">Corner Table</span></span><span></span></li>
+          <li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="k">Address</span><span class="v">G/F, 22 Marlow Street</span></span><span></span></li>
+          <li><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><span><span class="k">Opening hours</span><span class="v">8:00 to 19:00, every day</span></span><span></span></li>
+          <li class="new" style="--i:0"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><span><span class="k">Time limit</span><span class="v">2 hours at weekends</span></span><span class="when">5 days ago</span></li>
+          <li class="new" style="--i:1"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span><span><span class="k">Noise</span><span class="v">Quiet in the afternoon</span></span><span class="when">1 week ago</span></li>
+          <li class="new" style="--i:2"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></span><span><span class="k">Power sockets</span><span class="v">At the window seats</span></span><span class="when">3 weeks ago</span></li>
           </ul>
-          <p class="foot">Each one dated, and traced to its source.</p>
+          <p class="foot"><span class="tile sm"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span>Each one dated, and traced to its source.</p>
         </article>
       </div>
-      <p class="note" style="margin-top:16px;color:rgba(255,255,255,.45)">Illustrative place card.</p>
+      <p class="example">Example place.</p>
     </div>
   </div>
 </section>
 
-<!-- 4. What you can build. PLACEHOLDER MOCK-UPS: drawn in HTML; every value in them is an example. -->
+<!-- 4. What you can build. The four screens are drawn in HTML and every value in them is an
+     example. The filters work (initFilters); the prices cycle through currencies (data-rotate). -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>03 &nbsp;What you can build</p>
     <h2 class="display h2" data-reveal>What you can build with it</h2>
     <div class="build below">
       <article class="feature" data-reveal>
-        <div class="mock" aria-hidden="true">
-          <p class="searchbar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M12 12l4 4"/></svg><span>quiet place to talk</span></p>
-          <div class="result"><span class="thumb"></span><div class="lines"><span class="bar" style="--w:52%"></span><p class="chips"><span class="chip warm">Quiet</span><span class="chip">Upper floor</span></p></div></div>
-          <div class="result"><span class="thumb"></span><div class="lines"><span class="bar" style="--w:38%"></span><p class="chips"><span class="chip warm">Quiet</span><span class="chip">Side street</span></p></div></div>
+        <div class="mock panel" aria-hidden="true">
+          <p class="searchbar"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>quiet place to talk</span></p>
+          <div class="res"><div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n">Corner Table</p><p class="m">Side street · ground floor</p></div></div><span class="when">350 m</span>
+            <p class="chips"><span class="chip warm">Quiet in the afternoon</span><span class="chip">2 hours at weekends</span></p></div>
+          <div class="res"><div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n">Loft Café</p><p class="m">Upper floor · 3/F</p></div></div><span class="when">600 m</span>
+            <p class="chips"><span class="chip warm">Quiet in the afternoon</span><span class="chip">No time limit</span></p></div>
         </div>
         <div class="text"><h3 class="h3">Search by need</h3><p>Let people search by what they want to do. A shop on a side street or an upper floor can be found for what it offers, not only for where it is.</p></div>
       </article>
       <article class="feature" data-reveal style="--d:.08s">
-        <!-- The price cycles through currencies (data-rotate): examples are never tied to one. -->
-        <div class="mock" id="mock-filters">
-          <p class="label" style="color:var(--quiet)">Filters</p>
-          <p class="chips">
-            <button type="button" class="chip on" aria-pressed="true">Under <span data-rotate="£12|€14|$15|¥1,800|HK$110|S$20">£12</span> an hour</button>
-            <button type="button" class="chip on" aria-pressed="true">No time limit</button>
-            <button type="button" class="chip" aria-pressed="false">Book online</button>
-            <button type="button" class="chip" aria-pressed="false">Walk-ups</button>
+        <div class="mock panel" id="mock-filters">
+          <p class="chips filters">
+            <button type="button" class="chip on" data-f="under" aria-pressed="true">Under <span data-rotate="£15|€18|$20|¥2,300|HK$150|S$25">£15</span> an hour</button>
+            <button type="button" class="chip" data-f="walk" aria-pressed="false">Walk-ups</button>
+            <button type="button" class="chip" data-f="online" aria-pressed="false">Book online</button>
           </p>
-          <p class="count" aria-live="polite">2 filters set</p>
+          <div class="res first" data-has="under online"><div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n">Upstairs Courts</p><p class="m">Book online</p></div></div><span class="price"><span data-rotate="£9|€11|$12|¥1,400|HK$90|S$15">£9</span><small>an hour</small></span></div>
+          <div class="res" data-has="under walk online"><div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n">Riverside Hall</p><p class="m">Walk-ups · book online</p></div></div><span class="price"><span data-rotate="£12|€14|$15|¥1,800|HK$110|S$20">£12</span><small>an hour</small></span></div>
+          <div class="res" data-has="walk"><div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n">Dockside Sports Centre</p><p class="m">Walk-ups</p></div></div><span class="price"><span data-rotate="£17|€20|$22|¥2,600|HK$170|S$28">£17</span><small>an hour</small></span></div>
+          <p class="count" aria-live="polite">2 of 3 courts fit</p>
         </div>
         <div class="text"><h3 class="h3">Filters that decide</h3><p>Every place of a kind answers the same questions, so each field can become a filter: price, time limit, how to book.</p></div>
       </article>
-      <article class="feature" data-reveal style="--d:.16s">
-        <div class="mock" aria-hidden="true">
-          <div class="result" style="border:0;padding:0"><span class="thumb"></span><div class="lines"><span class="bar" style="--w:60%"></span><span class="bar" style="--w:34%"></span></div></div>
-          <div class="why"><p class="label">Why it fits</p><p class="chips"><span class="chip warm">Quiet in the afternoon</span><span class="chip warm">2 hours at weekends</span></p></div>
+      <article class="feature" data-reveal>
+        <div class="mock panel" aria-hidden="true">
+          <p class="label" style="color:var(--quiet);margin-bottom:10px">For two hours of quiet</p>
+          <div class="pl"><span class="tile warm"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n">Corner Table</p><p class="m">Café · 350 m</p></div></div>
+          <div class="why">
+            <p class="label">Why it fits</p>
+            <ul>
+              <li><span class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Quiet in the afternoon</li>
+              <li><span class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>No time limit on weekdays</li>
+              <li><span class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Power sockets at the window seats</li>
+            </ul>
+          </div>
+          <div class="res also"><div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n">Loft Café</p><p class="m">Café · 600 m</p></div></div><span class="when">Fits 2 of 3</span></div>
         </div>
         <div class="text"><h3 class="h3">Recommendations with a reason</h3><p>Match a place to a need on its details, and tell the user why it fits.</p></div>
       </article>
-      <article class="feature" data-reveal style="--d:.24s">
-        <div class="mock" aria-hidden="true">
-          <div class="post"><span class="photo"></span><span class="tag"><svg width="14" height="18" viewBox="0 0 14 18" fill="currentColor" aria-hidden="true"><path d="M7 0a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 7 4.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="bar" style="width:96px"></span></span></div>
-          <p class="kept">Record kept current</p>
+      <article class="feature" data-reveal style="--d:.08s">
+        <div class="mock panel post" aria-hidden="true">
+          <p class="who"><i></i><span><b>Mina</b> · 2 h</span></p>
+          <p class="say">First bowl off the wheel. Nobody is hiring me yet.</p>
+          <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Kiln Room</span>
+          <div class="tagcard">
+            <div class="pl"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-vase"/></svg></span><div><p class="n">Kiln Room</p><p class="m">Pottery studio · 1/F, 24 Marlow Street</p></div></div>
+            <p class="chips"><span class="chip">Takes walk-ups</span><span class="chip">Runs today</span></p>
+            <p class="kept"><span class="live"></span>Record kept current · confirmed 3 days ago</p>
+          </div>
         </div>
         <div class="text"><h3 class="h3">A location tag that stays true</h3><p>When a user tags a place, the tag points to a record that is kept current.</p></div>
       </article>
@@ -200,27 +216,35 @@
   </div>
 </section>
 
-<!-- 5. Trust -->
+<!-- 5. Trust. The feed is an example and turns by itself (initFeed). -->
 <section class="row">
-  <div class="wrap split rule">
-    <div>
-      <p class="label eyebrow" data-reveal>04 &nbsp;Trust</p>
-      <h2 class="display h2" data-reveal>Current, and checkable</h2>
-    </div>
+  <div class="wrap split even rule">
     <div class="split-text">
+      <h2 class="display h2" data-reveal>Current, and checkable</h2>
       <p class="lead" data-reveal style="--d:.08s">A change enters the data when it is observed, from the people who were just there and the people who run the place.</p>
       <p class="body" data-reveal style="--d:.16s">Every answer is traced to its source, so your users can see what it rests on. Contributions are anonymised.</p>
       <a class="more" href="technology.html" data-reveal style="--d:.2s">How it works</a>
     </div>
+    <div data-reveal style="--d:.1s">
+      <div class="feed panel" id="feed" aria-hidden="true">
+        <p class="feed-top label"><span class="live"></span>Changes, as they are observed</p>
+        <ul>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n"><b>Corner Table</b> · Time limit</p><p class="c"><span>2 hours →</span> 1 hour</p></div><div class="r"><span class="src">Visitor</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n"><b>Upstairs Courts</b> · How to book</p><p class="c"><span>Walk-ups →</span> Advance booking only</p></div><div class="r"><span class="src">Owner</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-vase"/></svg></span><div><p class="n"><b>Kiln Room</b> · Walk-ups</p><p class="c">Yes, on Saturdays</p></div><div class="r"><span class="src">Visitor</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n"><b>Loft Café</b> · Noise</p><p class="c">Quiet in the afternoon</p></div><div class="r"><span class="src">Visitor</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n"><b>Riverside Hall</b> · Price</p><p class="c"><span data-rotate="£12|€14|$15|¥1,800|HK$110|S$20">£12</span> an hour</p></div><div class="r"><span class="src">Owner</span><span class="when"></span></div></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
-
 <!-- Closing -->
 <section class="closing">
   <div class="wrap">
     <div class="closing-block" data-reveal>
-      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
-      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <!-- Background photo, under a dark wash. With no file the block stays black. -->
+      <div class="photo" style="background-image:url(media/industry/consumer-apps-closing.jpg)" aria-hidden="true"></div>
       <h2 class="display h2">Build discovery that place data has never made possible</h2>
       <p>If your app helps people find or share places, we would like to hear from you.</p>
       <!-- Destination not decided yet: points to "#" for now. -->
@@ -234,9 +258,9 @@
   <div class="wrap">
     <p class="label eyebrow" data-reveal>By industry</p>
     <ul class="others-list" data-reveal>
-      <li><a href="artificial-intelligence.html"><span class="n label">01</span><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
-      <li><a href="location-analytics.html"><span class="n label">03</span><span class="t">Location analytics</span><span class="c">The reason behind the footfall.</span></a></li>
-      <li><a href="cities-urban-planning.html"><span class="n label">04</span><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
+      <li><a href="artificial-intelligence.html"><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
+      <li><a href="location-analytics.html"><span class="t">Location analytics</span><span class="c">The reason behind the footfall.</span></a></li>
+      <li><a href="cities-urban-planning.html"><span class="t">Cities &amp; urban planning</span><span class="c">See how the city is used, not only how it is built.</span></a></li>
     </ul>
   </div>
 </section>

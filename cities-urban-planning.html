@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="industry.css">
 </head>
 <body>
+<!-- Icons used by the visuals on this page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12 3v2.5"/></symbol><symbol id="i-court" viewBox="0 0 24 24"><path d="M6.5 4h11l-3.3 10.5H9.8L6.5 4zM10.2 4l1 10.5M13.8 4l-1 10.5M8 9h8"/><path d="M9.8 14.5v2.3a2.2 2.2 0 0 0 4.4 0v-2.3"/></symbol><symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6M10 3c0 3.2-4 5-4 10a6 6 0 0 0 12 0c0-5-4-6.8-4-10M6.6 11.5h10.8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10H4zM15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8zM12 16.5V21"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4V8z"/><circle cx="12" cy="13" r="3.3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5l1.6-5h12.8l1.6 5M5 9.5V20h14V9.5M4 9.5h16M10 20v-5.5h4V20"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3 8-7.5 9.5-4.5-1.5-7.5-4.9-7.5-9.5V6L12 3z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8-9-9z"/><circle cx="8" cy="9" r="1.3"/></symbol><symbol id="i-stairs" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M7 21V3.5h10V21M4 21h16"/><circle cx="14" cy="12.5" r=".6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3 2.6-4.5 5.5-4.5s5 1.5 5.5 4.5M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c1.7.6 2.7 2 3 4.2"/></symbol></svg>
 
 <!-- Top bar -->
 <header class="topbar" id="topbar">
@@ -75,9 +77,9 @@
 <!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
 <section class="hero">
   <div class="hero-box">
-    <!-- PLACEHOLDER MEDIA: animated canvas (same city-grid as the home page). Swap for an image or video. -->
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <p class="hero-meta label"><span>Solutions / By industry</span><span><b>04</b> / 04</span></p>
+    <!-- Background photo, under a dark wash (see .photo in industry.css). With no file the box stays black. -->
+    <div class="photo" style="background-image:url(media/industry/cities-urban-planning-hero.jpg)" aria-hidden="true"></div>
+    <p class="hero-meta label"><span>Solutions / By industry</span></p>
     <div class="hero-main">
       <h1 class="hero-name">Cities &amp;<br>urban planning</h1>
       <div class="hero-foot">
@@ -92,24 +94,43 @@
   </div>
 </section>
 
-<!-- 2. One floor, two records: the centre of the page -->
+<!-- 2. One floor, two records: the centre of the page.
+     The same floor plan is drawn twice in SVG. The three uses are examples. -->
 <section class="row">
   <div class="wrap">
     <div class="dark" data-reveal>
-      <p class="label eyebrow">01 &nbsp;The gap</p>
       <h2 class="display h2">One floor, two records</h2>
-      <!-- PLACEHOLDER VISUAL: the same floor plan drawn twice in CSS. The three uses are examples. -->
       <div class="floors" data-reveal>
         <article class="floor">
-          <h3>On the land-use record</h3>
-          <div class="plan one"><span>Retail.</span></div>
+          <h3><span>On the land-use record</span><b>1 use</b></h3>
+          <div class="plan">
+            <svg viewBox="0 0 480 300" aria-hidden="true">
+            <defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#fff" stroke-opacity=".1"/></pattern></defs>
+            <rect x="12" y="12" width="456" height="276" fill="url(#hatch)"/>
+            <path class="ghost" d="M190 10V290M190 150H470"/>
+            <path class="wall" d="M170 290H470V10H10V290H130"/>
+            <path class="thin" d="M170 290V250A40 40 0 0 0 130 290"/>
+            <g class="win"><rect x="40" y="7" width="70" height="6"/><rect x="230" y="7" width="70" height="6"/><rect x="330" y="7" width="60" height="6"/><rect x="467" y="60" width="6" height="60"/><rect x="467" y="190" width="6" height="60"/><rect x="7" y="110" width="6" height="80"/></g>
+            <path class="thin" d="M410 12V76H468M410 20H468M410 28H468M410 36H468M410 44H468M410 52H468M410 60H468M410 68H468"/>
+            </svg>
+            <p class="big">Retail.</p>
+          </div>
         </article>
-        <article class="floor">
-          <h3>Today</h3>
-          <div class="plan three">
-            <div class="unit" style="--i:0"><span class="label">Sit</span><p>A café where people stay for two hours</p></div>
-            <div class="unit" style="--i:1"><span class="label">Learn</span><p>A pottery studio that takes walk-ups</p></div>
-            <div class="unit" style="--i:2"><span class="label">Play</span><p>A badminton court, booked by the hour</p></div>
+        <article class="floor now">
+          <h3><span>Today</span><b>3 uses</b></h3>
+          <div class="plan">
+            <svg viewBox="0 0 480 300" aria-hidden="true">
+            <path class="zone" d="M12 12H468V288H12Z"/>
+            <path class="court" d="M326 168H456V272H326ZM391 168V272M358 168V272M424 168V272"/>
+            <path class="inner" d="M190 10V200M190 238V290M190 150H296M334 150H470"/>
+            <path class="wall" d="M170 290H470V10H10V290H130"/>
+            <path class="thin" d="M170 290V250A40 40 0 0 0 130 290"/>
+            <g class="win"><rect x="40" y="7" width="70" height="6"/><rect x="230" y="7" width="70" height="6"/><rect x="330" y="7" width="60" height="6"/><rect x="467" y="60" width="6" height="60"/><rect x="467" y="190" width="6" height="60"/><rect x="7" y="110" width="6" height="80"/></g>
+            <path class="thin" d="M410 12V76H468M410 20H468M410 28H468M410 36H468M410 44H468M410 52H468M410 60H468M410 68H468"/>
+            </svg>
+            <div class="unit" style="--i:0;left:2.1%;top:3.3%;width:37.5%;height:93.3%"><span class="top"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg><span class="label">Sit</span></span><p>A café where people stay for two hours</p></div>
+            <div class="unit" style="--i:1;left:39.6%;top:3.3%;width:46%;height:46.7%"><span class="top"><svg class="ico" aria-hidden="true"><use href="#i-vase"/></svg><span class="label">Learn</span></span><p>A pottery studio that takes walk-ups</p></div>
+            <div class="unit" style="--i:2;left:39.6%;top:50%;width:58.3%;height:46.7%"><span class="top"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg><span class="label">Play</span></span><p>A badminton court, booked by the hour</p></div>
           </div>
         </article>
       </div>
@@ -121,10 +142,10 @@
   </div>
 </section>
 
-<!-- 3. Questions, each with its own view of one map (initMap in industry.js) -->
+<!-- 3. Questions, each with its own view of one map (initMap in industry.js).
+     PLACEHOLDER MAP: an example district drawn in code. Swap for real map views. -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>02 &nbsp;Questions</p>
     <h2 class="display h2" data-reveal>Questions you can answer</h2>
     <div class="ask below" data-reveal>
       <div class="ask-list" id="ask-list">
@@ -134,52 +155,51 @@
         <button type="button" aria-pressed="false"><span class="label">4</span><span>Which uses arrived this year, and which left?</span></button>
         <button type="button" aria-pressed="false"><span class="label">5</span><span>Where has a kind of place appeared that no official category describes?</span></button>
       </div>
-      <!-- PLACEHOLDER MAP: an example district drawn in code. Swap for real map views. -->
       <div class="map" id="map" data-view="0" role="img" aria-label="An example district. The places shown change with the question selected.">
-        <div class="streets"></div>
+        <svg viewBox="0 0 1000 720" preserveAspectRatio="none"></svg>
         <p class="caption label"></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. For city models -->
+<!-- 4. For city models. The four layers are drawn in SVG. -->
 <section class="row">
   <div class="wrap split even rule">
     <div class="split-text">
-      <p class="label eyebrow" data-reveal style="margin-bottom:0">03 &nbsp;For city models</p>
       <h2 class="display h2" data-reveal>The layer a city model lacks</h2>
       <p class="lead" data-reveal style="--d:.08s">A city model holds the buildings, the streets and the networks.</p>
       <p class="body" data-reveal style="--d:.16s">We add what each place is used for today, described field by field and updated as changes are observed.</p>
     </div>
-    <!-- PLACEHOLDER VISUAL: four layers, drawn in CSS. -->
-    <div>
-      <div class="layers" data-reveal aria-hidden="true">
-        <div class="layer lit" style="--z:4"></div>
-        <div class="layer" style="--z:3"></div>
-        <div class="layer" style="--z:2"></div>
-        <div class="layer" style="--z:1"></div>
+    <div class="stack" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 500 520">
+          <defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+          <g transform="matrix(.866 .5 -.866 .5 150 415)"><rect class="slab" x="-80" y="-80" width="160" height="160" rx="5"/><path class="ink" d="M-80 -30H-10V40H80M-40 -80V20H30V80M-10 -30L30 -60H80"/><g class="node"><circle cx="-10" cy="-30" r="3"/><circle cx="-10" cy="40" r="3"/><circle cx="-40" cy="20" r="3"/><circle cx="30" cy="20" r="3"/><circle cx="30" cy="-60" r="3"/><circle cx="-40" cy="-30" r="3"/></g></g>
+          <g transform="matrix(.866 .5 -.866 .5 150 310)"><rect class="slab" x="-80" y="-80" width="160" height="160" rx="5"/><path class="road" d="M-30 -80V80M35 -80V80M-80 -20H80M-80 40H80"/></g>
+          <g transform="matrix(.866 .5 -.866 .5 150 205)"><rect class="slab" x="-80" y="-80" width="160" height="160" rx="5"/><rect class="bld" x="-74" y="-74" width="34" height="20" rx="1.5"/><rect class="bld" x="-74" y="-50" width="16" height="22" rx="1.5"/><rect class="bld" x="-54" y="-50" width="14" height="22" rx="1.5"/><rect class="bld" x="-20" y="-74" width="22" height="46" rx="1.5"/><rect class="bld" x="6" y="-74" width="20" height="20" rx="1.5"/><rect class="bld" x="6" y="-50" width="20" height="22" rx="1.5"/><rect class="bld" x="44" y="-74" width="30" height="28" rx="1.5"/><rect class="bld" x="44" y="-42" width="30" height="14" rx="1.5"/><rect class="bld" x="-74" y="-10" width="34" height="18" rx="1.5"/><rect class="bld" x="-74" y="12" width="34" height="20" rx="1.5"/><rect class="bld" x="-20" y="-10" width="46" height="14" rx="1.5"/><rect class="bld" x="-20" y="8" width="20" height="24" rx="1.5"/><rect class="bld" x="4" y="8" width="22" height="24" rx="1.5"/><rect class="bld" x="44" y="-10" width="30" height="42" rx="1.5"/><rect class="bld" x="-74" y="50" width="16" height="24" rx="1.5"/><rect class="bld" x="-54" y="50" width="14" height="24" rx="1.5"/><rect class="bld" x="-20" y="50" width="46" height="24" rx="1.5"/><rect class="bld" x="44" y="50" width="30" height="24" rx="1.5"/></g>
+          <g class="top"><ellipse class="halo" cx="150" cy="112" rx="180" ry="104"/><g transform="matrix(.866 .5 -.866 .5 150 100)"><rect class="slab" x="-80" y="-80" width="160" height="160" rx="5"/><circle class="use" cx="-57" cy="-64" r="3.4"/><circle class="use b" cx="-66" cy="-39" r="3.4"/><circle class="use" cx="-47" cy="-39" r="3.4"/><circle class="use" cx="-9" cy="-60" r="3.4"/><circle class="use" cx="-9" cy="-40" r="3.4"/><circle class="use b" cx="16" cy="-64" r="3.4"/><circle class="use" cx="16" cy="-39" r="3.4"/><circle class="use" cx="59" cy="-60" r="3.4"/><circle class="use b" cx="59" cy="-35" r="3.4"/><circle class="use" cx="-57" cy="-1" r="3.4"/><circle class="use" cx="-57" cy="22" r="3.4"/><circle class="use b" cx="-5" cy="-3" r="3.4"/><circle class="use" cx="14" cy="-3" r="3.4"/><circle class="use" cx="-10" cy="20" r="3.4"/><circle class="use" cx="15" cy="20" r="3.4"/><circle class="use" cx="59" cy="0" r="3.4"/><circle class="use" cx="59" cy="20" r="3.4"/><circle class="use b" cx="-66" cy="62" r="3.4"/><circle class="use" cx="-47" cy="62" r="3.4"/><circle class="use" cx="-8" cy="62" r="3.4"/><circle class="use" cx="12" cy="62" r="3.4"/><circle class="use b" cx="59" cy="62" r="3.4"/></g></g>
+          <path class="lead" d="M290 100H305M290 205H305M290 310H305M290 415H305"/>
+        </svg>
+        <p class="lab lit" style="top:19.2%"><span class="label">Aknopla</span>What each place is used for today</p>
+        <p class="lab" style="top:39.4%"><span class="label">City model</span>Buildings</p>
+        <p class="lab" style="top:59.6%"><span class="label">City model</span>Streets</p>
+        <p class="lab" style="top:79.8%"><span class="label">City model</span>Networks</p>
       </div>
-      <ul class="layer-keys" data-reveal>
-        <li><span class="lit">What each place is used for today</span><span class="label">Aknopla</span></li>
-        <li><span>Buildings</span><span class="label">City model</span></li>
-        <li><span>Streets</span><span class="label">City model</span></li>
-        <li><span>Networks</span><span class="label">City model</span></li>
-      </ul>
-    </div>
   </div>
 </section>
 
 <!-- 5. Two assurances -->
 <section class="row">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>04 &nbsp;Two assurances</p>
     <div class="assure">
-      <article data-reveal>
+      <article class="inked" data-reveal>
+        <span class="tile lg"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span>
         <h2 class="display">Evidence a public decision can rest on</h2>
         <p>Every value has a date and a trail of evidence behind it. Any value can be traced back to its source and checked again.</p>
+        <ol class="chain" aria-hidden="true"><li><span class="chip warm">Decision</span></li><li><span class="chip">Value</span></li><li><span class="chip">Evidence</span></li><li><span class="chip">Source</span></li></ol>
       </article>
       <article data-reveal style="--d:.08s">
+        <span class="tile lg"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
         <h2 class="display">Places, not people</h2>
         <p>We describe places. Contributions are anonymised, and the data is about how a place is used, not about where any person goes.</p>
       </article>
@@ -187,27 +207,35 @@
   </div>
 </section>
 
-<!-- 6. Where it comes from -->
+<!-- 6. Where it comes from. The feed is an example and turns by itself (initFeed). -->
 <section class="row">
-  <div class="wrap split rule">
-    <div>
-      <p class="label eyebrow" data-reveal>05 &nbsp;Where it comes from</p>
-      <h2 class="display h2" data-reveal>From the people who use the city</h2>
-    </div>
+  <div class="wrap split even rule">
     <div class="split-text">
+      <h2 class="display h2" data-reveal>From the people who use the city</h2>
       <p class="lead" data-reveal style="--d:.08s">The information comes from the people who visit places and the people who run them.</p>
       <p class="body" data-reveal style="--d:.16s">Anyone can contribute, and each contribution is weighed on the evidence it carries.</p>
       <a class="more" href="technology.html" data-reveal style="--d:.2s">How it works</a>
     </div>
+    <div data-reveal style="--d:.1s">
+      <div class="feed panel" id="feed" aria-hidden="true">
+        <p class="feed-top label"><span class="live"></span>From visitors and from the people who run places</p>
+        <ul>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n"><b>Corner Table</b> · Time limit</p><p class="c"><span>2 hours →</span> 1 hour</p></div><div class="r"><span class="src">Visitor</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n"><b>Upstairs Courts</b> · How to book</p><p class="c"><span>Walk-ups →</span> Advance booking only</p></div><div class="r"><span class="src">Owner</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-vase"/></svg></span><div><p class="n"><b>Kiln Room</b> · Walk-ups</p><p class="c">Yes, on Saturdays</p></div><div class="r"><span class="src">Visitor</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span><div><p class="n"><b>Loft Café</b> · Noise</p><p class="c">Quiet in the afternoon</p></div><div class="r"><span class="src">Visitor</span><span class="when"></span></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-court"/></svg></span><div><p class="n"><b>Riverside Hall</b> · Price</p><p class="c"><span data-rotate="£12|€14|$15|¥1,800|HK$110|S$20">£12</span> an hour</p></div><div class="r"><span class="src">Owner</span><span class="when"></span></div></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
-
 <!-- Closing -->
 <section class="closing">
   <div class="wrap">
     <div class="closing-block" data-reveal>
-      <!-- PLACEHOLDER BACKGROUND: subtle animated canvas. -->
-      <canvas id="closing-canvas" aria-hidden="true"></canvas>
+      <!-- Background photo, under a dark wash. With no file the block stays black. -->
+      <div class="photo" style="background-image:url(media/industry/cities-urban-planning-closing.jpg)" aria-hidden="true"></div>
       <h2 class="display h2">Plan with the city as it is today</h2>
       <p>If you model or plan urban areas, we would like to hear from you.</p>
       <!-- Destination not decided yet: points to "#" for now. -->
@@ -221,9 +249,9 @@
   <div class="wrap">
     <p class="label eyebrow" data-reveal>By industry</p>
     <ul class="others-list" data-reveal>
-      <li><a href="artificial-intelligence.html"><span class="n label">01</span><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
-      <li><a href="consumer-apps.html"><span class="n label">02</span><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
-      <li><a href="location-analytics.html"><span class="n label">03</span><span class="t">Location analytics</span><span class="c">The reason behind the footfall.</span></a></li>
+      <li><a href="artificial-intelligence.html"><span class="t">Artificial intelligence</span><span class="c">Place data your model can stand behind.</span></a></li>
+      <li><a href="consumer-apps.html"><span class="t">Consumer apps</span><span class="c">Let people search for what a place offers.</span></a></li>
+      <li><a href="location-analytics.html"><span class="t">Location analytics</span><span class="c">The reason behind the footfall.</span></a></li>
     </ul>
   </div>
 </section>
