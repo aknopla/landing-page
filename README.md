@@ -16,6 +16,9 @@ dependencies to install.
 | `location-discovery.html`, `place-owners.html` | The two other pages under Solutions: what the users of I know a place and of Lantern Rise gain from each app, and why that builds the data. Written to explain those users to a reader such as an investor, not to sell to them |
 | `industry.css`, `industry.js` | Styles and script shared by the four industry pages and the two pages above |
 | `media/industry/` | The photo behind each industry page's hero and closing block, from Unsplash under its free licence. Each comes as WebP in three widths (`<page>-hero-900.webp` …), one JPEG for browsers without WebP, and a 1200 × 630 `<page>-og.jpg` for link previews |
+| `404.html` | Shown for any address with no page. It is the terms page's frame with one block in it, and sets `<base href="/">` because it is served at any depth |
+| `robots.txt`, `sitemap.xml` | For search engines: every page may be crawled, and the list of pages. Add a line to `sitemap.xml` when a page is added. The two product pages are left out on purpose: they are marked `noindex`, so that a search for a product's name does not lead to Aknopla |
+| `media/og-default.jpg` | The 1200 × 630 link-preview image for the pages without a photo of their own: the home hero's poster frame, cut to size |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
 | `favicon.ico`, `icons/`, `site.webmanifest` | Favicons and app icons, exported from the Favicons page of the design file. The SVG and PNG favicons come in a light and a dark (`-dark`) version, picked by the browser's colour scheme |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
@@ -65,6 +68,14 @@ must be relative (`technology`, `logos/aws.png`), never `/technology`.
 
 Links between pages leave out `.html` (`technology`, and `./` for the home page), so the
 address bar shows `/technology`. GitHub Pages serves `technology.html` for that address.
+
+## Search engines and link previews
+
+Every page's `<head>` names its one address (`rel="canonical"`, without `.html`) and carries
+the tags that build a link preview (`og:*`), written with the full `https://aknopla.com/…`
+address. `og:title` and `og:description` repeat the title and the description: change both
+together. The home page also holds the structured data (`application/ld+json`) that names the
+organisation and the site. `404.html` has none of these and is marked `noindex`.
 
 ## Placeholders
 
