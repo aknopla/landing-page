@@ -1,5 +1,6 @@
 /* Shared by the four "By industry" pages (artificial-intelligence.html, consumer-apps.html,
-   location-analytics.html, cities-urban-planning.html).
+   location-analytics.html, cities-urban-planning.html) and the two other Solutions pages
+   (location-discovery.html, place-owners.html), which reuse the same parts.
    Same system as the home and technology pages: white page, near-black type, near-black
    rounded blocks, one warm accent. What the four pages have in common:
      1. a boxed hero where the industry name is the largest type on the page;
@@ -505,6 +506,10 @@ button.chip:hover { border-color: var(--ink); }
 .causes .chg code { color: rgba(255,255,255,.6); margin-right: 4px; }
 .causes .chg b { font-weight: 400; color: var(--glow); }
 @media (min-width: 900px) { .scenario { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+/* The same ruled list without the numbers (location-discovery.html, place-owners.html). */
+.causes.plain li { display: flex; gap: 14px; align-items: baseline; }
+.causes.plain li::before { content: none; }
+.causes.plain .chip { flex: none; min-width: 6.5em; text-align: center; transform: translateY(-2px); }
 
 /* ---------- Location analytics: comparison table ---------- */
 .compare { width: 100%; border-collapse: separate; border-spacing: 0; }

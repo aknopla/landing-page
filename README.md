@@ -13,7 +13,8 @@ dependencies to install.
 | `i-know-a-place.html` | Product: I know a place |
 | `lantern-rise.html` | Product: Lantern Rise |
 | `artificial-intelligence.html`, `consumer-apps.html`, `location-analytics.html`, `cities-urban-planning.html` | The four pages under Solutions, By industry |
-| `industry.css`, `industry.js` | Styles and script shared by the four industry pages |
+| `location-discovery.html`, `place-owners.html` | The two other pages under Solutions: what the users of I know a place and of Lantern Rise gain from each app, and why that builds the data. Written to explain those users to a reader such as an investor, not to sell to them |
+| `industry.css`, `industry.js` | Styles and script shared by the four industry pages and the two pages above |
 | `media/industry/` | The photo behind each industry page's hero and closing block, from Unsplash under its free licence. Each comes as WebP in three widths (`<page>-hero-900.webp` …), one JPEG for browsers without WebP, and a 1200 × 630 `<page>-og.jpg` for link previews |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
 | `favicon.ico`, `icons/`, `site.webmanifest` | Favicons and app icons, exported from the Favicons page of the design file. The SVG and PNG favicons come in a light and a dark (`-dark`) version, picked by the browser's colour scheme |
