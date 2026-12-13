@@ -1,4 +1,4 @@
-/* Shared by the four "By industry" pages. Each part starts only if its element is on the page. */
+/* Shared by the four "By industry" pages and the two other Solutions pages. Each part starts only if its element is on the page. */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
