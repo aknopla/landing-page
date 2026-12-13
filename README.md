@@ -23,10 +23,11 @@ links to the app's own site or to a download, because those are not ready.
 ## Preview
 
 ```
-python3 -m http.server 8000
+python3 tools/serve.py
 ```
 
-Then open <http://localhost:8000/>.
+Then open <http://localhost:8000/>. Use this and not `python3 -m http.server`: the pages
+link to each other without `.html`, and the plain server answers those links with a 404.
 
 ## Tests
 
@@ -55,7 +56,10 @@ branch → `main`, `/ (root)`), so a push to `main` is a release. The address is
 <https://aknopla.github.io/landing-page/>.
 
 The site lives under `/landing-page/`, so links between pages and to assets
-must be relative (`technology.html`, `logos/aws.png`), never `/technology.html`.
+must be relative (`technology`, `logos/aws.png`), never `/technology`.
+
+Links between pages leave out `.html` (`technology`, and `./` for the home page), so the
+address bar shows `/technology`. GitHub Pages serves `technology.html` for that address.
 
 ## Placeholders
 
