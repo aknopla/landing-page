@@ -7,6 +7,9 @@ dependencies to install.
 |---|---|
 | `index.html` | Home |
 | `technology.html` | Data Provenance |
+| `about.html` | About |
+| `terms.html` | Terms of use (website only, no country named; not reviewed by a lawyer) |
+| `privacy.html` | Privacy notice (website only, no country named; not reviewed by a lawyer) |
 | `i-know-a-place.html` | Product: I know a place |
 | `lantern-rise.html` | Product: Lantern Rise |
 | `artificial-intelligence.html`, `consumer-apps.html`, `location-analytics.html`, `cities-urban-planning.html` | The four pages under Solutions, By industry |
@@ -61,6 +64,10 @@ must be relative (`technology.html`, `logos/aws.png`), never `/technology.html`.
 
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
 footage under the tags in section 3 and the code-drawn visuals.
+
+The privacy notice describes what the site does today: no accounts, forms, cookies or
+analytics, fonts from Google Fonts, hosting on GitHub Pages, email on Google Workspace.
+Update it, and its date, when any of that changes.
 
 ## Hero video
 
