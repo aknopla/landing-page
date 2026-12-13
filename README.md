@@ -7,10 +7,14 @@ dependencies to install.
 |---|---|
 | `index.html` | Home |
 | `technology.html` | Data Provenance |
+| `about.html` | About |
+| `terms.html` | Terms of use (website only, no country named; not reviewed by a lawyer) |
+| `privacy.html` | Privacy notice (website only, no country named; not reviewed by a lawyer) |
 | `i-know-a-place.html` | Product: I know a place |
 | `lantern-rise.html` | Product: Lantern Rise |
 | `artificial-intelligence.html`, `consumer-apps.html`, `location-analytics.html`, `cities-urban-planning.html` | The four pages under Solutions, By industry |
 | `industry.css`, `industry.js` | Styles and script shared by the four industry pages |
+| `media/industry/` | The photo behind each industry page's hero and closing block, from Unsplash under its free licence. Each comes as WebP in three widths (`<page>-hero-900.webp` …), one JPEG for browsers without WebP, and a 1200 × 630 `<page>-og.jpg` for link previews |
 | `stage-timeline.js` | The arithmetic of the home page's pinned sequence (hero, then sections 2 to 4), loaded by `index.html` |
 | `favicon.ico`, `icons/`, `site.webmanifest` | Favicons and app icons, exported from the Favicons page of the design file. The SVG and PNG favicons come in a light and a dark (`-dark`) version, picked by the browser's colour scheme |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
@@ -65,6 +69,10 @@ address bar shows `/technology`. GitHub Pages serves `technology.html` for that 
 
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
 footage under the tags in section 3 and the code-drawn visuals.
+
+The privacy notice describes what the site does today: no accounts, forms, cookies or
+analytics, fonts from Google Fonts, hosting on GitHub Pages, email on Google Workspace.
+Update it, and its date, when any of that changes.
 
 ## Hero video
 
