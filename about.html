@@ -197,7 +197,13 @@ a { color: inherit; text-decoration: none; }
 .footer .wrap { display: flex; flex-direction: column; gap: clamp(56px, 9vh, 96px); }
 .footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
 .footer .logo { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
-.footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+/* On a phone the columns are listed one under another, with the logo at the top right beside the first. */
+.footer-cols { display: grid; grid-template-columns: 1fr; gap: 40px; }
+@media (max-width: 759.98px) {
+  .footer { padding-top: 48px; }
+  .footer-top { position: relative; }
+  .footer-top > .logo { position: absolute; top: 0; right: 0; }
+}
 .footer-col { display: flex; flex-direction: column; gap: 0; }
 .footer-col .label { color: var(--quiet); margin-bottom: 16px; min-height: 1.5em; }
 .footer-col a { font-size: 0.875rem; line-height: 1.5; padding: 2px 0; align-self: flex-start; }
@@ -205,7 +211,7 @@ a { color: inherit; text-decoration: none; }
 .footer-note { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
 @media (min-width: 760px) {
   .footer-top { grid-template-columns: minmax(120px, 1fr) minmax(0, 5fr); }
-  .footer-cols { grid-template-columns: repeat(3, minmax(0, 200px)); }
+  .footer-cols { grid-template-columns: repeat(3, minmax(0, 200px)); gap: 32px 24px; }
 }
 
 /* ---------- Mobile ---------- */

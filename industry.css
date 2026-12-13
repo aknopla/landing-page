@@ -200,6 +200,7 @@ button { font: inherit; color: inherit; }
 }
 .closing-block::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,5,5,.86), rgba(5,5,5,.5) 70%, rgba(5,5,5,.38)); }
 .closing-block > :not(.photo) { position: relative; z-index: 1; }
+@media (max-width: 760px) { .closing-block::after { background: linear-gradient(rgba(5,5,5,.5), rgba(5,5,5,.74)); } }   /* text runs the full width on a phone */
 .closing-block h2 { max-width: 14em; }
 .closing-block p { max-width: 30em; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); color: rgba(255,255,255,.78); }
 
@@ -226,7 +227,13 @@ button { font: inherit; color: inherit; }
 .footer { background: var(--paper); color: var(--ink); border-top: 1px solid var(--line); padding-block: clamp(72px, 12vh, 160px) 32px; }
 .footer .wrap { display: flex; flex-direction: column; gap: clamp(56px, 9vh, 96px); }
 .footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
-.footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+/* On a phone the columns are listed one under another, with the logo at the top right beside the first. */
+.footer-cols { display: grid; grid-template-columns: 1fr; gap: 40px; }
+@media (max-width: 759.98px) {
+  .footer { padding-top: 48px; }
+  .footer-top { position: relative; }
+  .footer-top > .logo { position: absolute; top: 0; right: 0; }
+}
 .footer-col { display: flex; flex-direction: column; gap: 0; }
 .footer-col .label { color: var(--quiet); margin-bottom: 16px; min-height: 1.5em; }
 .footer-col a { font-size: 0.875rem; line-height: 1.5; padding: 2px 0; align-self: flex-start; }
@@ -234,7 +241,7 @@ button { font: inherit; color: inherit; }
 .footer-note { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
 @media (min-width: 760px) {
   .footer-top { grid-template-columns: minmax(120px, 1fr) minmax(0, 5fr); }
-  .footer-cols { grid-template-columns: repeat(3, minmax(0, 200px)); }
+  .footer-cols { grid-template-columns: repeat(3, minmax(0, 200px)); gap: 32px 24px; }
 }
 
 /* =====================================================================================
