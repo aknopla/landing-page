@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aknopla | Place data for cities and urban planning</title>
 <meta name="description" content="Current, field-level data on how places in urban areas are used, for city models and planning. Every value is traced to its source.">
+<link rel="canonical" href="https://aknopla.com/cities-urban-planning.html">
+<!-- Link previews (search, chat and social apps). The image is the hero photo, cut to 1200 x 630. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aknopla">
+<meta property="og:title" content="Aknopla | Place data for cities and urban planning">
+<meta property="og:description" content="Current, field-level data on how places in urban areas are used, for city models and planning. Every value is traced to its source.">
+<meta property="og:url" content="https://aknopla.com/cities-urban-planning.html">
+<meta property="og:image" content="https://aknopla.com/media/industry/cities-urban-planning-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A city seen from directly above at night, with lit streets, a railway station and a river">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The hero photo is the largest thing on first view: fetch it early. -->
+<link rel="preload" as="image" type="image/webp" imagesrcset="media/industry/cities-urban-planning-hero-900.webp 900w, media/industry/cities-urban-planning-hero-1600.webp 1600w, media/industry/cities-urban-planning-hero-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Favicons, from the design file (Favicons page). The SVG follows the browser's light or dark
      theme; the PNGs serve browsers without SVG favicons (16 px is pixel-tuned). -->
@@ -77,8 +91,11 @@
 <!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
 <section class="hero">
   <div class="hero-box">
-    <!-- Background photo, under a dark wash (see .photo in industry.css). With no file the box stays black. -->
-    <div class="photo" style="background-image:url(media/industry/cities-urban-planning-hero.jpg)" aria-hidden="true"></div>
+    <!-- The photo behind the hero, under a dark wash (see .photo in industry.css). -->
+    <picture class="photo">
+      <source type="image/webp" srcset="media/industry/cities-urban-planning-hero-900.webp 900w, media/industry/cities-urban-planning-hero-1600.webp 1600w, media/industry/cities-urban-planning-hero-2400.webp 2400w" sizes="100vw">
+      <img src="media/industry/cities-urban-planning-hero-1600.jpg" width="2400" height="1350" alt="A city seen from directly above at night, with lit streets, a railway station and a river" fetchpriority="high" decoding="async">
+    </picture>
     <p class="hero-meta label"><span>Solutions / By industry</span></p>
     <div class="hero-main">
       <h1 class="hero-name">Cities &amp;<br>urban planning</h1>
@@ -234,8 +251,11 @@
 <section class="closing">
   <div class="wrap">
     <div class="closing-block" data-reveal>
-      <!-- Background photo, under a dark wash. With no file the block stays black. -->
-      <div class="photo" style="background-image:url(media/industry/cities-urban-planning-closing.jpg)" aria-hidden="true"></div>
+      <!-- The photo behind the closing block, under a dark wash. -->
+      <picture class="photo">
+        <source type="image/webp" srcset="media/industry/cities-urban-planning-closing-800.webp 800w, media/industry/cities-urban-planning-closing-1200.webp 1200w, media/industry/cities-urban-planning-closing-1709.webp 1709w" sizes="(min-width: 1320px) 1208px, 92vw">
+        <img src="media/industry/cities-urban-planning-closing-1200.jpg" width="1709" height="819" alt="Pedestrians on a zebra crossing, seen from above" loading="lazy" decoding="async">
+      </picture>
       <h2 class="display h2">Plan with the city as it is today</h2>
       <p>If you model or plan urban areas, we would like to hear from you.</p>
       <!-- Destination not decided yet: points to "#" for now. -->

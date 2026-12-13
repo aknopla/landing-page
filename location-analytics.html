@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aknopla | Place data for location analytics</title>
 <meta name="description" content="Place data for footfall and location analytics in urban areas: what each place offers, described field by field and updated as changes are observed, with provenance behind every value.">
+<link rel="canonical" href="https://aknopla.com/location-analytics.html">
+<!-- Link previews (search, chat and social apps). The image is the hero photo, cut to 1200 x 630. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aknopla">
+<meta property="og:title" content="Aknopla | Place data for location analytics">
+<meta property="og:description" content="Place data for footfall and location analytics in urban areas: what each place offers, described field by field and updated as changes are observed, with provenance behind every value.">
+<meta property="og:url" content="https://aknopla.com/location-analytics.html">
+<meta property="og:image" content="https://aknopla.com/media/industry/location-analytics-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="People moving through a station concourse past shopfronts, blurred by a long exposure">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The hero photo is the largest thing on first view: fetch it early. -->
+<link rel="preload" as="image" type="image/webp" imagesrcset="media/industry/location-analytics-hero-900.webp 900w, media/industry/location-analytics-hero-1600.webp 1600w, media/industry/location-analytics-hero-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Favicons, from the design file (Favicons page). The SVG follows the browser's light or dark
      theme; the PNGs serve browsers without SVG favicons (16 px is pixel-tuned). -->
@@ -77,8 +91,11 @@
 <!-- 1. Hero. The industry name is the page's h1 and its largest type; the headline sits under it. -->
 <section class="hero">
   <div class="hero-box">
-    <!-- Background photo, under a dark wash (see .photo in industry.css). With no file the box stays black. -->
-    <div class="photo" style="background-image:url(media/industry/location-analytics-hero.jpg)" aria-hidden="true"></div>
+    <!-- The photo behind the hero, under a dark wash (see .photo in industry.css). -->
+    <picture class="photo">
+      <source type="image/webp" srcset="media/industry/location-analytics-hero-900.webp 900w, media/industry/location-analytics-hero-1600.webp 1600w, media/industry/location-analytics-hero-2400.webp 2400w" sizes="100vw">
+      <img src="media/industry/location-analytics-hero-1600.jpg" width="2400" height="1800" alt="People moving through a station concourse past shopfronts, blurred by a long exposure" fetchpriority="high" decoding="async">
+    </picture>
     <p class="hero-meta label"><span>Solutions / By industry</span></p>
     <div class="hero-main">
       <h1 class="hero-name">Location analytics</h1>
@@ -239,8 +256,11 @@
 <section class="closing">
   <div class="wrap">
     <div class="closing-block" data-reveal>
-      <!-- Background photo, under a dark wash. With no file the block stays black. -->
-      <div class="photo" style="background-image:url(media/industry/location-analytics-closing.jpg)" aria-hidden="true"></div>
+      <!-- The photo behind the closing block, under a dark wash. -->
+      <picture class="photo">
+        <source type="image/webp" srcset="media/industry/location-analytics-closing-800.webp 800w, media/industry/location-analytics-closing-1200.webp 1200w, media/industry/location-analytics-closing-2000.webp 2000w" sizes="(min-width: 1320px) 1208px, 92vw">
+        <img src="media/industry/location-analytics-closing-1200.jpg" width="2000" height="500" alt="Curved balconies under the glass roof of a shopping centre atrium" loading="lazy" decoding="async">
+      </picture>
       <h2 class="display h2">Add the place to the picture</h2>
       <p>If you advise clients on footfall and locations in urban areas, we would like to hear from you.</p>
       <!-- Destination not decided yet: points to "#" for now. -->
