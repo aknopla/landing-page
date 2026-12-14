@@ -8,6 +8,7 @@ dependencies to install.
 | `index.html` | Home |
 | `technology.html` | Data Provenance |
 | `about.html` | About |
+| `contact.html` | Contact: a form and nothing else. It shows no email address or phone number on purpose. Every "Talk to us" button leads here |
 | `terms.html` | Terms of use (website only, no country named; not reviewed by a lawyer) |
 | `privacy.html` | Privacy notice (website only, no country named; not reviewed by a lawyer) |
 | `i-know-a-place.html` | Product: I know a place |
@@ -82,9 +83,24 @@ organisation and the site. `404.html` has none of these and is marked `noindex`.
 Search the HTML for `PLACEHOLDER` to find what is still to be replaced: the
 footage under the tags in section 3 and the code-drawn visuals.
 
-The privacy notice describes what the site does today: no accounts, forms, cookies or
-analytics, fonts from Google Fonts, hosting on GitHub Pages, email on Google Workspace.
-Update it, and its date, when any of that changes.
+The privacy notice describes what the site does today: no accounts, cookies or analytics,
+one form on the contact page, fonts from Google Fonts, hosting on GitHub Pages, email on
+Google Workspace. Update it, and its date, when any of that changes.
+
+## Contact form
+
+GitHub Pages cannot receive a form, so `contact.html` sends it to
+[Web3Forms](https://web3forms.com), which passes each message on by email. The form's hidden
+`access_key` field says which inbox: Web3Forms issues one key per receiving address. The key is
+public by design (it sits in the page), and only lets someone send to that inbox. To send to
+another inbox, create a new key at Web3Forms and replace the field's value.
+
+The page's script posts the fields (`first_name`, `last_name`, `email`, `organisation`, `role`,
+`topic`, `message`) in the background and shows the thank-you when Web3Forms answers
+`"success": true`. Replies to the email go to the sender's `email`. `botcheck` is a trap box
+hidden from people: when it is ticked, the page shows the thank-you and sends nothing.
+
+Web3Forms is named in clauses 03 and 06 of the privacy notice. Change both if the service changes.
 
 ## Hero video
 
