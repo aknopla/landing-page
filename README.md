@@ -25,9 +25,11 @@ dependencies to install.
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 The two product pages are one layout with different copy: a hero with the app's name and one
-short description. A change to the layout of one is made to the other too;
-`diff i-know-a-place.html lantern-rise.html` should show copy and nothing else. Neither
-links to the app's own site or to a download, because those are not ready.
+short description. A change to the shared layout of one is made to the other too. What differs
+on purpose, besides copy: `i-know-a-place.html` has the wall of questions from
+<https://iknowaplace.app/> as its hero, drawn in HTML and CSS, and links to that site twice.
+`lantern-rise.html` still has the placeholder canvas and links to no site, because its own is
+not ready.
 
 ## Preview
 
